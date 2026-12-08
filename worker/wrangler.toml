@@ -4,9 +4,14 @@ compatibility_date = "2026-10-01"
 
 [vars]
 # Comma-separated list of sites allowed to call the proxy
-ALLOWED_ORIGINS = "https://amineyousfii.github.io"
-# Confirm this model ID in Google AI Studio before deploying
-GEMINI_MODEL = "gemini-3.6-flash"
+ALLOWED_ORIGINS = "https://tech-digital-solution.netlify.app"
+# Workers AI model. Gemma 4 reads images and is on the Workers Free plan.
+# Before changing it, check the model in the catalog: https://developers.cloudflare.com/workers-ai/models/
+AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+
+# Cloudflare's hosted AI models, reached as env.AI. No API key needed.
+[ai]
+binding = "AI"
 
 # Both limits are required: the Worker refuses to run without them.
 # Approximate, per Cloudflare location; the period must be 10 or 60 seconds.

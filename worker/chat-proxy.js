@@ -1,17 +1,18 @@
-// Cloudflare Worker that proxies the website chatbot to the Gemini API.
-// The API key lives in the GEMINI_API_KEY secret and never reaches the browser.
-// Deploy steps: worker/README.md
+// Cloudflare Worker that answers the website chatbot with Workers AI, Cloudflare's own hosted models.
+// There is no API key: the Worker reaches the model through the AI binding in wrangler.toml,
+// and the Workers Free plan includes a daily allowance. Deploy steps: worker/README.md
 
-const DEFAULT_MODEL = "gemini-3.6-flash";
-const DEFAULT_ALLOWED_ORIGINS = "https://amineyousfii.github.io";
+const DEFAULT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const DEFAULT_ALLOWED_ORIGINS = "https://tech-digital-solution.netlify.app";
 const MAX_MESSAGE_CHARS = 2000;
 const MAX_HISTORY_TURNS = 10;
 const MAX_BODY_BYTES = 6 * 1024 * 1024; // a 4 MB image is about 5.4 MB once base64-encoded
 const MAX_OUTPUT_TOKENS = 1024;
-// Gemini's documented image formats; app.js keeps the same list
-const ALLOWED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/heic", "image/heif"];
+// Formats the vision model can read; app.js and the file input in index.html keep the same list
+const ALLOWED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const UPSTREAM_TIMEOUT_MS = 15000;
 const UNAVAILABLE = "Sorry, the assistant is unavailable right now. Please use the contact form or email Techdigitalsolutions@gmail.com.";
+const FALLBACK = "Sorry, I can't help with that here. Please use the contact form and we'll get back to you.";
 
 const SYSTEM_INSTRUCTION = `You are the website assistant for Tech Digital Solutions, a small digital agency in Lisbon, Portugal that helps startups and small businesses grow online.
 
@@ -68,6 +69,15 @@ const readCappedBody = async (request) => {
   return new TextDecoder().decode(bytes);
 };
 
+// env.AI.run takes no abort signal, so race it against a timer
+const withTimeout = (promise, ms) => {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(Object.assign(new Error(`No answer within ${ms} ms`), { name: "TimeoutError" })), ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+};
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -85,13 +95,13 @@ export default {
     }
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "Access-Control-Max-Age": "86400" } });
     if (request.method !== "POST") return json(405, { error: "Method not allowed." });
-    if (!env.GEMINI_API_KEY) {
-      console.error("GEMINI_API_KEY secret is not set");
+    if (!env.AI) {
+      console.error('The AI binding is missing: wrangler.toml needs [ai] binding = "AI"');
       return json(500, { error: UNAVAILABLE });
     }
 
     // The Origin header can be forged outside a browser, so these limits are the real spend cap.
-    // Without them the proxy would be an open, unmetered Gemini endpoint, so refuse to run.
+    // Without them anyone could use up the daily AI allowance (or run up a bill on Workers Paid), so refuse to run.
     if (!env.RATE_LIMITER || !env.GLOBAL_RATE_LIMITER) {
       console.error("RATE_LIMITER or GLOBAL_RATE_LIMITER binding is missing");
       return json(500, { error: UNAVAILABLE });
@@ -118,54 +128,49 @@ export default {
     if (!message || message.length > MAX_MESSAGE_CHARS) return json(400, { error: `Please send a message under ${MAX_MESSAGE_CHARS} characters.` });
 
     const history = (Array.isArray(input.history) ? input.history : [])
-      // Gemini rejects empty text parts, and one bad stored turn would break every later request
+      // Only user and bot turns, never empty ones: one bad stored turn would break every later request,
+      // and a "system" turn from the browser could try to override the rules
       .filter((turn) => (turn?.role === "user" || turn?.role === "model") && typeof turn.text === "string" && turn.text.trim())
       .slice(-MAX_HISTORY_TURNS)
-      // Truncate on whole characters so an emoji is never split in half
-      .map((turn) => ({ role: turn.role, parts: [{ text: Array.from(turn.text).slice(0, MAX_MESSAGE_CHARS).join("") }] }));
+      // app.js calls the bot's turns "model"; Workers AI calls them "assistant".
+      // Truncate on whole characters so an emoji is never split in half.
+      .map((turn) => ({ role: turn.role === "model" ? "assistant" : "user", content: Array.from(turn.text).slice(0, MAX_MESSAGE_CHARS).join("") }));
 
-    const parts = [{ text: message }];
+    let content = message;
     if (input.file) {
       if (typeof input.file !== "object" || !ALLOWED_IMAGE_TYPES.includes(input.file.mime_type) || typeof input.file.data !== "string") {
-        return json(400, { error: "Please attach a PNG, JPEG, WebP or HEIC image." });
+        return json(400, { error: "Please attach a PNG, JPEG or WebP image." });
       }
-      parts.push({ inline_data: { mime_type: input.file.mime_type, data: input.file.data } });
+      content = [
+        { type: "text", text: message },
+        { type: "image_url", image_url: { url: `data:${input.file.mime_type};base64,${input.file.data}` } },
+      ];
     }
 
-    const model = env.GEMINI_MODEL || DEFAULT_MODEL;
-    let gemini;
+    const model = env.AI_MODEL || DEFAULT_MODEL;
+    let answer;
     try {
-      gemini = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-          contents: [...history, { role: "user", parts }],
-          // Caps what each answer can cost; the system prompt alone can be talked out of being brief
-          generationConfig: { maxOutputTokens: MAX_OUTPUT_TOKENS },
-        }),
-        // Shorter than the site's 20 s timeout, so the visitor gets this answer instead of a dropped request
-        signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-      });
+      answer = await withTimeout(env.AI.run(model, {
+        messages: [{ role: "system", content: SYSTEM_INSTRUCTION }, ...history, { role: "user", content }],
+        // Caps what each answer can cost; the system prompt alone can be talked out of being brief
+        max_completion_tokens: MAX_OUTPUT_TOKENS,
+        // Below the default of 1, so answers stay close to the facts in the system prompt
+        temperature: 0.3,
+        // Gemma 4 thinks before answering by default; that hidden text would use up the free daily allowance
+        chat_template_kwargs: { enable_thinking: false },
+      // Shorter than the site's 20 s timeout, so the visitor gets this answer instead of a dropped request
+      }), UPSTREAM_TIMEOUT_MS);
     } catch (error) {
-      console.error("Gemini request failed", error);
+      // Includes the free daily allowance running out: it resets at 00:00 UTC
+      console.error("Workers AI request failed", error);
       return json(error.name === "TimeoutError" ? 504 : 502, { error: UNAVAILABLE });
     }
 
-    const data = await gemini.json().catch(() => null);
-    if (!gemini.ok) {
-      // FAILED_PRECONDITION here usually means "User location is not supported" for the calling data centre
-      console.error("Gemini error", gemini.status, JSON.stringify(data?.error ?? data));
-      return json(502, { error: UNAVAILABLE });
-    }
-
-    const candidate = data?.candidates?.[0];
-    const text = (candidate?.content?.parts || []).map((part) => part.text || "").join("").trim();
-    if (!text || candidate?.finishReason !== "STOP") {
-      console.warn("Gemini answer not clean", candidate?.finishReason, data?.promptFeedback?.blockReason);
-    }
-    // A blocked or empty answer has no text parts
-    if (!text) return json(200, { reply: "Sorry, I can't help with that here. Please use the contact form and we'll get back to you." });
+    const choice = answer?.choices?.[0];
+    const text = typeof choice?.message?.content === "string" ? choice.message.content.trim() : "";
+    if (!text || choice?.finish_reason !== "stop") console.warn("Workers AI answer not clean", choice?.finish_reason ?? "(no choice)");
+    // A filtered or empty answer has no text
+    if (!text) return json(200, { reply: FALLBACK });
     return json(200, { reply: text });
   },
 };

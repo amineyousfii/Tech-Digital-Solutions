@@ -141,16 +141,16 @@ if (typeof gsap !== "undefined") {
 
 // Chatbot //
 
-// Messages go to our own proxy (worker/chat-proxy.js), which holds the Gemini key server-side.
+// Messages go to our own proxy (worker/chat-proxy.js), which answers them with Cloudflare Workers AI.
 // Set this to the URL `wrangler deploy` prints. While it is empty the chat button stays hidden,
 // so the site never sends visitor messages to an address you don't control.
-const CHAT_API_URL = "";
+const CHAT_API_URL = "https://tds-chat.techdigitalsolutions.workers.dev";
 const REQUEST_TIMEOUT_MS = 20000;
 const MAX_HISTORY_TURNS = 10;
 // Must stay under MAX_BODY_BYTES in worker/chat-proxy.js once base64-encoded (x 4/3)
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 // Same list as ALLOWED_IMAGE_TYPES in worker/chat-proxy.js
-const ALLOWED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/heic", "image/heif"];
+const ALLOWED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const CHAT_UNAVAILABLE = "Sorry, the assistant is unavailable right now. Please use the contact form or email Techdigitalsolutions@gmail.com.";
 
 const BOT_THINKING_MARKUP = `<svg class="bot-avatar" xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 1024 1024">
@@ -288,7 +288,7 @@ fileInput.addEventListener("change", () => {
     fileInput.value = "";
     if(!file) return;
     if(!ALLOWED_IMAGE_TYPES.includes(file.type) || file.size > MAX_FILE_BYTES) {
-        alert(`Please choose a PNG, JPEG, WebP or HEIC image smaller than ${MAX_FILE_BYTES / 1024 / 1024} MB.`);
+        alert(`Please choose a PNG, JPEG or WebP image smaller than ${MAX_FILE_BYTES / 1024 / 1024} MB.`);
         return;
     }
 

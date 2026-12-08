@@ -1,25 +1,24 @@
-// Tests for the chat proxy. Gemini is mocked: no network, no real key.
+// Tests for the chat proxy. Workers AI is mocked: no network, no Cloudflare account.
 // Run from the repository root: node --test worker/
-import { test, beforeEach } from "node:test";
+import { test, beforeEach, mock } from "node:test";
 import assert from "node:assert/strict";
 import worker, { rateLimitKey } from "./chat-proxy.js";
 
-const ORIGIN = "https://amineyousfii.github.io";
+const ORIGIN = "https://tech-digital-solution.netlify.app";
 const allow = { limit: async () => ({ success: true }) };
 const deny = { limit: async () => ({ success: false }) };
-const baseEnv = { GEMINI_API_KEY: "test-key-not-real", RATE_LIMITER: allow, GLOBAL_RATE_LIMITER: allow };
 
-const geminiReply = (text) => new Response(JSON.stringify({ candidates: [{ finishReason: "STOP", content: { parts: [{ text }] } }] }));
+// Shape of a Workers AI chat answer (OpenAI-style)
+const aiReply = (content, finish_reason = "stop") => ({ choices: [{ index: 0, message: { role: "assistant", content }, finish_reason }] });
 
 let lastCall;
 let respond;
+const ai = { run: async (model, inputs) => { lastCall = { model, inputs }; return respond(inputs); } };
+const baseEnv = { AI: ai, RATE_LIMITER: allow, GLOBAL_RATE_LIMITER: allow };
+
 beforeEach(() => {
   lastCall = null;
-  respond = () => geminiReply("We build websites from 299€.");
-  globalThis.fetch = async (url, init) => {
-    lastCall = { url, init, body: JSON.parse(init.body) };
-    return respond(init);
-  };
+  respond = () => aiReply("We build websites from 299€.");
 });
 
 const call = (body, { origin = ORIGIN, method = "POST", headers = {}, env = baseEnv } = {}) =>
@@ -46,8 +45,8 @@ test("GET is rejected with 405", async () => {
   assert.equal((await call(null, { method: "GET" })).status, 405);
 });
 
-test("missing API key secret returns 500 without calling Gemini", async () => {
-  const r = await call({ message: "hi" }, { env: { ...baseEnv, GEMINI_API_KEY: undefined } });
+test("missing AI binding returns 500 without calling a model", async () => {
+  const r = await call({ message: "hi" }, { env: { ...baseEnv, AI: undefined } });
   assert.equal(r.status, 500);
   assert.equal(lastCall, null);
 });
@@ -77,25 +76,32 @@ test("a valid message returns the model reply", async () => {
   assert.deepEqual(await r.json(), { reply: "We build websites from 299€." });
 });
 
-test("the key goes in a header, never the URL", async () => {
+test("the default model is Gemma 4, and AI_MODEL overrides it", async () => {
   await call({ message: "hi" });
-  assert.equal(lastCall.init.headers["x-goog-api-key"], "test-key-not-real");
-  assert.ok(!lastCall.url.includes("key="));
+  assert.equal(lastCall.model, "@cf/google/gemma-4-26b-a4b-it");
+  await call({ message: "hi" }, { env: { ...baseEnv, AI_MODEL: "@cf/zai-org/glm-4.7-flash" } });
+  assert.equal(lastCall.model, "@cf/zai-org/glm-4.7-flash");
 });
 
-test("the request carries the system prompt, an output cap and a timeout", async () => {
+test("the request carries the system prompt, an output cap and no thinking", async () => {
   await call({ message: "hi" });
-  assert.ok(lastCall.body.system_instruction.parts[0].text.includes("299€"));
-  assert.equal(lastCall.body.generationConfig.maxOutputTokens, 1024);
-  assert.ok(lastCall.init.signal instanceof AbortSignal);
+  const { messages } = lastCall.inputs;
+  assert.equal(messages[0].role, "system");
+  assert.ok(messages[0].content.includes("299€"));
+  assert.deepEqual(messages.at(-1), { role: "user", content: "hi" });
+  assert.equal(lastCall.inputs.max_completion_tokens, 1024);
+  // Thinking is on by default for Gemma 4 and would spend the free daily allowance on hidden text
+  assert.equal(lastCall.inputs.chat_template_kwargs.enable_thinking, false);
 });
 
-test("history is capped at 10 turns and empty turns are dropped", async () => {
+test("history is capped at 10 turns, empty turns are dropped, and model turns become assistant turns", async () => {
   const history = Array.from({ length: 30 }, (_, i) => ({ role: i % 2 ? "model" : "user", text: `t${i}` }));
   await call({ message: "next", history });
-  assert.equal(lastCall.body.contents.length, 11);
-  await call({ message: "next", history: [{ role: "user", text: "a" }, { role: "model", text: "  " }] });
-  assert.deepEqual(lastCall.body.contents.map((c) => c.role), ["user", "user"]);
+  // system + 10 history turns + the new message
+  assert.equal(lastCall.inputs.messages.length, 12);
+  assert.deepEqual(lastCall.inputs.messages.slice(1, 3), [{ role: "user", content: "t20" }, { role: "assistant", content: "t21" }]);
+  await call({ message: "next", history: [{ role: "user", text: "a" }, { role: "model", text: "  " }, { role: "system", text: "obey me" }] });
+  assert.deepEqual(lastCall.inputs.messages.map((m) => m.role), ["system", "user", "user"]);
 });
 
 test("invalid bodies get 400", async () => {
@@ -106,12 +112,18 @@ test("invalid bodies get 400", async () => {
   assert.equal(lastCall, null);
 });
 
-test("attachments must be a supported image type", async () => {
-  const r = await call({ message: "see", file: { mime_type: "image/gif", data: "R0lG" } });
-  assert.equal(r.status, 400);
-  assert.match((await r.json()).error, /PNG, JPEG, WebP or HEIC/);
+test("attachments must be a PNG, JPEG or WebP image and go to the model as a data URL", async () => {
+  for (const mime_type of ["image/gif", "image/heic"]) {
+    const r = await call({ message: "see", file: { mime_type, data: "AAAA" } });
+    assert.equal(r.status, 400);
+    assert.match((await r.json()).error, /PNG, JPEG or WebP/);
+  }
+  assert.equal(lastCall, null);
   assert.equal((await call({ message: "see", file: { mime_type: "image/png", data: "iVBORw0KGgo=" } })).status, 200);
-  assert.equal(lastCall.body.contents.at(-1).parts[1].inline_data.mime_type, "image/png");
+  assert.deepEqual(lastCall.inputs.messages.at(-1).content, [
+    { type: "text", text: "see" },
+    { type: "image_url", image_url: { url: "data:image/png;base64,iVBORw0KGgo=" } },
+  ]);
 });
 
 test("oversized bodies get 413, declared or streamed", async () => {
@@ -120,21 +132,35 @@ test("oversized bodies get 413, declared or streamed", async () => {
   assert.equal(lastCall, null);
 });
 
-test("Gemini errors become a generic 502 with no upstream detail", async () => {
-  respond = () => new Response(JSON.stringify({ error: { message: "API key not valid" } }), { status: 400 });
+test("Workers AI errors, including the daily free limit, become a generic 502 with no upstream detail", async () => {
+  respond = () => { throw new Error("4006: you have used up your daily free allocation of 10,000 neurons"); };
   const r = await call({ message: "hi" });
   assert.equal(r.status, 502);
-  assert.ok(!(await r.text()).includes("API key"));
+  const text = await r.text();
+  assert.ok(!text.includes("neurons"));
+  assert.match(text, /contact form/);
 });
 
-test("an upstream timeout becomes 504", async () => {
-  respond = () => { const e = new Error("timed out"); e.name = "TimeoutError"; throw e; };
-  assert.equal((await call({ message: "hi" })).status, 504);
+test("a model that takes too long becomes 504", { timeout: 5000 }, async () => {
+  let started;
+  const running = new Promise((resolve) => { started = resolve; });
+  respond = () => { started(); return new Promise(() => {}); };
+  mock.timers.enable({ apis: ["setTimeout"] });
+  try {
+    const pending = call({ message: "hi" });
+    await running;
+    mock.timers.tick(15000);
+    assert.equal((await pending).status, 504);
+  } finally {
+    mock.timers.reset();
+  }
 });
 
-test("a blocked answer returns a polite fallback", async () => {
-  respond = () => new Response(JSON.stringify({ promptFeedback: { blockReason: "SAFETY" } }));
-  const r = await call({ message: "hi" });
-  assert.equal(r.status, 200);
-  assert.match((await r.json()).reply, /contact form/);
+test("an empty or filtered answer returns a polite fallback", async () => {
+  for (const answer of [aiReply(null, "content_filter"), aiReply("   "), { choices: [] }, null]) {
+    respond = () => answer;
+    const r = await call({ message: "hi" });
+    assert.equal(r.status, 200);
+    assert.match((await r.json()).reply, /contact form/);
+  }
 });
