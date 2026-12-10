@@ -4,7 +4,7 @@ The rules every redesigned page follows. Values live in `css/tokens.css`; pages 
 
 **Who it's for:** founders and owners of startups and small businesses, mostly in and around Lisbon, buying their first proper website, brand or marketing setup on a small budget.
 **Feeling:** clear, capable, approachable. A small studio you can talk to, not a faceless agency.
-**The one memorable thing:** a wall of square tiles in the hero, part azulejo pattern, part real project screenshots. Everything around it stays quiet.
+**The one memorable thing:** azulejo tiles in the hero, around a photo slideshow whose pictures turn over tile by tile. Everything around it stays quiet.
 
 ## Color
 
@@ -62,7 +62,7 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 ## Shape and depth
 
 - Radius by hierarchy: `--radius-sm` 8px (buttons, inputs, tags, tiles), `--radius-md` 14px (cards, screenshots, the comparison table), `--radius-lg` 24px (the form card, the chat panel), `--radius-full` (badges, the chat button).
-- Two shadows only: `--shadow-lift` for the scrolled header and the chat button; `--shadow-shot` under project screenshots and the open chat panel. Cards use a 1px `--color-line` border, not a shadow.
+- Two shadows only: `--shadow-lift` for the scrolled header and the chat button; `--shadow-shot` under project screenshots, the hero photo and the open chat panel. Cards use a 1px `--color-line` border, not a shadow.
 - No glassmorphism, no gradient washes.
 
 ## Components
@@ -92,16 +92,17 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 ## Imagery and icons
 
 - **Icons:** Lucide only (inline SVG, 1.75 stroke, 20–24px, `currentColor`). Replaces Font Awesome, Material Symbols and Ionicons.
-- **Screenshots:** real project screenshots in a simple browser frame, cropped to 16:9 from the top. No stock photos of desks, handshakes or teams. Export as WebP, 1600px wide max, under 200 KB, with `width`, `height` and alt text that says what's on screen; lazy-load below the fold. A screenshot must not show another company's brand as if it were the client.
-- **Tile motif:** square SVG patterns in cobalt on tile white, built from the logo's 45° bars and classic azulejo corner circles. Used in the hero tile wall, the support icons and the About photo frame. Never as a full-page wallpaper.
+- **Screenshots:** real project screenshots in a simple browser frame, cropped to 16:9 from the top. Export as WebP, 1600px wide max, under 200 KB, with `width`, `height` and alt text that says what's on screen; lazy-load below the fold. A screenshot must not show another company's brand as if it were the client.
+- **Hero photos:** the home hero slideshow uses the three photos from the earlier site, at the owner's request: a desk by a window (`images/hero-desk.webp`), a team around a laptop (`hero-team.webp`) and a light bulb drawn as a network (`hero-innovative.webp`). They are 1200px WebP copies of `desk.jpg`, `team.jpg` and `innovative.jpg` (the bulb is only 612px wide, so it looks soft on sharp screens). Everywhere else, show real project screenshots rather than stock photos. Alt text says what the photo shows and never suggests the people are our team.
+- **Tile motif:** square SVG patterns in cobalt on tile white, built from the logo's 45° bars and classic azulejo corner circles. Used around the hero slideshow, on the 404 page, in the support icons and the About photo frame. Never as a full-page wallpaper.
 - **Logo:** the three-bar mark plus live text "Tech Digital Solutions". The mark in the redesign is a redraw of `images/alogo.png`; replace it with the original vector when available.
-- **Social preview:** `assets/og-image.jpg`, 1200×630, under 300 KB, shared by every page. It repeats the hero: logo, headline, "Plans from 299€" on white, the tile wall cropped by the right edge. Its source is `assets/og-image.html`; edit that and render it again rather than editing the JPEG. Keep text inside the left 640px and 60px from the top and bottom, because some networks crop the edges.
+- **Social preview:** `assets/og-image.jpg`, 1200×630, under 300 KB, shared by every page. It shows the logo, the hero headline and "Plans from 299€" on white, with a wall of tiles and screenshots cropped by the right edge. Its source is `assets/og-image.html`; edit that and render it again rather than editing the JPEG. Keep text inside the left 640px and 60px from the top and bottom, because some networks crop the edges.
 
 ## Motion
 
-- One orchestrated moment: the hero tiles turn over in sequence on load (GSAP, `js/hero.js`; GSAP itself is served from `js/vendor/gsap.min.js`, not a CDN, so no outside company sees visits). Everything else appears without entrance animation.
-- Motion that answers an action is welcome: the menu opening, a question opening, the chat panel appearing, the form confirming. 150–250ms, `--ease-out`.
-- `prefers-reduced-motion: reduce` turns all of it off. Add `?motion` to a page URL to force it on for testing.
+- One orchestrated moment: the hero photo slideshow (GSAP, `js/hero.js`; GSAP itself is served from `js/vendor/gsap.min.js`, not a CDN, so no outside company sees visits). On load the frame rises, the tiles around it turn over and the first photo builds itself from brand-coloured tiles. Then a new photo turns over every 5 seconds as a 5 × 3 wall of tiles, and the pattern tiles make a turn after which they look the same (the logo tile stays still). Everything else appears without entrance animation.
+- The slideshow shows pictures, never the message: the headline, text and buttons beside it stay still. It has a pause button, names under the photo with a progress line (Creativity, Teamwork, Innovation, from the earlier site's slides; the current one in bold with a full line) and swipe on touch screens. It stops while the pointer is on the photo, while keyboard focus is inside it, when it is off screen and when the tab is hidden. Screen readers hear the new photo only when someone changes it. Without JavaScript it shows the first photo; without GSAP the names still switch photos, with no autoplay.
+- `prefers-reduced-motion: reduce` turns all of it off: the slideshow starts paused and changes photos at once, and the play button starts it on request. Add `?motion` to a page URL to force it on for testing.
 - No smooth-scroll library; native scrolling.
 
 ## Content
@@ -113,7 +114,7 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 
 | Page | Sections between the header and the contact band | Page CSS |
 |---|---|---|
-| `index.html` | Hero with the tile wall, services, our work, how we work and timelines, plans, about, questions | `home.css` |
+| `index.html` | Hero with the photo slideshow, services, our work, how we work and timelines, plans, about, questions | `home.css` |
 | `pricing.html` | Plans and prices, comparison table, support after launch, payment questions | `pricing.css` |
 | `work.html` | Our work: six project cards | `work.css` |
 | `faq.html` | Questions and answers, with topics beside them | `faq.css` |
@@ -128,4 +129,4 @@ Scripts: `site.js` (header, menu, footer year), `contact.js` (form checks, sendi
 
 ## Don't
 
-Purple-to-blue gradients, glass cards, text on busy photos, carousels for key messages, all-caps eyebrows above every heading, `01 / 02 / 03` numbering unless the content is a real sequence (the process steps are), `→` appended to button text, invented testimonials, client logos, numbers or results.
+Purple-to-blue gradients, glass cards, text on busy photos, carousels for key messages (the hero slideshow carries photos only), all-caps eyebrows above every heading, `01 / 02 / 03` numbering unless the content is a real sequence (the process steps are), `→` appended to button text, invented testimonials, client logos, numbers or results.

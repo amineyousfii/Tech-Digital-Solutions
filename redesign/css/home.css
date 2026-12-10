@@ -47,63 +47,204 @@
   color: var(--color-cobalt);
 }
 
-/* Tile wall: phone 4×2, tablet 6×2, desktop 3×4 beside the text */
-.hero-tiles {
+/* Photo slideshow: a photo frame on a few azulejo tiles, names with a progress line below.
+   Sizes use cqw (1% of the slideshow's width), so the whole thing scales as one piece. */
+.hero-show {
+  container-type: inline-size;
   display: grid;
-  gap: var(--space-2);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-areas:
-    "b b a c"
-    "b b e f";
+  gap: var(--space-4);
+  max-width: 40rem;
 }
 
-.hero-tiles .tile {
+.hero-show__stage {
   position: relative;
+  padding: 9cqw 7cqw;
 }
 
-.hero-tiles .tile img {
+.hero-show__tile {
+  position: absolute;
+}
+
+.hero-show__tile--a { top: 0; left: 0; width: 25cqw; }
+.hero-show__tile--b { top: 2cqw; right: 0; width: 18cqw; }
+.hero-show__tile--c { bottom: 1cqw; left: 15cqw; width: 15cqw; }
+.hero-show__tile--d { right: 0; bottom: 0; width: 19cqw; }
+
+.hero-show__frame {
+  position: relative; /* above the tiles */
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-shot);
+}
+
+.hero-show__slides {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2; /* the shape of the photos */
+  background: var(--color-ink); /* the grout between the tiles while they turn */
+  touch-action: pan-y; /* sideways swipes change the project, up and down still scrolls */
+}
+
+.hero-show__slide {
   position: absolute;
   inset: 0;
+  visibility: hidden;
 }
 
-.t-a { grid-area: a; }
-.t-b { grid-area: b; aspect-ratio: auto; }
-.t-c { grid-area: c; }
-.t-d { grid-area: d; }
-.t-e { grid-area: e; }
-.t-f { grid-area: f; }
-.t-g { grid-area: g; }
-.t-h { grid-area: h; aspect-ratio: auto; }
+.hero-show__slide.is-current {
+  visibility: visible;
+}
 
-.t-d,
-.t-g,
-.t-h {
+.hero-show__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The tiles that turn over between projects; hero.js builds them */
+.hero-show__flip {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  perspective: 1000px;
+  pointer-events: none;
+}
+
+.hero-show__flip.is-on {
+  visibility: visible;
+}
+
+.hero-show__cell {
+  position: absolute;
+  width: calc(20% + 1px); /* 1px of overlap, so no seams show before they turn */
+  height: calc(100% / 3 + 1px);
+  transform-style: preserve-3d;
+}
+
+.hero-show__face {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.hero-show__face--back {
+  transform: rotateY(180deg);
+}
+
+.hero-show__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-inline: 7cqw; /* lines up with the frame */
+}
+
+.hero-show__controls[hidden] {
   display: none;
 }
 
-.t-b img { object-position: 62% 50%; }
-.t-d img { object-position: 70% 50%; }
-.t-h img { object-position: 50% 45%; }
+.hero-show__toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
 
-/* Hidden before the tiles turn over (only when motion is allowed and the script runs) */
-.tiles-pending .hero-tiles .tile {
+.hero-show__toggle[hidden] {
+  display: none;
+}
+
+.hero-show__toggle:hover {
+  border-color: var(--color-ink);
+  background: var(--color-tile);
+}
+
+.hero-show__toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.hero-show__icon-play,
+.hero-show__toggle.is-paused .hero-show__icon-pause {
+  display: none;
+}
+
+.hero-show__toggle.is-paused .hero-show__icon-play {
+  display: block;
+}
+
+.hero-show__picks {
+  flex: 1;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr); /* one column per name, however many there are */
+  grid-auto-flow: column;
+  gap: var(--space-3);
+}
+
+.hero-show__pick {
+  display: grid;
+  align-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-small);
+  text-align: left;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.hero-show__pick:hover,
+.hero-show__pick[aria-current="true"] {
+  color: var(--color-ink);
+}
+
+.hero-show__pick[aria-current="true"] {
+  font-weight: var(--fw-bold);
+}
+
+.hero-show__bar {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-line);
+}
+
+.hero-show__fill {
+  display: block;
+  height: 100%;
+  background: var(--color-cobalt);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hero-show__pick[aria-current="true"] .hero-show__fill {
+  transform: scaleX(1);
+}
+
+/* Hidden until the opening animation (only when motion is allowed and the script runs) */
+.tiles-pending .hero-show__tile,
+.tiles-pending .hero-show__frame,
+.tiles-pending .hero-show__controls {
   opacity: 0;
 }
 
 @media (min-width: 37.5rem) {
-  .hero-tiles {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-template-areas:
-      "b b a c h h"
-      "b b e f d g";
-  }
-
-  .t-d,
-  .t-g,
-  .t-h {
-    display: block;
-  }
-
   .hero__actions .btn {
     flex: none;
   }
@@ -112,6 +253,16 @@
 @media (max-width: 37.49rem) {
   .hero__actions .btn {
     flex: 1 1 100%;
+  }
+
+  /* Phones: the names need the full width */
+  .hero-show__controls {
+    gap: var(--space-3);
+    padding-inline: 0;
+  }
+
+  .hero-show__picks {
+    gap: var(--space-2);
   }
 }
 
@@ -126,14 +277,8 @@
     gap: var(--space-8);
   }
 
-  .hero-tiles {
-    gap: var(--space-3);
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas:
-      "a b b"
-      "c b b"
-      "d e f"
-      "g h h";
+  .hero-show {
+    max-width: none;
   }
 }
 

@@ -156,16 +156,42 @@
           </ul>
         </div>
 
-        <!-- Decorative: the projects are presented properly in the Work section -->
-        <div class="hero-tiles" aria-hidden="true">
-          <div class="tile t-a"><svg viewBox="0 0 100 100"><g fill="currentColor"><circle cx="0" cy="0" r="22"/><circle cx="100" cy="0" r="22"/><circle cx="0" cy="100" r="22"/><circle cx="100" cy="100" r="22"/><path d="M50 30 70 50 50 70 30 50Z"/></g><path d="M50 12 88 50 50 88 12 50Z" fill="none" stroke="currentColor" stroke-width="4"/></svg></div>
-          <div class="tile t-b"><img src="../images/restaurant.webp" alt="" width="1280" height="720" fetchpriority="high"></div>
-          <div class="tile tile--cobalt t-c"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path d="M17 66 55 24"/><path d="M60 44 84 68"/><path d="M29 76 48 58 65 75"/></g></svg></div>
-          <div class="tile t-d"><img src="../images/ecommerce.webp" alt="" width="1280" height="720"></div>
-          <div class="tile tile--tram t-e"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M-5 22q15-14 30 0t30 0 30 0 30 0"/><path d="M-5 50q15-14 30 0t30 0 30 0 30 0"/><path d="M-5 78q15-14 30 0t30 0 30 0 30 0"/></g></svg></div>
-          <div class="tile t-f"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="26" y="26" width="48" height="48"/><rect x="26" y="26" width="48" height="48" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="8" fill="currentColor"/><g fill="currentColor"><path d="M0 0h16L0 16Z"/><path d="M100 0H84l16 16Z"/><path d="M0 100h16L0 84Z"/><path d="M100 100H84l16-16Z"/></g></svg></div>
-          <div class="tile t-g"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="0" cy="0" r="50"/><circle cx="100" cy="0" r="50"/><circle cx="0" cy="100" r="50"/><circle cx="100" cy="100" r="50"/><circle cx="0" cy="0" r="32"/><circle cx="100" cy="0" r="32"/><circle cx="0" cy="100" r="32"/><circle cx="100" cy="100" r="32"/></g><circle cx="50" cy="50" r="6" fill="currentColor"/></svg></div>
-          <div class="tile t-h"><img src="../images/travel.webp" alt="" width="1317" height="613"></div>
+        <!-- Photo slideshow (js/hero.js), with the photos from the earlier site.
+             Without JavaScript it shows the first photo and no controls. -->
+        <div class="hero-show" role="region" aria-roledescription="carousel" aria-label="Photos">
+          <div class="hero-show__stage">
+            <div class="tile hero-show__tile hero-show__tile--a" data-turn="90" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="currentColor"><circle cx="0" cy="0" r="22"/><circle cx="100" cy="0" r="22"/><circle cx="0" cy="100" r="22"/><circle cx="100" cy="100" r="22"/><path d="M50 30 70 50 50 70 30 50Z"/></g><path d="M50 12 88 50 50 88 12 50Z" fill="none" stroke="currentColor" stroke-width="4"/></svg></div>
+            <div class="tile tile--cobalt hero-show__tile hero-show__tile--b" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path d="M17 66 55 24"/><path d="M60 44 84 68"/><path d="M29 76 48 58 65 75"/></g></svg></div>
+            <div class="tile tile--tram hero-show__tile hero-show__tile--c" data-turn="180" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M-5 22q15-14 30 0t30 0 30 0 30 0"/><path d="M-5 50q15-14 30 0t30 0 30 0 30 0"/><path d="M-5 78q15-14 30 0t30 0 30 0 30 0"/></g></svg></div>
+            <div class="tile hero-show__tile hero-show__tile--d" data-turn="90" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="26" y="26" width="48" height="48"/><rect x="26" y="26" width="48" height="48" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="8" fill="currentColor"/><g fill="currentColor"><path d="M0 0h16L0 16Z"/><path d="M100 0H84l16 16Z"/><path d="M0 100h16L0 84Z"/><path d="M100 100H84l16-16Z"/></g></svg></div>
+
+            <div class="hero-show__frame">
+              <div class="hero-show__slides" id="hero-slides" aria-live="off">
+                <div class="hero-show__slide is-current" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                  <img src="../images/hero-desk.webp" alt="A desk with two monitors and a lamp by a large window in the evening" width="1200" height="800" fetchpriority="high">
+                </div>
+                <div class="hero-show__slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                  <img src="../images/hero-team.webp" alt="Four people around a laptop at a meeting table, smiling at the screen" width="1200" height="777" fetchpriority="low">
+                </div>
+                <div class="hero-show__slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                  <img src="../images/hero-innovative.webp" alt="A glowing light bulb drawn as a network of points on a dark blue background" width="612" height="344" fetchpriority="low">
+                </div>
+                <div class="hero-show__flip" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-show__controls" hidden>
+            <button class="hero-show__toggle" type="button" aria-label="Pause the slideshow">
+              <svg class="hero-show__icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg>
+              <svg class="hero-show__icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.6 8z"/></svg>
+            </button>
+            <div class="hero-show__picks" role="group" aria-label="Choose a photo">
+              <button class="hero-show__pick" type="button" aria-controls="hero-slides" aria-current="true">Creativity<span class="hero-show__bar"><span class="hero-show__fill"></span></span></button>
+              <button class="hero-show__pick" type="button" aria-controls="hero-slides">Teamwork<span class="hero-show__bar"><span class="hero-show__fill"></span></span></button>
+              <button class="hero-show__pick" type="button" aria-controls="hero-slides">Innovation<span class="hero-show__bar"><span class="hero-show__fill"></span></span></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
