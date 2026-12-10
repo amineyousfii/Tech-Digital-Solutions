@@ -1,0 +1,108 @@
+/* FAQ page. Uses tokens.css only; the question list itself (.faq__item) is in sections.css. */
+
+.faq-page {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* Topics: a 2×2 grid on phones, one row of four on tablets, a list that stays beside the questions on desktop */
+.faq-topics ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.faq-topics a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-small);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.faq-topics a:hover {
+  border-color: var(--color-ink);
+  background: var(--color-tile);
+}
+
+.faq-topics a[aria-current="true"] {
+  border-color: var(--color-cobalt);
+  color: var(--color-cobalt-deep);
+}
+
+.faq-topics__count {
+  color: var(--color-text-muted);
+  font-weight: var(--fw-regular);
+  font-variant-numeric: tabular-nums;
+}
+
+.faq-group + .faq-group {
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 48rem) {
+  .faq-topics ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.faq-group h2 {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-title);
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 64rem) {
+  .faq-page {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .faq-topics {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+
+  .faq-topics ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-left: 1px solid var(--color-line);
+  }
+
+  .faq-topics a {
+    min-height: 44px;
+    margin-left: -1px;
+    padding: 0 var(--space-4);
+    border: 0;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+    font-size: var(--fs-base);
+  }
+
+  .faq-topics a:hover {
+    background: none;
+    border-left-color: var(--color-line-strong);
+    color: var(--color-cobalt);
+  }
+
+  /* The topic you're reading, set by js/faq.js */
+  .faq-topics a[aria-current="true"] {
+    border-left-color: var(--color-cobalt);
+    color: var(--color-cobalt);
+  }
+}

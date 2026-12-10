@@ -1,0 +1,304 @@
+/* Sections used on more than one page (home, pricing, …). Uses tokens.css only. */
+
+/* First section of an inner page (pricing, FAQ): it sits right under the header, so less space on top */
+.page-intro {
+  padding-top: clamp(var(--space-6), 1rem + 4vw, var(--space-8));
+}
+
+/* Section heading: title left, intro and link right on desktop */
+.section-head {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+}
+
+.section-head h2 {
+  max-width: 18ch;
+}
+
+.section-head__intro > * + * {
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 64rem) {
+  .section-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+  }
+}
+
+/* Notes under the plan cards (the cards themselves live in base.css) */
+.plans__notes {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  max-width: var(--measure);
+  color: var(--color-text-muted);
+}
+
+/* FAQ: native details/summary accordion; heading on the left on desktop */
+.faq__inner {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.faq__head > * + * {
+  margin-top: var(--space-4);
+}
+
+.faq__head p {
+  max-width: 28rem;
+  color: var(--color-text-muted);
+}
+
+.faq__list {
+  border-top: 1px solid var(--color-line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding-block: var(--space-5);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-title);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary:hover {
+  color: var(--color-cobalt);
+}
+
+.faq__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--color-cobalt);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.faq__icon-v {
+  transform-origin: center;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.faq__item[open] .faq__icon-v {
+  transform: scaleY(0);
+}
+
+.faq__answer {
+  padding-bottom: var(--space-5);
+}
+
+.faq__answer p {
+  max-width: 60ch;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 64rem) {
+  .faq__inner {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .faq__head {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+}
+
+/* Contact: last band on ink, details on the left, the form on a white card */
+.contact__inner {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.contact__intro > * + * {
+  margin-top: var(--space-5);
+}
+
+.contact__intro h2 {
+  max-width: 14ch;
+}
+
+.contact__intro h2:focus {
+  outline: none;
+}
+
+.contact__intro .lead {
+  max-width: 30rem;
+  color: var(--color-on-ink-muted);
+}
+
+.contact__details {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-6);
+}
+
+.contact__details li,
+.contact__details a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.contact__details .icon {
+  color: var(--color-tram);
+}
+
+.contact__card {
+  padding: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-lg);
+}
+
+.contact-form__grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.contact-form__status:not(:empty) {
+  margin-top: var(--space-5);
+}
+
+.contact-form__status .notice a {
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere; /* the long email address must not push the card wider on phones */
+}
+
+.contact-form__submit {
+  width: 100%;
+  margin-top: var(--space-6);
+}
+
+.contact-success {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.contact-success[hidden],
+.contact-form[hidden] {
+  display: none;
+}
+
+.contact-success__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.contact-success__icon .icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.25;
+}
+
+.contact-success h3 {
+  font-size: var(--fs-lg);
+}
+
+.contact-success h3:focus {
+  outline: none;
+}
+
+.contact-success .btn {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 37.5rem) {
+  .contact-form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-form__wide {
+    grid-column: 1 / -1;
+  }
+
+  .contact-form__submit {
+    width: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .contact__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .contact__card {
+    padding: var(--space-7);
+  }
+}
+
+
+/* Project card: screenshot in a browser frame, then name and text (home and Work page) */
+.project {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.project__shot img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project__body > * + * {
+  margin-top: var(--space-3);
+}
+
+.project__body :is(h2, h3) {
+  margin-top: var(--space-4);
+}
+
+.project__body .btn--quiet {
+  margin-top: var(--space-2);
+}
+
+.project__meta {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-small);
+  color: var(--color-text-muted);
+}
+
+/* Under the send button: what happens to the details, with a link to the privacy page */
+.contact-form__note {
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-small);
+  color: var(--color-text-muted);
+}
+
+.contact-form__note a {
+  display: inline-block;
+  padding-block: 11px; /* 44px tall tap area without moving the layout */
+  margin-block: -11px;
+}

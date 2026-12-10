@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide | Tech Digital Solutions redesign</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <!-- The guide also loads the page files, to show their components -->
+  <link rel="stylesheet" href="css/pricing.css">
+  <link rel="stylesheet" href="css/work.css">
+  <link rel="stylesheet" href="css/faq.css">
+  <style>
+    /* Page-only layout for the guide itself */
+    .sg-block { padding-block: var(--space-8); border-bottom: 1px solid var(--color-line); }
+    .sg-block > .container > h2 { margin-bottom: var(--space-2); }
+    .sg-block > .container > p { max-width: var(--measure); margin-bottom: var(--space-6); }
+    .sg-cols > div > h3 { font-size: var(--fs-md); line-height: var(--lh-title); margin-bottom: var(--space-3); }
+    .sg-toc { display: grid; gap: var(--space-2) var(--space-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+    .sg-toc a { display: inline-flex; align-items: center; min-height: 32px; }
+    .sg-grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+    .sg-cols { display: grid; gap: var(--space-6); }
+    @media (min-width: 48rem) { .sg-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); } .sg-cols--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .sg-list { display: grid; gap: var(--space-2); font-size: var(--fs-sm); line-height: var(--lh-small); }
+    ol.sg-list { padding-left: 1.25em; list-style: decimal; }
+    .sg-caption { margin-top: var(--space-3); }
+    .swatch { border: 1px solid var(--color-line); border-radius: var(--radius-md); overflow: hidden; background: var(--color-paper); }
+    .swatch__chip { height: 5.5rem; display: flex; align-items: flex-end; padding: var(--space-3); font-weight: var(--fw-bold); font-size: var(--fs-sm); }
+    .swatch__body { padding: var(--space-4); font-size: var(--fs-sm); line-height: var(--lh-small); }
+    .swatch__body strong { display: block; font-size: var(--fs-base); }
+    .swatch__body code { font-family: inherit; color: var(--color-text-muted); }
+    .type-row { display: grid; gap: var(--space-2) var(--space-6); grid-template-columns: 1fr; padding-block: var(--space-5); border-top: 1px solid var(--color-line); }
+    .type-row:first-of-type { border-top: 0; padding-top: 0; }
+    .type-row__meta { font-size: var(--fs-sm); color: var(--color-text-muted); }
+    @media (min-width: 48rem) { .type-row { grid-template-columns: 12rem 1fr; align-items: baseline; } }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+    .panel { padding: var(--space-6); border-radius: var(--radius-lg); }
+    .panel + .panel { margin-top: var(--space-5); }
+    .panel--line { border: 1px solid var(--color-line); }
+    .space-bar { display: flex; align-items: center; gap: var(--space-4); font-size: var(--fs-sm); }
+    .space-bar span:first-child { width: 4rem; color: var(--color-text-muted); }
+    .space-bar i { display: block; height: 12px; background: var(--color-cobalt); border-radius: 2px; }
+    .shape-demo { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+    .shape-demo div { height: 7rem; display: grid; place-items: center; background: var(--color-tile); border: 1px solid var(--color-line); font-size: var(--fs-sm); text-align: center; }
+    .sg-ink { padding: clamp(var(--space-4), 3vw, var(--space-7)); border-radius: var(--radius-lg); }
+    .sg-form-states { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+    @media (min-width: 64rem) { .sg-form-states { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+    .sg-frame { padding: var(--space-6); border: 1px dashed var(--color-line-strong); border-radius: var(--radius-md); }
+    .sg-h2 { font-size: var(--fs-xl); line-height: var(--lh-heading); font-weight: var(--fw-heavy); letter-spacing: var(--tracking-heading); margin-bottom: 0; }
+    .sg-faq-title { font-size: var(--fs-lg); line-height: var(--lh-title); margin-bottom: var(--space-2); }
+    .sg-swatches-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); font-size: var(--fs-sm); }
+    .sg-band { flex: 1 1 8rem; padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-paper); }
+    .sg-band--tile { background: var(--color-tile); }
+    .sg-band--ink { flex-basis: 12rem; background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-ink); }
+    .sg-table-wrap { overflow-x: auto; border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+    .sg-table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: var(--fs-sm); line-height: var(--lh-small); text-align: left; }
+    .sg-table th, .sg-table td { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-line); vertical-align: top; }
+    .sg-table thead th { border-top: 0; background: var(--color-tile); }
+    code { font-size: 0.9em; }
+    /* A still picture of the chat: the real panel and button, taken out of their fixed position */
+    .sg-chat { display: flex; flex-direction: column-reverse; align-items: flex-end; gap: var(--space-3); } /* panel above its button, as on the site */
+    .sg-chat .chat { position: static; inset: auto; width: min(25rem, 100%); height: 32rem; border: 1px solid var(--color-line); border-radius: var(--radius-lg); animation: none; }
+    .sg-chat .chat-toggle { position: static; }
+    .icons-demo { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+    .icons-demo figure { display: grid; justify-items: center; gap: var(--space-2); font-size: var(--fs-sm); color: var(--color-text-muted); }
+    .icons-demo .icon { width: 24px; height: 24px; color: var(--color-ink); }
+    .tiles-demo { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); }
+    .shot-demo { max-width: 44rem; }
+  </style>
+  <script>
+    // ?motion forces motion on for testing when the system asks for reduced motion
+    if (/[?&]motion(=|&|$)/.test(location.search)) document.documentElement.classList.add("force-motion");
+  </script>
+  <script src="js/site.js" defer></script>
+  <script src="js/chat.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="logo" href="./">
+        <svg viewBox="148 116 212 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="25" stroke-linejoin="round"><path d="M165 246 266 135"/><path d="M281 187 344 249"/><path d="M197 267 247 220 291 264"/></g></svg>
+        <span>Tech Digital Solutions</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <svg class="icon icon--open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span class="visually-hidden" data-menu-label>Open menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list" role="list">
+          <li><a class="site-nav__link" href="./#services">Services</a></li>
+          <li><a class="site-nav__link" href="work.html">Work</a></li>
+          <li><a class="site-nav__link" href="pricing.html">Pricing</a></li>
+          <li><a class="site-nav__link" href="./#about">About</a></li>
+          <li><a class="site-nav__link" href="faq.html">FAQ</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm site-nav__cta" href="./#contact">Get a quote</a>
+        <div class="site-nav__contact">
+          <a href="mailto:Techdigitalsolutions@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Techdigitalsolutions@gmail.com
+          </a>
+          <a href="tel:+351517970647">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +351 517 970 647
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="sg-block" aria-labelledby="sg-title">
+      <div class="container">
+        <div class="section-head">
+          <h1 id="sg-title">Style guide</h1>
+          <div class="section-head__intro">
+            <p class="lead">The building blocks of the redesign. Every page uses these colors, type sizes and components, so the site looks like one piece.</p>
+            <p class="small muted">Updated 10 December 2026. Everything below uses the site's own stylesheets. The rules and the reasons behind them are in <code>DESIGN.md</code>.</p>
+          </div>
+        </div>
+        <nav aria-label="Contents">
+          <ul class="sg-toc" role="list">
+            <li><a href="#color">Color</a></li>
+            <li><a href="#type">Typography</a></li>
+            <li><a href="#space">Spacing and layout</a></li>
+            <li><a href="#buttons">Buttons and links</a></li>
+            <li><a href="#labels">Tags, badges, placeholders</a></li>
+            <li><a href="#forms">Contact form</a></li>
+            <li><a href="#cards">Plan cards</a></li>
+            <li><a href="#compare">Comparison table</a></li>
+            <li><a href="#projects">Project cards</a></li>
+            <li><a href="#faq">Questions</a></li>
+            <li><a href="#sections">Section headings</a></li>
+            <li><a href="#chrome">Header, footer and chat</a></li>
+            <li><a href="#tiles">Tile motif</a></li>
+            <li><a href="#icons">Icons and screenshots</a></li>
+            <li><a href="#pages">Page map and files</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Color -->
+    <section class="sg-block" aria-labelledby="color">
+      <div class="container">
+        <h2 id="color">Color</h2>
+        <p class="muted">One brand blue for every action, one warm accent used sparingly, and navy ink instead of black. Contrast is shown against white unless noted.</p>
+        <div class="sg-grid">
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-cobalt);color:#fff">Aa</div><div class="swatch__body"><strong>Cobalt</strong><code>#2952E3</code><br>Primary: buttons, links, focus. 6.2:1</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-cobalt-deep);color:#fff">Aa</div><div class="swatch__body"><strong>Cobalt deep</strong><code>#1D3BB0</code><br>Hover and pressed. 9.1:1</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-cobalt-soft);color:var(--color-cobalt-deep)">Aa</div><div class="swatch__body"><strong>Cobalt soft</strong><code>#E4EBFD</code><br>Tags, featured table column. Deep text 7.6:1</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-tram);color:var(--color-ink)">Aa</div><div class="swatch__body"><strong>Tram yellow</strong><code>#FFC43D</code><br>Accent fill only (badge, button and focus ring on ink), with ink text. 10.2:1</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-ink);color:#fff">Aa</div><div class="swatch__body"><strong>Ink</strong><code>#13203B</code><br>Text and dark sections. 16.2:1</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-text-muted);color:#fff">Aa</div><div class="swatch__body"><strong>Muted</strong><code>#55607A</code><br>Secondary text. 6.3:1, 5.8:1 on tile</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-tile);color:var(--color-ink)">Aa</div><div class="swatch__body"><strong>Tile white</strong><code>#F2F5FC</code><br>Alternate section background</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-line);color:var(--color-ink)">Aa</div><div class="swatch__body"><strong>Line</strong><code>#DCE2EE</code> and <code>#8792AB</code><br>Borders; strong for inputs. 3.1:1</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-ink);color:var(--color-on-ink-muted)">Aa</div><div class="swatch__body"><strong>Muted on ink</strong><code>#AEB8CF</code><br>Secondary text on ink. 8.1:1 on ink</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-ink);color:var(--color-link-on-ink)">Aa</div><div class="swatch__body"><strong>Link on ink</strong><code>#9DB4FF</code><br>Links on ink. 8:1 on ink</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-ink-raised);color:#fff">Aa</div><div class="swatch__body"><strong>Ink raised</strong><code>#1C2B4B</code><br>Dividers in the footer</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-success-soft);color:var(--color-success)">Sent</div><div class="swatch__body"><strong>Success</strong><code>#0E7450</code><br>The sent-message confirmation. 5.1:1 on soft</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-paper);color:var(--color-warning)">[text]</div><div class="swatch__body"><strong>Warning</strong><code>#9A6200</code><br>Placeholder text. 5.1:1 on white, 4.7:1 on tile</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background:var(--color-error-soft);color:var(--color-error)">Error</div><div class="swatch__body"><strong>Error</strong><code>#C0322B</code><br>Form errors and a message that didn't send. 4.8:1 on soft</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="sg-block" aria-labelledby="type">
+      <div class="container">
+        <h2 id="type">Typography</h2>
+        <p class="muted">Schibsted Grotesk for everything. Heavy and tight for headlines, regular and roomy for reading. Sentence case, never all caps.</p>
+        <div class="type-row"><div class="type-row__meta">Display, h1<br>40–64px, 800, 1.02</div><div class="display">Websites that bring you customers</div></div>
+        <div class="type-row"><div class="type-row__meta">Section, h2<br>32–46px, 800, 1.1</div><h2 style="margin:0">Pick a plan, launch in days</h2></div>
+        <div class="type-row"><div class="type-row__meta">Title, h3<br>22–26px, 700, 1.25</div><h3>Website and online shop</h3></div>
+        <div class="type-row"><div class="type-row__meta">Lead<br>20px, 400, 1.5</div><p class="lead">We design, build and launch your site, then show you how to update it yourself.</p></div>
+        <div class="type-row"><div class="type-row__meta">Body<br>17px, 400, 1.6</div><p>Every plan includes a mobile-friendly website, basic SEO setup and links to your social profiles. Prices are starting points; we confirm the exact quote once we know what you need.</p></div>
+        <div class="type-row"><div class="type-row__meta">Small<br>14px, 400, 1.45</div><p class="small muted">Usually ready in 5 to 7 days. Prices include one round of revisions.</p></div>
+      </div>
+    </section>
+
+    <!-- Spacing and shape -->
+    <section class="sg-block" aria-labelledby="space">
+      <div class="container">
+        <h2 id="space">Spacing and layout</h2>
+        <p class="muted">A 4px scale for every gap. Radius grows with the size of the thing: small for controls, medium for cards, large for panels.</p>
+        <div class="stack" style="--stack-gap: var(--space-2); margin-bottom: var(--space-7)">
+          <div class="space-bar"><span>4px</span><i style="width:var(--space-1)"></i></div>
+          <div class="space-bar"><span>8px</span><i style="width:var(--space-2)"></i></div>
+          <div class="space-bar"><span>12px</span><i style="width:var(--space-3)"></i></div>
+          <div class="space-bar"><span>16px</span><i style="width:var(--space-4)"></i></div>
+          <div class="space-bar"><span>24px</span><i style="width:var(--space-5)"></i></div>
+          <div class="space-bar"><span>32px</span><i style="width:var(--space-6)"></i></div>
+          <div class="space-bar"><span>48px</span><i style="width:var(--space-7)"></i></div>
+          <div class="space-bar"><span>64px</span><i style="width:var(--space-8)"></i></div>
+          <div class="space-bar"><span>96px</span><i style="width:var(--space-9)"></i></div>
+          <div class="space-bar"><span>128px</span><i style="width:var(--space-10)"></i></div>
+        </div>
+        <div class="shape-demo" style="margin-bottom:var(--space-7)">
+          <div style="border-radius:var(--radius-sm)">8px<br>buttons, inputs, tiles</div>
+          <div style="border-radius:var(--radius-md)">14px<br>cards, screenshots</div>
+          <div style="border-radius:var(--radius-lg)">24px<br>large panels</div>
+          <div style="border-radius:var(--radius-md);background:var(--color-paper);box-shadow:var(--shadow-lift)">Lift shadow<br>header, menus</div>
+        </div>
+        <div class="sg-cols">
+          <div>
+            <h3>Breakpoints</h3>
+            <ul class="sg-list" role="list">
+              <li><strong>Under 600px:</strong> phones, one column, menu and chat full screen</li>
+              <li><strong>600px</strong> (37.5rem): plan cards lay out side by side inside</li>
+              <li><strong>768px</strong> (48rem): two-column grids, comparison table becomes a real table</li>
+              <li><strong>1024px</strong> (64rem): inline navigation, asymmetric splits, sticky side columns</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Layout</h3>
+            <ul class="sg-list" role="list">
+              <li>Content width 1200px with a 20–32px side gutter</li>
+              <li>Section padding 64px on phones, up to 128px on wide screens</li>
+              <li>Splits on desktop: 7/5 section heads and featured project, 5/7 contact, 4/8 home FAQ, 3/9 FAQ page</li>
+              <li>Header 64px on phones, 72px from 1024px; anchors land below it</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons and links -->
+    <section class="sg-block" aria-labelledby="buttons">
+      <div class="container">
+        <h2 id="buttons">Buttons and links</h2>
+        <p class="muted">One primary button per view. Labels say what happens. Press Tab to see the focus ring: cobalt on light surfaces, tram yellow on ink.</p>
+        <div class="panel panel--line">
+          <div class="row">
+            <a class="btn btn--primary" href="#buttons">Get a quote</a>
+            <a class="btn btn--primary is-hover" href="#buttons">Hover</a>
+            <a class="btn btn--secondary" href="#buttons">See plans and prices</a>
+            <a class="btn btn--quiet" href="#buttons">Read the FAQ</a>
+            <a class="btn btn--quiet" href="https://amineyousfii.github.io/Travel-Website/" target="_blank" rel="noopener">Visit the live site <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="visually-hidden">(opens in a new tab)</span></a>
+            <button class="btn btn--primary" type="button" disabled>Sending…</button>
+            <a class="btn btn--primary btn--sm" href="#buttons">Get a quote</a>
+          </div>
+          <nav class="page-links" aria-label="Example: on this page" style="margin-top:var(--space-6)">
+            <ul role="list">
+              <li><a class="btn btn--quiet" href="#cards"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Plan cards</a></li>
+              <li><a class="btn btn--quiet" href="#compare"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Comparison table</a></li>
+              <li><a class="btn btn--quiet" href="#faq"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>Questions</a></li>
+            </ul>
+          </nav>
+          <p class="small muted" style="margin-top:var(--space-2)">"On this page" links: quiet buttons with a down arrow, under the intro of a long page (pricing).</p>
+          <p style="margin-top:var(--space-5)">Links inside text look <a href="#buttons">like this</a> and get a thicker underline on hover.</p>
+        </div>
+        <div class="panel on-ink">
+          <div class="row">
+            <a class="btn btn--on-ink" href="#buttons">Get a quote</a>
+            <a class="btn btn--secondary" href="#buttons">Email us</a>
+          </div>
+          <p class="muted" style="margin-top:var(--space-5)">On ink, the main button turns tram yellow and links turn <a href="#buttons">light blue</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tags, badges, placeholders -->
+    <section class="sg-block" aria-labelledby="labels">
+      <div class="container">
+        <h2 id="labels">Tags, badges and placeholders</h2>
+        <p class="muted">Small labels with one job each. Never all caps.</p>
+        <div class="sg-cols sg-cols--3">
+          <div class="stack">
+            <div><span class="tag">Online shop</span></div>
+            <p class="small"><strong>Tag:</strong> what kind of thing this is (a project type, who a plan is for).</p>
+          </div>
+          <div class="stack">
+            <div><span class="badge">Recommended</span></div>
+            <p class="small"><strong>Badge:</strong> tram yellow, used only for the recommended plan.</p>
+          </div>
+          <div class="stack">
+            <p><span class="placeholder">[placeholder: how quickly you reply]</span></p>
+            <p class="small"><strong>Placeholder:</strong> marks text the owner still has to supply. Never replaced with an invented testimonial, logo, number or price.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact form -->
+    <section class="sg-block section--tile" aria-labelledby="forms">
+      <div class="container">
+        <h2 id="forms">Contact form</h2>
+        <p class="muted">The last band of every page: ink, with the form on a white card. Labels stay above the field, errors say how to fix the problem, and a sent form is replaced by a confirmation. Links with <code>data-plan</code> or <code>data-need</code>, or <code>?plan=</code> and <code>?need=</code> in the address, fill in the two menus.</p>
+        <div class="on-ink sg-ink">
+          <div class="sg-form-states">
+            <div class="card on-paper contact__card">
+              <form class="contact-form" novalidate onsubmit="return false" aria-label="Example: form with an error">
+                <div class="contact-form__grid">
+                  <div class="field">
+                    <label for="sg-name">Your name</label>
+                    <input id="sg-name" name="name" autocomplete="off" value="Rita">
+                  </div>
+                  <div class="field is-invalid">
+                    <label for="sg-email">Email</label>
+                    <input id="sg-email" name="email" type="email" autocomplete="off" value="rita@" aria-invalid="true" aria-describedby="sg-email-error">
+                    <p class="field__error" id="sg-email-error"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>Enter a full email address, like name@example.com.</span></p>
+                  </div>
+                  <div class="field">
+                    <label for="sg-need">What do you need?</label>
+                    <select id="sg-need" name="need"><option>A new website</option><option selected>An online shop</option><option>A redesign of my website</option><option>Branding</option><option>Marketing</option><option>Support for my website</option><option>Not sure yet</option></select>
+                  </div>
+                  <div class="field">
+                    <label for="sg-plan">Plan</label>
+                    <select id="sg-plan" name="plan"><option>Not sure yet</option><option>Basic, 299€</option><option selected>Advanced, 499€</option><option>Premium, 999€</option></select>
+                  </div>
+                  <div class="field contact-form__wide">
+                    <label for="sg-message">Tell us about your project</label>
+                    <textarea id="sg-message" name="message" aria-describedby="sg-message-hint"></textarea>
+                    <p class="field__hint" id="sg-message-hint">A few lines is enough: what your business does and what you'd like the site to do.</p>
+                  </div>
+                </div>
+                <div class="contact-form__status"><div class="notice notice--error"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span><strong>Your message wasn't sent.</strong> Check your connection and try again, or email us at <a href="mailto:Techdigitalsolutions@gmail.com">Techdigitalsolutions@gmail.com</a>.</span></div></div>
+                <button class="btn btn--primary contact-form__submit" type="submit">Send message</button>
+                <p class="contact-form__note">We use your details only to reply and prepare your quote. <a href="privacy.html#contact-form">How we handle your data</a></p>
+              </form>
+            </div>
+            <div class="card on-paper contact__card">
+              <div class="contact-success">
+                <span class="contact-success__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <h3>Message sent</h3>
+                <p>Thanks, Rita. We'll reply to <strong>rita@example.com</strong> <span class="placeholder">[placeholder: how quickly you reply]</span>.</p>
+                <p class="muted">Next, we read your message, suggest the plan that fits and send you a quote.</p>
+                <button class="btn btn--secondary" type="button">Send another message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="small muted sg-caption">Left: a field with an error and a message that didn't send. Right: what replaces the form once it is sent. "Rita" is example text.</p>
+      </div>
+    </section>
+
+    <!-- Plan cards -->
+    <section class="sg-block" aria-labelledby="cards">
+      <div class="container">
+        <h2 id="cards">Plan cards</h2>
+        <p class="muted">White cards with a 1px border, no shadows. The recommended plan gets a 2px cobalt border and the badge. On desktop the names, prices, lists and buttons line up across the three cards; on tablets each card puts its price on the left and the list on the right.</p>
+        <div class="plans__grid">
+          <article class="card plan" aria-labelledby="sg-plan-basic">
+            <div class="plan__head"><h3 id="sg-plan-basic">Basic</h3></div>
+            <p class="plan__lead">A professional website and the basics to get found online.</p>
+            <p class="plan__price"><span class="price">299€</span></p>
+            <p class="plan__time">Usually ready in 5–7 days</p>
+            <ul class="plan__list" role="list">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Professional website</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Basic branding</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>SEO setup</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Social media integration</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Basic digital marketing setup</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>1 round of revisions</span></li>
+            </ul>
+            <a class="btn btn--secondary" href="pricing.html?plan=basic#contact">Choose Basic</a>
+          </article>
+          <article class="card plan plan--featured" aria-labelledby="sg-plan-advanced">
+            <div class="plan__head"><h3 id="sg-plan-advanced">Advanced</h3><span class="badge">Recommended</span></div>
+            <p class="plan__lead">A custom website with a brand identity to match.</p>
+            <p class="plan__price"><span class="price">499€</span></p>
+            <p class="plan__time">Usually ready in 10–14 days</p>
+            <ul class="plan__list" role="list">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Custom website</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Brand identity package</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>SEO optimization</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Social media setup</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Marketing strategy</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>3 rounds of revisions</span></li>
+            </ul>
+            <a class="btn btn--primary" href="pricing.html?plan=advanced#contact">Choose Advanced</a>
+          </article>
+          <article class="card plan" aria-labelledby="sg-plan-premium">
+            <div class="plan__head"><h3 id="sg-plan-premium">Premium</h3></div>
+            <p class="plan__lead">A full custom build, full branding, and ads to bring in customers.</p>
+            <p class="plan__price"><span class="price">999€</span></p>
+            <p class="plan__time">Usually ready in 20–30 days</p>
+            <ul class="plan__list" role="list">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Advanced custom website</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Full branding</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Advanced SEO</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Social media and ads</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Complete marketing strategy</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Unlimited revisions</span></li>
+            </ul>
+            <a class="btn btn--secondary" href="pricing.html?plan=premium#contact">Choose Premium</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison table -->
+    <section class="sg-block section--tile" aria-labelledby="compare">
+      <div class="container">
+        <h2 id="compare">Comparison table</h2>
+        <p class="muted">Pricing page. From 768px it's a table whose plan names stay under the header while you scroll, with the recommended column tinted. On phones each row becomes a short list with the plan name beside each value. Three of its nine rows:</p>
+        <div class="compare">
+          <table class="compare__table" role="table" aria-labelledby="compare">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col"><span class="visually-hidden">What's included</span></th>
+                <th role="columnheader" scope="col">Basic</th>
+                <th role="columnheader" scope="col" class="is-featured">Advanced <span class="badge">Recommended</span></th>
+                <th role="columnheader" scope="col">Premium</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row" class="compare__price">
+                <th role="rowheader" scope="row">Starting price</th>
+                <td role="cell"><span class="compare__plan" aria-hidden="true">Basic</span><span class="compare__value"><span class="price">299€</span></span></td>
+                <td role="cell" class="is-featured"><span class="compare__plan" aria-hidden="true">Advanced</span><span class="compare__value"><span class="price">499€</span></span></td>
+                <td role="cell"><span class="compare__plan" aria-hidden="true">Premium</span><span class="compare__value"><span class="price">999€</span></span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Usually ready in</th>
+                <td role="cell"><span class="compare__plan" aria-hidden="true">Basic</span><span class="compare__value">5–7 days</span></td>
+                <td role="cell" class="is-featured"><span class="compare__plan" aria-hidden="true">Advanced</span><span class="compare__value">10–14 days</span></td>
+                <td role="cell"><span class="compare__plan" aria-hidden="true">Premium</span><span class="compare__value">20–30 days</span></td>
+              </tr>
+              <tr role="row">
+                <th role="rowheader" scope="row">Support after launch</th>
+                <td role="cell"><span class="compare__plan" aria-hidden="true">Basic</span><span class="compare__value"><a href="pricing.html#support">Optional support plan</a></span></td>
+                <td role="cell" class="is-featured"><span class="compare__plan" aria-hidden="true">Advanced</span><span class="compare__value"><a href="pricing.html#support">Optional support plan</a></span></td>
+                <td role="cell"><span class="compare__plan" aria-hidden="true">Premium</span><span class="compare__value"><span class="compare__yes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Included</span></span></td>
+              </tr>
+            </tbody>
+            <tfoot role="rowgroup">
+              <tr role="row">
+                <td role="cell"></td>
+                <td role="cell"><a class="btn btn--secondary" href="pricing.html?plan=basic#contact">Choose Basic</a></td>
+                <td role="cell" class="is-featured"><a class="btn btn--primary" href="pricing.html?plan=advanced#contact">Choose Advanced</a></td>
+                <td role="cell"><a class="btn btn--secondary" href="pricing.html?plan=premium#contact">Choose Premium</a></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project cards -->
+    <section class="sg-block" aria-labelledby="projects">
+      <div class="container">
+        <h2 id="projects">Project cards</h2>
+        <p class="muted">A screenshot in a browser frame, a type tag, the name, one sentence, and the facts: client, what we did, year. A live link only when the site is online. Two per row from 768px on the Work page; one featured and two side by side on the home page.</p>
+        <ul class="work-grid" role="list">
+            <li>
+              <article class="project" aria-labelledby="sg-project-chez-ali">
+                <figure class="browser project__shot">
+                  <div class="browser__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <img src="../images/restaurant.webp" alt="Chez Ali home page: a burger on a dark wooden table under the heading Bienvenue Chez Ali, with a button to see the menu" width="1280" height="720" loading="lazy">
+                </figure>
+                <div class="project__body">
+                  <span class="tag">Restaurant</span>
+                  <h3 id="sg-project-chez-ali">Chez Ali</h3>
+                  <p>A French-language website for a restaurant, with full-screen food photography and the menu one tap from the home page.</p>
+                  <dl class="project__facts">
+                    <div><dt>Client</dt><dd><span class="placeholder">[placeholder: client name, or concept project]</span></dd></div>
+                    <div><dt>What we did</dt><dd><span class="placeholder">[placeholder: for example design, build, branding]</span></dd></div>
+                    <div><dt>Year</dt><dd><span class="placeholder">[placeholder]</span></dd></div>
+                  </dl>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="project" aria-labelledby="sg-project-travelx">
+                <figure class="browser project__shot">
+                  <div class="browser__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <img src="../images/travel.webp" alt="TravelX home page: a cliffside road above a turquoise lake, with the headline Let's Embark On Your Dream Journey and a destination search box" width="1317" height="613" loading="lazy">
+                </figure>
+                <div class="project__body">
+                  <span class="tag">Travel</span>
+                  <h3 id="sg-project-travelx">TravelX</h3>
+                  <p>A travel website where visitors search for destinations, read about the trips and sign up.</p>
+                  <dl class="project__facts">
+                    <div><dt>Client</dt><dd><span class="placeholder">[placeholder: client name, or concept project]</span></dd></div>
+                    <div><dt>What we did</dt><dd><span class="placeholder">[placeholder: for example design, build, branding]</span></dd></div>
+                    <div><dt>Year</dt><dd><span class="placeholder">[placeholder]</span></dd></div>
+                  </dl>
+                <a class="btn btn--quiet" href="https://amineyousfii.github.io/Travel-Website/" target="_blank" rel="noopener">Visit the live site <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="visually-hidden">(opens in a new tab)</span></a>
+                </div>
+              </article>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="sg-block section--tile" aria-labelledby="faq">
+      <div class="container">
+        <h2 id="faq">Questions</h2>
+        <p class="muted">Native details and summary, so they open with the keyboard and without JavaScript. The plus turns into a minus. On the FAQ page, topics sit beside the questions on desktop and mark the topic you're reading; a link like <code>faq.html#hosting</code> opens that question.</p>
+        <div class="faq-page">
+          <nav class="faq-topics" aria-label="Example: topics">
+            <ul role="list">
+              <li><a href="faq.html#start" aria-current="true"><span>Getting started</span><span class="faq-topics__count">6<span class="visually-hidden"> questions</span></span></a></li>
+              <li><a href="faq.html#prices"><span>Prices and payment</span><span class="faq-topics__count">5<span class="visually-hidden"> questions</span></span></a></li>
+              <li><a href="faq.html#websites"><span>Websites and marketing</span><span class="faq-topics__count">6<span class="visually-hidden"> questions</span></span></a></li>
+              <li><a href="faq.html#after-launch"><span>After launch</span><span class="faq-topics__count">3<span class="visually-hidden"> questions</span></span></a></li>
+            </ul>
+          </nav>
+          <div class="faq-group">
+            <h3 class="sg-faq-title">Getting started</h3>
+            <div class="faq__list">
+              <details class="faq__item">
+                <summary><span>How do I get started?</span><svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="faq__icon-v" d="M12 5v14"/></svg></summary>
+                <div class="faq__answer"><p>Send us a message with the contact form, ask in the chat, or email or call us. Tell us what your business does and what you need, and we'll suggest the plan that fits and send you a quote.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary><span>What services do you offer?</span><svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="faq__icon-v" d="M12 5v14"/></svg></summary>
+                <div class="faq__answer"><p>We design and build websites and online shops, create branding (logo, colors, fonts and graphic design), and set up your marketing: SEO, social media, ads and a marketing strategy. We also redesign existing websites and offer support after launch.</p></div>
+              </details>
+              <details class="faq__item">
+                <summary><span>Which plan should I choose?</span><svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="faq__icon-v" d="M12 5v14"/></svg></summary>
+                <div class="faq__answer"><p>Basic gives you a professional website and the basics to get found online. Advanced is a custom website with a brand identity to match. Premium is a full custom build with full branding and ads to bring in customers. <a href="pricing.html#compare">Compare the plans</a>, or tell us about your business and we'll suggest one.</p></div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section headings -->
+    <section class="sg-block" aria-labelledby="sections">
+      <div class="container">
+        <h2 id="sections">Section headings</h2>
+        <p class="muted">Every section opens the same way: the heading on the left, a short intro and at most one link on the right (stacked on phones). The first section of an inner page has less space on top and carries the page's h1. Sections alternate white and tile white; the contact band and footer are ink.</p>
+        <div class="sg-frame">
+          <div class="section-head" style="margin-bottom:0">
+            <h3 class="sg-h2">Support after launch</h3>
+            <div class="section-head__intro">
+              <p>Once your site is live, you can update it yourself or have us look after it.</p>
+              <a class="btn btn--quiet" href="pricing.html#support">See support options</a>
+            </div>
+          </div>
+        </div>
+        <div class="sg-swatches-row" aria-hidden="true">
+          <span class="sg-band">White</span><span class="sg-band sg-band--tile">Tile white</span><span class="sg-band">White</span><span class="sg-band sg-band--ink">Ink: contact and footer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Header, footer and chat -->
+    <section class="sg-block section--tile" aria-labelledby="chrome">
+      <div class="container">
+        <h2 id="chrome">Header, footer and chat</h2>
+        <div class="sg-cols">
+          <div class="stack">
+            <p><strong>Header:</strong> the real one is at the top of this page. It sticks, gains a shadow once you scroll, and shows the current page in cobalt (<code>aria-current="page"</code>). Below 1024px a 44px menu button opens a full-height panel with large links, the quote button, the email and the phone number.</p>
+            <p><strong>Footer:</strong> the real one is at the bottom. Ink, continuing the contact band: pages, contact details, social profiles once they exist, and the year.</p>
+            <p><strong>Chat:</strong> a labelled button at the bottom right opens a panel above it; on phones the button shows only the icon and the panel fills the screen. The note under the title says an AI answers and can make mistakes. The working chat is the button at the bottom right of this page (it answers on the live site only).</p>
+          </div>
+          <figure class="sg-chat" inert aria-label="Picture of the chat panel">
+<button class="chat-toggle" type="button">
+    <svg class="icon chat-toggle__open" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <svg class="icon chat-toggle__close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    <span class="chat-toggle__label">Ask a question</span>
+  </button>
+
+  <div class="chat">
+    <div class="chat__header">
+      <div>
+        <h2 class="chat__title">Ask Tech Digital Solutions</h2>
+        <p class="chat__note">An AI assistant answers here and can make mistakes. For an exact quote, use the contact form. <a href="privacy.html#chat">How we handle chat messages</a></p>
+      </div>
+      <button class="chat__close" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span class="visually-hidden">Close chat</span>
+      </button>
+    </div>
+
+    <div class="chat__body" aria-label="Conversation" tabindex="0">
+      <div class="chat__log" aria-live="polite">
+        <div class="chat-msg chat-msg--bot">Hi! Ask me about our services, plans, prices or timelines.</div>
+      </div>
+      <div class="chat__suggestions">
+        <button class="chat__chip" type="button">What's included in each plan?</button>
+        <button class="chat__chip" type="button">How long does a website take?</button>
+        <button class="chat__chip" type="button">Do you build online shops?</button>
+      </div>
+    </div>
+
+    <form class="chat__form">
+      <div class="chat__attachment" hidden>
+        <img src="data:," alt="Image to send">
+        <button class="btn btn--quiet" type="button">Remove image</button>
+      </div>
+      <input type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button class="chat__icon-btn" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        <span class="visually-hidden">Attach an image</span>
+      </button>
+      <label class="visually-hidden">Your message</label>
+      <textarea rows="1" maxlength="2000" placeholder="Write your question"></textarea>
+      <button class="chat__send" type="submit">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+        <span class="visually-hidden">Send</span>
+      </button>
+    </form>
+  </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tiles -->
+    <section class="sg-block section--tile" aria-labelledby="tiles">
+      <div class="container">
+        <h2 id="tiles">Tile motif</h2>
+        <p class="muted">Square patterns drawn from the logo's 45° bars, Lisbon azulejo corners and the wave of the calçada pavement. They mix with real project screenshots in the hero.</p>
+        <div class="tiles-demo">
+          <div class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="0" cy="0" r="22"/><circle cx="100" cy="0" r="22"/><circle cx="0" cy="100" r="22"/><circle cx="100" cy="100" r="22"/><path d="M50 30 70 50 50 70 30 50Z"/></g><path d="M50 12 88 50 50 88 12 50Z" fill="none" stroke="currentColor" stroke-width="4"/></svg></div>
+          <div class="tile tile--cobalt"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path d="M17 66 55 24"/><path d="M60 44 84 68"/><path d="M29 76 48 58 65 75"/></g></svg></div>
+          <div class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="26" y="26" width="48" height="48"/><rect x="26" y="26" width="48" height="48" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="8" fill="currentColor"/><g fill="currentColor"><path d="M0 0h16L0 16Z"/><path d="M100 0H84l16 16Z"/><path d="M0 100h16L0 84Z"/><path d="M100 100H84l16-16Z"/></g></svg></div>
+          <div class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="0" cy="0" r="50"/><circle cx="100" cy="0" r="50"/><circle cx="0" cy="100" r="50"/><circle cx="100" cy="100" r="50"/><circle cx="0" cy="0" r="32"/><circle cx="100" cy="0" r="32"/><circle cx="0" cy="100" r="32"/><circle cx="100" cy="100" r="32"/></g><circle cx="50" cy="50" r="6" fill="currentColor"/></svg></div>
+          <div class="tile tile--tram"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M-5 22q15-14 30 0t30 0 30 0 30 0"/><path d="M-5 50q15-14 30 0t30 0 30 0 30 0"/><path d="M-5 78q15-14 30 0t30 0 30 0 30 0"/></g></svg></div>
+          <div class="tile"><img src="../images/restaurant.webp" alt="Restaurant website project" width="1280" height="720" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icons and screenshots -->
+    <section class="sg-block" aria-labelledby="icons">
+      <div class="container">
+        <h2 id="icons">Icons and screenshots</h2>
+        <p class="muted">One icon set, Lucide, in the text color. Project screenshots sit in a plain browser frame, never on their own as decoration.</p>
+        <div class="icons-demo" style="margin-bottom:var(--space-7)">
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><figcaption>Menu</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><figcaption>Close</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><figcaption>Included</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><figcaption>Email</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><figcaption>Chat</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><figcaption>External link</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><figcaption>On this page</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><figcaption>Phone</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><figcaption>Location</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><figcaption>Error</figcaption></figure>
+          <figure><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg><figcaption>Open question</figcaption></figure>
+        </div>
+        <figure class="shot-demo">
+          <div class="browser">
+            <div class="browser__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="../images/restaurant.webp" alt="Home page of the Chez Ali restaurant website: dark wooden table with a burger and a menu button" width="1280" height="720" loading="lazy">
+          </div>
+          <figcaption class="small muted" style="margin-top:var(--space-3)">Screenshots are cropped to 16:9 from the top, lazy-loaded, sized with width and height, and their alt text says what is on screen.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Page map and files -->
+    <section class="sg-block" aria-labelledby="pages">
+      <div class="container">
+        <h2 id="pages">Page map and files</h2>
+        <p class="muted">Every page has the same header, the contact band, the footer and the chat. In between:</p>
+        <div class="sg-table-wrap">
+          <table class="sg-table">
+            <thead><tr><th scope="col">Page</th><th scope="col">Sections, in order</th><th scope="col">Page CSS</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="./">Home</a></th><td>Hero with the tile wall, services, our work, how we work and timelines, plans, about, questions</td><td><code>home.css</code></td></tr>
+              <tr><th scope="row"><a href="pricing.html">Pricing</a></th><td>Plans and prices, comparison table, support after launch, payment questions</td><td><code>pricing.css</code></td></tr>
+              <tr><th scope="row"><a href="work.html">Work</a></th><td>Our work: six project cards</td><td><code>work.css</code></td></tr>
+              <tr><th scope="row"><a href="faq.html">FAQ</a></th><td>Questions and answers, with topics beside them</td><td><code>faq.css</code></td></tr>
+              <tr><th scope="row"><a href="privacy.html">Privacy policy</a></th><td>The short version beside the full policy, linked from the footer, the form and the chat</td><td><code>privacy.css</code></td></tr>
+              <tr><th scope="row"><a href="404.html">Page not found</a></th><td>Two buttons, page links and the tile wall with one tile missing</td><td><code>not-found.css</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sg-cols" style="margin-top:var(--space-7)">
+          <div>
+            <h3>Stylesheets, in loading order</h3>
+            <ol class="sg-list">
+              <li><code>tokens.css</code>: every color, size, space, radius, shadow and timing</li>
+              <li><code>base.css</code>: reset, type, buttons, fields, cards, plan cards, tiles, browser frame</li>
+              <li><code>site.css</code>: header, menu, footer, chat</li>
+              <li><code>sections.css</code>: sections on more than one page: section heads, plan notes, questions, contact, project cards</li>
+              <li>One page file: <code>home.css</code>, <code>pricing.css</code>, <code>work.css</code> or <code>faq.css</code></li>
+            </ol>
+          </div>
+          <div>
+            <h3>Scripts</h3>
+            <ul class="sg-list" role="list">
+              <li><code>site.js</code>: header shadow, phone menu, footer year</li>
+              <li><code>contact.js</code>: form checks, sending, plan and need pre-select</li>
+              <li><code>chat.js</code>: the chat, through the Cloudflare worker</li>
+              <li><code>hero.js</code>: the hero tiles turning over (home only, with GSAP from <code>js/vendor/</code>)</li>
+              <li><code>faq.js</code>: opening a linked question, marking the current topic (FAQ only)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-ink">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="logo" href="./">
+          <svg viewBox="148 116 212 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="25" stroke-linejoin="round"><path d="M165 246 266 135"/><path d="M281 187 344 249"/><path d="M197 267 247 220 291 264"/></g></svg>
+          <span>Tech Digital Solutions</span>
+        </a>
+        <p class="muted">Websites, branding and marketing for startups and small businesses. Based in Lisbon.</p>
+      </div>
+
+      <nav class="site-footer__col" aria-labelledby="footer-pages">
+        <h2 class="site-footer__title" id="footer-pages">Pages</h2>
+        <ul role="list">
+          <li><a href="./#services">Services</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="./#about">About</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="./#contact">Get a quote</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Contact</h2>
+        <ul role="list">
+          <li><a href="mailto:Techdigitalsolutions@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Techdigitalsolutions@gmail.com</span></a></li>
+          <li><a href="tel:+351517970647"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+351 517 970 647</span></a></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Lisbon, Portugal</span></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Follow us</h2>
+        <p class="placeholder">[placeholder: links to your real social profiles, or remove this column]</p>
+      </div>
+    </div>
+
+    <div class="container site-footer__bottom">
+      <p>&copy; <span data-year>2026</span> Tech Digital Solutions</p>
+      <p><a href="privacy.html">Privacy policy</a></p>
+    </div>
+  </footer>
+
+  <!-- Chat assistant. Hidden until js/chat.js runs, so visitors without JavaScript never see a button that does nothing. -->
+  <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle hidden>
+    <svg class="icon chat-toggle__open" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <svg class="icon chat-toggle__close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    <span class="chat-toggle__label" data-chat-label>Ask a question</span>
+  </button>
+
+  <section class="chat" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" aria-describedby="chat-note" hidden>
+    <div class="chat__header">
+      <div>
+        <h2 class="chat__title" id="chat-title">Ask Tech Digital Solutions</h2>
+        <p class="chat__note" id="chat-note">An AI assistant answers here and can make mistakes. For an exact quote, use the contact form. <a href="privacy.html#chat">How we handle chat messages</a></p>
+      </div>
+      <button class="chat__close" type="button" data-chat-close>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span class="visually-hidden">Close chat</span>
+      </button>
+    </div>
+
+    <div class="chat__body" role="region" aria-label="Conversation" tabindex="0" data-chat-body>
+      <div class="chat__log" role="log" aria-live="polite" data-chat-log>
+        <div class="chat-msg chat-msg--bot">Hi! Ask me about our services, plans, prices or timelines.</div>
+      </div>
+      <div class="chat__suggestions" data-chat-suggestions>
+        <button class="chat__chip" type="button">What's included in each plan?</button>
+        <button class="chat__chip" type="button">How long does a website take?</button>
+        <button class="chat__chip" type="button">Do you build online shops?</button>
+      </div>
+    </div>
+
+    <form class="chat__form" data-chat-form>
+      <div class="chat__attachment" data-chat-attachment hidden>
+        <img src="data:," alt="Image to send">
+        <button class="btn btn--quiet" type="button" data-chat-remove>Remove image</button>
+      </div>
+      <input type="file" accept="image/png,image/jpeg,image/webp" hidden data-chat-file>
+      <button class="chat__icon-btn" type="button" data-chat-attach>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        <span class="visually-hidden">Attach an image</span>
+      </button>
+      <label class="visually-hidden" for="chat-input">Your message</label>
+      <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Write your question" data-chat-input></textarea>
+      <button class="chat__send" type="submit" data-chat-send>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+        <span class="visually-hidden">Send</span>
+      </button>
+    </form>
+  </section>
+</body>
+</html>

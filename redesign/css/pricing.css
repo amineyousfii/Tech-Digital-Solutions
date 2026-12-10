@@ -1,0 +1,279 @@
+/* Pricing page. Uses tokens.css only; plan cards are in base.css, FAQ and contact in sections.css. */
+
+.page-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-5);
+}
+
+.page-links .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* Comparison table.
+   Phones: one block per row (Website, Branding, …) with the three plans listed inside it.
+   From 768px: a real four-column table, plan names stuck under the header while scrolling. */
+.compare {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  /* clip, not hidden: hidden would stop the plan names from sticking */
+  overflow: clip;
+}
+
+.compare__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.compare__table th,
+.compare__table td {
+  vertical-align: top;
+}
+
+.compare__table tbody th {
+  font-weight: var(--fw-bold);
+}
+
+/* A link alone in a cell: 44px tall tap area, same layout */
+.compare__value a {
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
+}
+
+.compare__price .compare__value {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-heavy);
+  letter-spacing: var(--tracking-heading);
+}
+
+.compare__yes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--fw-medium);
+}
+
+.compare__yes .icon {
+  color: var(--color-success);
+  stroke-width: 2.25;
+}
+
+@media (max-width: 47.99rem) {
+  .compare__table,
+  .compare__table tbody,
+  .compare__table tfoot,
+  .compare__table tr,
+  .compare__table th,
+  .compare__table td {
+    display: block;
+  }
+
+  /* Plan names are shown inside each row instead; the header stays for screen readers */
+  .compare__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .compare__table tbody tr {
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .compare__table tbody th {
+    margin-bottom: var(--space-1);
+  }
+
+  .compare__table tbody td {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: var(--space-1);
+  }
+
+  .compare__plan {
+    font-size: var(--fs-sm);
+    line-height: var(--lh-body);
+    color: var(--color-text-muted);
+  }
+
+  .compare__table td.is-featured .compare__plan {
+    font-weight: var(--fw-medium);
+    color: var(--color-cobalt-deep);
+  }
+
+  .compare__table tfoot tr {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .compare__table tfoot td:first-child {
+    display: none;
+  }
+
+  .compare__table tfoot .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 48rem) {
+  .compare__table {
+    table-layout: fixed;
+  }
+
+  .compare__plan {
+    display: none;
+  }
+
+  .compare__table th,
+  .compare__table td {
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .compare__table thead th:first-child {
+    width: 22%;
+  }
+
+  /* Plan names stay in view under the site header while the table scrolls past */
+  .compare__table thead th {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 1;
+    padding-block: var(--space-5) var(--space-4);
+    background: var(--color-paper);
+    border-bottom-color: var(--color-line-strong);
+    font-size: var(--fs-md);
+    line-height: var(--lh-title);
+  }
+
+  .compare__table thead .badge {
+    margin-top: var(--space-1);
+  }
+
+  /* Advanced, the recommended plan: a lightly tinted column with a cobalt bar on top */
+  .compare__table .is-featured {
+    background: color-mix(in srgb, var(--color-cobalt-soft) 45%, var(--color-paper));
+  }
+
+  .compare__table thead th.is-featured {
+    box-shadow: inset 0 3px 0 var(--color-cobalt);
+  }
+
+  .compare__table tfoot td {
+    padding-block: var(--space-5);
+    border-bottom: 0;
+  }
+
+  .compare__table tfoot .btn {
+    width: 100%;
+    padding-inline: var(--space-3);
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (min-width: 64rem) {
+  .compare__table th,
+  .compare__table td {
+    padding-inline: var(--space-5);
+  }
+
+  .compare__table thead th:first-child {
+    width: 25%;
+  }
+}
+
+/* Support after launch: the support plan on a card, the two other options beside it */
+.aftercare {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.aftercare__plan {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  border-radius: var(--radius-lg);
+}
+
+.aftercare__plan h3 {
+  margin-top: var(--space-1);
+}
+
+.aftercare__plan > p:not(.placeholder) {
+  color: var(--color-text-muted);
+}
+
+.aftercare__price {
+  padding-block: var(--space-3);
+}
+
+.aftercare__plan .btn {
+  margin-top: var(--space-3);
+}
+
+.aftercare__notes {
+  display: grid;
+  align-content: start;
+}
+
+.aftercare__note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.aftercare__note:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.aftercare__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.aftercare__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.aftercare__note h3 {
+  font-size: var(--fs-md);
+}
+
+.aftercare__note p {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .aftercare {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+
+  .aftercare__plan {
+    padding: var(--space-7);
+  }
+}
+
+@media (min-width: 64rem) {
+  .aftercare {
+    gap: var(--space-8);
+  }
+}

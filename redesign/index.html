@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Websites and brands for small businesses in Lisbon | Tech Digital Solutions</title>
+  <meta name="description" content="A small Lisbon studio that designs and builds websites, brands and marketing for startups and small businesses. Plans from 299€.">
+  <!-- The address this page will have once the redesign replaces the live site. Change the domain if you move to your own. -->
+  <link rel="canonical" href="https://tech-digital-solution.netlify.app/">
+  <!-- Business details for search engines, with the launched site's addresses. Keep them in step with the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Tech Digital Solutions",
+    "description": "A small Lisbon studio that designs and builds websites, brands and marketing for startups and small businesses.",
+    "url": "https://tech-digital-solution.netlify.app/",
+    "image": "https://tech-digital-solution.netlify.app/assets/og-image.jpg",
+    "email": "Techdigitalsolutions@gmail.com",
+    "telephone": "+351517970647",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Lisbon",
+      "addressCountry": "PT"
+    },
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "name": "Basic plan: website, branding and marketing setup",
+        "url": "https://tech-digital-solution.netlify.app/pricing.html",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 299,
+          "priceCurrency": "EUR"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Advanced plan: custom website and brand identity",
+        "url": "https://tech-digital-solution.netlify.app/pricing.html",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 499,
+          "priceCurrency": "EUR"
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "Premium plan: full custom build, branding and ads",
+        "url": "https://tech-digital-solution.netlify.app/pricing.html",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 999,
+          "priceCurrency": "EUR"
+        }
+      }
+    ]
+  }
+  </script>
+  <!-- Preview only: remove noindex when this replaces the live site -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tech Digital Solutions: websites and brands for small businesses">
+  <meta property="og:description" content="A small Lisbon studio for your website, brand and marketing. Plans from 299€.">
+  <meta property="og:site_name" content="Tech Digital Solutions">
+  <!-- Social networks need the full address. When this replaces the live site, drop /redesign from it. -->
+  <meta property="og:image" content="https://tech-digital-solution.netlify.app/redesign/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tech Digital Solutions: websites and brands for startups and small businesses. A small studio in Lisbon, plans from 299€.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/home.css">
+
+  <script>
+    // Motion is on unless the visitor asks for reduced motion; ?motion forces it on for testing.
+    (function () {
+      var root = document.documentElement;
+      var forced = /[?&]motion(=|&|$)/.test(location.search);
+      if (forced) root.classList.add("force-motion");
+      if (forced || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        root.classList.add("tiles-pending");
+        // If the animation script never runs, show the tiles anyway
+        setTimeout(function () { root.classList.remove("tiles-pending"); }, 2500);
+      }
+    })();
+  </script>
+  <!-- GSAP 3.15.1, served from the site so no other company sees the visit (GSAP standard license, see the file header) -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/hero.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/chat.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="logo" href="./">
+        <svg viewBox="148 116 212 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="25" stroke-linejoin="round"><path d="M165 246 266 135"/><path d="M281 187 344 249"/><path d="M197 267 247 220 291 264"/></g></svg>
+        <span>Tech Digital Solutions</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <svg class="icon icon--open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span class="visually-hidden" data-menu-label>Open menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list" role="list">
+          <li><a class="site-nav__link" href="#services">Services</a></li>
+          <li><a class="site-nav__link" href="work.html">Work</a></li>
+          <li><a class="site-nav__link" href="pricing.html">Pricing</a></li>
+          <li><a class="site-nav__link" href="#about">About</a></li>
+          <li><a class="site-nav__link" href="faq.html">FAQ</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm site-nav__cta" href="#contact">Get a quote</a>
+        <div class="site-nav__contact">
+          <a href="mailto:Techdigitalsolutions@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            Techdigitalsolutions@gmail.com
+          </a>
+          <a href="tel:+351517970647">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +351 517 970 647
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="hero-title">Websites and brands for startups and small businesses</h1>
+          <p class="lead hero__intro">We design and build your site, shape your brand and set up your marketing, so customers can find you and trust you. Based in Lisbon.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contact">Get a quote</a>
+            <a class="btn btn--secondary" href="pricing.html">See plans and prices</a>
+          </div>
+          <ul class="hero__facts" role="list">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Plans from <span class="price">299€</span></span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Basic sites usually ready in 5–7 days</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>WordPress sites come with a guide, so you can edit them yourself</span></li>
+          </ul>
+        </div>
+
+        <!-- Decorative: the projects are presented properly in the Work section -->
+        <div class="hero-tiles" aria-hidden="true">
+          <div class="tile t-a"><svg viewBox="0 0 100 100"><g fill="currentColor"><circle cx="0" cy="0" r="22"/><circle cx="100" cy="0" r="22"/><circle cx="0" cy="100" r="22"/><circle cx="100" cy="100" r="22"/><path d="M50 30 70 50 50 70 30 50Z"/></g><path d="M50 12 88 50 50 88 12 50Z" fill="none" stroke="currentColor" stroke-width="4"/></svg></div>
+          <div class="tile t-b"><img src="../images/restaurant.webp" alt="" width="1280" height="720" fetchpriority="high"></div>
+          <div class="tile tile--cobalt t-c"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path d="M17 66 55 24"/><path d="M60 44 84 68"/><path d="M29 76 48 58 65 75"/></g></svg></div>
+          <div class="tile t-d"><img src="../images/ecommerce.webp" alt="" width="1280" height="720"></div>
+          <div class="tile tile--tram t-e"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M-5 22q15-14 30 0t30 0 30 0 30 0"/><path d="M-5 50q15-14 30 0t30 0 30 0 30 0"/><path d="M-5 78q15-14 30 0t30 0 30 0 30 0"/></g></svg></div>
+          <div class="tile t-f"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4"><rect x="26" y="26" width="48" height="48"/><rect x="26" y="26" width="48" height="48" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="8" fill="currentColor"/><g fill="currentColor"><path d="M0 0h16L0 16Z"/><path d="M100 0H84l16 16Z"/><path d="M0 100h16L0 84Z"/><path d="M100 100H84l16-16Z"/></g></svg></div>
+          <div class="tile t-g"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="4"><circle cx="0" cy="0" r="50"/><circle cx="100" cy="0" r="50"/><circle cx="0" cy="100" r="50"/><circle cx="100" cy="100" r="50"/><circle cx="0" cy="0" r="32"/><circle cx="100" cy="0" r="32"/><circle cx="0" cy="100" r="32"/><circle cx="100" cy="100" r="32"/></g><circle cx="50" cy="50" r="6" fill="currentColor"/></svg></div>
+          <div class="tile t-h"><img src="../images/travel.webp" alt="" width="1317" height="613"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tile services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="services-title">Your website, brand and marketing in one place</h2>
+          <div class="section-head__intro">
+            <p>Most small businesses need more than a website. We take care of the site, the look and the first marketing steps, so you deal with one team instead of three.</p>
+            <a class="btn btn--quiet" href="pricing.html#compare">Compare all plans</a>
+          </div>
+        </div>
+
+        <article class="service" aria-labelledby="service-web">
+          <div class="service__main">
+            <div class="tile tile--cobalt service__tile" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="9.5" stroke-linejoin="round"><path d="M17 66 55 24"/><path d="M60 44 84 68"/><path d="M29 76 48 58 65 75"/></g></svg></div>
+            <h3 class="service__title" id="service-web">Websites</h3>
+            <p class="service__text">A fast site or online shop that looks right on every phone and makes it easy for customers to get in touch or buy. Built on WordPress with a guide so you can update it yourself, or fully custom when you need more.</p>
+          </div>
+          <div class="service__details">
+            <ul class="service__list" role="list">
+              <li>Business websites and landing pages</li>
+              <li>Online shops</li>
+              <li>Custom design made for your business</li>
+              <li>Redesigns of existing websites</li>
+            </ul>
+            <p class="service__plans">Every plan includes a website, from <span class="price">299€</span>. For an online shop, <a href="?need=shop#contact" data-need="shop">ask us for a quote</a>.</p>
+          </div>
+        </article>
+
+        <article class="service" aria-labelledby="service-brand">
+          <div class="service__main">
+            <div class="tile service__tile" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5"><rect x="26" y="26" width="48" height="48"/><rect x="26" y="26" width="48" height="48" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="9" fill="currentColor"/><g fill="currentColor"><path d="M0 0h16L0 16Z"/><path d="M100 0H84l16 16Z"/><path d="M0 100h16L0 84Z"/><path d="M100 100H84l16-16Z"/></g></svg></div>
+            <h3 class="service__title" id="service-brand">Branding and design</h3>
+            <p class="service__text">A look people recognize and trust, used the same way on your website, your social media and everywhere else you show up.</p>
+          </div>
+          <div class="service__details">
+            <ul class="service__list" role="list">
+              <li>Logo, colors and fonts</li>
+              <li>Brand identity package</li>
+              <li>Full branding for a complete new look</li>
+              <li>Graphic design for your website and social media</li>
+            </ul>
+            <p class="service__plans">Basic branding from <span class="price">299€</span>, a brand identity package from <span class="price">499€</span>, full branding at <span class="price">999€</span>.</p>
+          </div>
+        </article>
+
+        <article class="service" aria-labelledby="service-grow">
+          <div class="service__main">
+            <div class="tile service__tile" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M-5 22q15-14 30 0t30 0 30 0 30 0"/><path d="M-5 50q15-14 30 0t30 0 30 0 30 0"/><path d="M-5 78q15-14 30 0t30 0 30 0 30 0"/></g></svg></div>
+            <h3 class="service__title" id="service-grow">Marketing and growth</h3>
+            <p class="service__text">Help the right people find you on Google and social media, with a clear plan for what to do next.</p>
+          </div>
+          <div class="service__details">
+            <ul class="service__list" role="list">
+              <li>SEO setup and optimization</li>
+              <li>Social media setup</li>
+              <li>Social media ads</li>
+              <li>Marketing and business strategy</li>
+            </ul>
+            <p class="service__plans">SEO setup from <span class="price">299€</span>; ads and a complete marketing strategy at <span class="price">999€</span>.</p>
+          </div>
+        </article>
+
+        <aside class="support" aria-labelledby="support-title">
+          <div>
+            <h3 id="support-title">After launch: support and maintenance</h3>
+            <p class="muted">The Premium plan includes ongoing support. On Basic and Advanced, ask about a maintenance and support plan to keep your site updated and running.</p>
+          </div>
+          <a class="btn btn--secondary" href="?need=support#contact" data-need="support">Ask about support</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="work-title">Our work</h2>
+          <div class="section-head__intro">
+            <p>A few of the websites we've designed and built. <span class="placeholder">[placeholder: confirm which are client projects]</span></p>
+            <a class="btn btn--quiet" href="work.html">See all projects</a>
+          </div>
+        </div>
+
+        <article class="project project--featured" aria-labelledby="project-chez-ali">
+          <figure class="browser project__shot">
+            <div class="browser__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="../images/restaurant.webp" alt="Chez Ali home page: a burger on a dark wooden table under the heading Bienvenue Chez Ali, with a button to see the menu" width="1280" height="720" loading="lazy">
+          </figure>
+          <div class="project__body">
+            <span class="tag">Restaurant</span>
+            <h3 id="project-chez-ali">Chez Ali</h3>
+            <p>A French-language website for a restaurant, with full-screen food photography and the menu one tap from the home page.</p>
+            <p class="project__meta"><span class="placeholder">[placeholder: year, client or concept, what we did, live link]</span></p>
+          </div>
+        </article>
+
+        <div class="project-pair">
+          <article class="project" aria-labelledby="project-roby">
+            <figure class="browser project__shot">
+              <div class="browser__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../images/ecommerce.webp" alt="Roby online shop: a grey and orange sneaker on a black circle, next to the product name and an Explore now button" width="1280" height="720" loading="lazy">
+            </figure>
+            <div class="project__body">
+              <span class="tag">Online shop</span>
+              <h3 id="project-roby">Roby</h3>
+              <p>An online sneaker shop with a featured product on the home page, collections for new arrivals and women's styles, and a cart.</p>
+              <p class="project__meta"><span class="placeholder">[placeholder: year, client or concept, what we did, live link]</span></p>
+            </div>
+          </article>
+
+          <article class="project" aria-labelledby="project-travelx">
+            <figure class="browser project__shot">
+              <div class="browser__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <img src="../images/travel.webp" alt="TravelX home page: a cliffside road above a turquoise lake, with the headline Let's Embark On Your Dream Journey and a destination search box" width="1317" height="613" loading="lazy">
+            </figure>
+            <div class="project__body">
+              <span class="tag">Travel</span>
+              <h3 id="project-travelx">TravelX</h3>
+              <p>A travel website where visitors search for destinations, read about the trips and sign up.</p>
+              <p class="project__meta"><span class="placeholder">[placeholder: year, client or concept, what we did]</span></p>
+              <a class="btn btn--quiet" href="https://amineyousfii.github.io/Travel-Website/" target="_blank" rel="noopener">Visit the live site <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="visually-hidden">(opens in a new tab)</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tile process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="process-title">From first message to launch</h2>
+          <div class="section-head__intro">
+            <p>Four steps, with a clear price and timeline agreed before we start building.</p>
+          </div>
+        </div>
+
+        <ol class="steps" role="list">
+          <li class="step">
+            <span class="step__num">1</span>
+            <div class="step__body">
+              <h3>Tell us what you need</h3>
+              <p>Use the contact form or the chat to tell us what your business does, what you need and any sites you like.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num">2</span>
+            <div class="step__body">
+              <h3>Get your plan and quote</h3>
+              <p>We suggest the plan that fits and confirm the exact price and timeline with you.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num">3</span>
+            <div class="step__body">
+              <h3>We design and build</h3>
+              <p>You review the site before it goes live. Revisions are included: one round on Basic, three on Advanced and unlimited on Premium.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num">4</span>
+            <div class="step__body">
+              <h3>Launch and hand over</h3>
+              <p>We put your site live. WordPress sites come with a guide so you can update them yourself, and support plans are there if you want help later.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="timeline">
+          <div class="timeline__intro">
+            <h3 id="timeline-title">How long it usually takes</h3>
+            <p class="small muted">Starting points. We confirm your timeline in the quote.</p>
+          </div>
+          <div class="timeline__chart">
+            <ul class="timeline__rows" role="list" aria-labelledby="timeline-title">
+              <li class="timeline__row" style="--from: 5; --to: 7">
+                <span class="timeline__plan">Basic</span>
+                <span class="timeline__track" aria-hidden="true"><span class="timeline__bar"></span></span>
+                <span class="timeline__days">5–7 days</span>
+              </li>
+              <li class="timeline__row" style="--from: 10; --to: 14">
+                <span class="timeline__plan">Advanced</span>
+                <span class="timeline__track" aria-hidden="true"><span class="timeline__bar"></span></span>
+                <span class="timeline__days">10–14 days</span>
+              </li>
+              <li class="timeline__row" style="--from: 20; --to: 30">
+                <span class="timeline__plan">Premium</span>
+                <span class="timeline__track" aria-hidden="true"><span class="timeline__bar"></span></span>
+                <span class="timeline__days">20–30 days</span>
+              </li>
+            </ul>
+            <div class="timeline__axis" aria-hidden="true">
+              <span class="timeline__ticks"><span style="--at: 0">0</span><span style="--at: 10">10</span><span style="--at: 20">20</span><span style="--at: 30">30 days</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section plans" id="plans" aria-labelledby="plans-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="plans-title">Plans and prices</h2>
+          <div class="section-head__intro">
+            <p>Every plan includes a website, branding and a marketing setup. Pick the one that fits, and we confirm the exact price in your quote.</p>
+            <a class="btn btn--quiet" href="pricing.html#compare">Compare all plans</a>
+          </div>
+        </div>
+
+        <div class="plans__grid">
+          <article class="card plan" aria-labelledby="plan-basic">
+            <div class="plan__head"><h3 id="plan-basic">Basic</h3></div>
+            <p class="plan__lead">A professional website and the basics to get found online.</p>
+            <p class="plan__price"><span class="price">299€</span></p>
+            <p class="plan__time">Usually ready in 5–7 days</p>
+            <ul class="plan__list" role="list">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Professional website</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Basic branding</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>SEO setup</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Social media integration</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Basic digital marketing setup</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>1 round of revisions</span></li>
+            </ul>
+            <a class="btn btn--secondary" href="?plan=basic#contact" data-plan="basic">Choose Basic</a>
+          </article>
+          <article class="card plan plan--featured" aria-labelledby="plan-advanced">
+            <div class="plan__head"><h3 id="plan-advanced">Advanced</h3><span class="badge">Recommended</span></div>
+            <p class="plan__lead">A custom website with a brand identity to match.</p>
+            <p class="plan__price"><span class="price">499€</span></p>
+            <p class="plan__time">Usually ready in 10–14 days</p>
+            <ul class="plan__list" role="list">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Custom website</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Brand identity package</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>SEO optimization</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Social media setup</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Marketing strategy</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>3 rounds of revisions</span></li>
+            </ul>
+            <a class="btn btn--primary" href="?plan=advanced#contact" data-plan="advanced">Choose Advanced</a>
+          </article>
+          <article class="card plan" aria-labelledby="plan-premium">
+            <div class="plan__head"><h3 id="plan-premium">Premium</h3></div>
+            <p class="plan__lead">A full custom build, full branding, and ads to bring in customers.</p>
+            <p class="plan__price"><span class="price">999€</span></p>
+            <p class="plan__time">Usually ready in 20–30 days</p>
+            <ul class="plan__list" role="list">
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Advanced custom website</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Full branding</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Advanced SEO</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Social media and ads</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Complete marketing strategy</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Unlimited revisions and support</span></li>
+            </ul>
+            <a class="btn btn--secondary" href="?plan=premium#contact" data-plan="premium">Choose Premium</a>
+          </article>
+        </div>
+
+        <div class="plans__notes">
+          <p>Prices are starting points. We confirm the exact price and timeline in your quote. <span class="placeholder">[placeholder: say if prices are one-time and if VAT is included]</span></p>
+          <p>Need an online shop? Shops are quoted separately. <a href="?need=shop#contact" data-need="shop">Ask us for a quote</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tile about" id="about" aria-labelledby="about-title">
+      <div class="container about__inner">
+        <figure class="about__photo">
+          <!-- [placeholder] Replace the frame's contents with <img src="assets/..." alt="..."> once there is a real photo -->
+          <div class="about__frame">
+            <svg class="about__pattern" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="about-azulejo" width="88" height="88" patternUnits="userSpaceOnUse">
+                  <g transform="scale(0.88)">
+                    <g fill="currentColor"><circle cx="0" cy="0" r="22"/><circle cx="100" cy="0" r="22"/><circle cx="0" cy="100" r="22"/><circle cx="100" cy="100" r="22"/><path d="M50 30 70 50 50 70 30 50Z"/></g>
+                    <path d="M50 12 88 50 50 88 12 50Z" fill="none" stroke="currentColor" stroke-width="4"/>
+                  </g>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#about-azulejo)"/>
+            </svg>
+            <p class="about__photo-label"><span class="placeholder">[placeholder: a real photo of you or your team]</span></p>
+          </div>
+          <figcaption><span class="placeholder">[placeholder: name and role]</span></figcaption>
+        </figure>
+
+        <div class="about__copy">
+          <h2 id="about-title">Who you'll work with</h2>
+          <p class="lead">Tech Digital Solutions helps startups and small businesses get online and grow, without hiring a developer, a designer and a marketer separately.</p>
+          <p>We're based in Lisbon and work with you from the first message to launch, and after launch if you want support.</p>
+          <p class="placeholder">[placeholder: two or three sentences in your own words about who you are, your background and why you work with small businesses]</p>
+
+          <dl class="about__facts">
+            <div>
+              <dt>Based in</dt>
+              <dd>Lisbon, Portugal</dd>
+            </div>
+            <div>
+              <dt>We work with</dt>
+              <dd>Startups and small businesses</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd><span class="placeholder">[placeholder: the languages you work in]</span></dd>
+            </div>
+            <div>
+              <dt>Reply time</dt>
+              <dd><span class="placeholder">[placeholder: how quickly you reply]</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__inner">
+        <div class="faq__head">
+          <h2 id="faq-title">Common questions</h2>
+          <p>Can't find your answer? Ask in the chat or <a href="#contact">send us a message</a>.</p>
+          <a class="btn btn--quiet" href="faq.html">See all questions</a>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq__item">
+            <summary><span>How long does a website take?</span><svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="faq__icon-v" d="M12 5v14"/></svg></summary>
+            <div class="faq__answer"><p>It depends on the plan and the project: usually 5–7 days for Basic, 10–14 days for Advanced and 20–30 days for Premium. We confirm your timeline in the quote.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Can I update my website myself?</span><svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="faq__icon-v" d="M12 5v14"/></svg></summary>
+            <div class="faq__answer"><p>Yes. If your site is built on WordPress, we give you a guide so you can change text, images and pages yourself. If you'd rather not, ask us about a support plan.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Do you build online shops?</span><svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="faq__icon-v" d="M12 5v14"/></svg></summary>
+            <div class="faq__answer"><p>Yes. Online shops are quoted separately from the plans. Tell us what you sell and roughly how many products you have, and we'll send you a quote.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Can you redesign my existing website?</span><svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="faq__icon-v" d="M12 5v14"/></svg></summary>
+            <div class="faq__answer"><p>Yes. We can give your current site a modern design, make it easier for visitors to use and improve its SEO. Send us its address and tell us what you want to change.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary><span>Do you offer support after launch?</span><svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="faq__icon-v" d="M12 5v14"/></svg></summary>
+            <div class="faq__answer"><p>Yes. Our support and maintenance plans keep your site secure, up to date and working well. <span class="placeholder">[placeholder: maintenance plan prices]</span></p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section on-ink contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <div class="contact__intro">
+          <h2 id="contact-title" tabindex="-1">Tell us about your project</h2>
+          <p class="lead">Send a few lines about your business and what you need. We'll reply with a suggested plan and a quote.</p>
+          <ul class="contact__details" role="list">
+            <li><a href="mailto:Techdigitalsolutions@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Techdigitalsolutions@gmail.com</span></a></li>
+            <li><a href="tel:+351517970647"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+351 517 970 647</span></a></li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Lisbon, Portugal</span></li>
+          </ul>
+        </div>
+
+        <div class="card on-paper contact__card">
+          <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="b0a30f04-f720-4fb8-88c4-b3a7aae386d9">
+            <input type="hidden" name="subject" value="New message from the Tech Digital Solutions website">
+            <!-- Spam honeypot: web3forms drops submissions that tick this hidden box -->
+            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="contact-form__grid">
+              <div class="field">
+                <label for="cf-name">Your name</label>
+                <input id="cf-name" name="name" autocomplete="name" required>
+                <p class="field__error" id="cf-name-error"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>Enter your name.</span></p>
+              </div>
+              <div class="field">
+                <label for="cf-email">Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" required>
+                <p class="field__error" id="cf-email-error"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>Enter a full email address, like name@example.com.</span></p>
+              </div>
+              <div class="field">
+                <label for="cf-need">What do you need?</label>
+                <select id="cf-need" name="need">
+                  <option data-need="website">A new website</option>
+                  <option data-need="shop">An online shop</option>
+                  <option data-need="redesign">A redesign of my website</option>
+                  <option data-need="branding">Branding</option>
+                  <option data-need="marketing">Marketing</option>
+                  <option data-need="support">Support for my website</option>
+                  <option selected>Not sure yet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cf-plan">Plan</label>
+                <select id="cf-plan" name="plan">
+                  <option value="Not sure yet">Not sure yet</option>
+                  <option value="Basic (299€)" data-plan="basic">Basic, 299€</option>
+                  <option value="Advanced (499€)" data-plan="advanced">Advanced, 499€</option>
+                  <option value="Premium (999€)" data-plan="premium">Premium, 999€</option>
+                </select>
+              </div>
+              <div class="field contact-form__wide">
+                <label for="cf-message">Tell us about your project</label>
+                <textarea id="cf-message" name="message" required aria-describedby="cf-message-hint"></textarea>
+                <p class="field__hint" id="cf-message-hint">A few lines is enough: what your business does and what you'd like the site to do.</p>
+                <p class="field__error" id="cf-message-error"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg><span>Tell us a little about your project.</span></p>
+              </div>
+            </div>
+
+            <div class="contact-form__status" role="alert"></div>
+
+            <button class="btn btn--primary contact-form__submit" type="submit">Send message</button>
+            <p class="contact-form__note">We use your details only to reply and prepare your quote. <a href="privacy.html#contact-form">How we handle your data</a></p>
+          </form>
+
+          <div class="contact-success" id="contact-success" hidden>
+            <span class="contact-success__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <h3 tabindex="-1">Message sent</h3>
+            <p>Thanks<span data-success-name></span>. We'll reply to <strong data-success-email>your email</strong> <span class="placeholder">[placeholder: how quickly you reply]</span>.</p>
+            <p class="muted">Next, we read your message, suggest the plan that fits and send you a quote.</p>
+            <button class="btn btn--secondary" type="button" data-contact-reset>Send another message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer on-ink">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="logo" href="./">
+          <svg viewBox="148 116 212 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="25" stroke-linejoin="round"><path d="M165 246 266 135"/><path d="M281 187 344 249"/><path d="M197 267 247 220 291 264"/></g></svg>
+          <span>Tech Digital Solutions</span>
+        </a>
+        <p class="muted">Websites, branding and marketing for startups and small businesses. Based in Lisbon.</p>
+      </div>
+
+      <nav class="site-footer__col" aria-labelledby="footer-pages">
+        <h2 class="site-footer__title" id="footer-pages">Pages</h2>
+        <ul role="list">
+          <li><a href="#services">Services</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="#contact">Get a quote</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Contact</h2>
+        <ul role="list">
+          <li><a href="mailto:Techdigitalsolutions@gmail.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Techdigitalsolutions@gmail.com</span></a></li>
+          <li><a href="tel:+351517970647"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+351 517 970 647</span></a></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Lisbon, Portugal</span></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Follow us</h2>
+        <p class="placeholder">[placeholder: links to your real social profiles, or remove this column]</p>
+      </div>
+    </div>
+
+    <div class="container site-footer__bottom">
+      <p>&copy; <span data-year>2026</span> Tech Digital Solutions</p>
+      <p><a href="privacy.html">Privacy policy</a></p>
+    </div>
+  </footer>
+
+  <!-- Chat assistant. Hidden until js/chat.js runs, so visitors without JavaScript never see a button that does nothing. -->
+  <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle hidden>
+    <svg class="icon chat-toggle__open" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+    <svg class="icon chat-toggle__close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    <span class="chat-toggle__label" data-chat-label>Ask a question</span>
+  </button>
+
+  <section class="chat" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" aria-describedby="chat-note" hidden>
+    <div class="chat__header">
+      <div>
+        <h2 class="chat__title" id="chat-title">Ask Tech Digital Solutions</h2>
+        <p class="chat__note" id="chat-note">An AI assistant answers here and can make mistakes. For an exact quote, use the contact form. <a href="privacy.html#chat">How we handle chat messages</a></p>
+      </div>
+      <button class="chat__close" type="button" data-chat-close>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span class="visually-hidden">Close chat</span>
+      </button>
+    </div>
+
+    <div class="chat__body" role="region" aria-label="Conversation" tabindex="0" data-chat-body>
+      <div class="chat__log" role="log" aria-live="polite" data-chat-log>
+        <div class="chat-msg chat-msg--bot">Hi! Ask me about our services, plans, prices or timelines.</div>
+      </div>
+      <div class="chat__suggestions" data-chat-suggestions>
+        <button class="chat__chip" type="button">What's included in each plan?</button>
+        <button class="chat__chip" type="button">How long does a website take?</button>
+        <button class="chat__chip" type="button">Do you build online shops?</button>
+      </div>
+    </div>
+
+    <form class="chat__form" data-chat-form>
+      <div class="chat__attachment" data-chat-attachment hidden>
+        <img src="data:," alt="Image to send">
+        <button class="btn btn--quiet" type="button" data-chat-remove>Remove image</button>
+      </div>
+      <input type="file" accept="image/png,image/jpeg,image/webp" hidden data-chat-file>
+      <button class="chat__icon-btn" type="button" data-chat-attach>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        <span class="visually-hidden">Attach an image</span>
+      </button>
+      <label class="visually-hidden" for="chat-input">Your message</label>
+      <textarea id="chat-input" rows="1" maxlength="2000" placeholder="Write your question" data-chat-input></textarea>
+      <button class="chat__send" type="submit" data-chat-send>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+        <span class="visually-hidden">Send</span>
+      </button>
+    </form>
+  </section>
+</body>
+</html>

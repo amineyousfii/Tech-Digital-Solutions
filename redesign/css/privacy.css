@@ -1,0 +1,141 @@
+/* Privacy page: the short version first (beside the full text on desktop), then the full policy. Uses tokens.css only. */
+
+.privacy {
+  display: grid;
+  gap: var(--space-7);
+}
+
+/* The short version */
+.privacy__summary {
+  padding: var(--space-6);
+  background: var(--color-tile);
+  border-radius: var(--radius-md);
+}
+
+.privacy__summary h2 {
+  font-size: var(--fs-md);
+  line-height: var(--lh-title);
+  letter-spacing: -0.01em;
+}
+
+.privacy__points {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.privacy__points li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.privacy__points .icon {
+  flex: none;
+  margin-top: 0.2em;
+  color: var(--color-cobalt);
+}
+
+.privacy__contact {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.privacy__contact a {
+  display: inline-block;
+  padding-block: 11px; /* 44px tall tap area without moving the layout */
+  margin-block: -11px;
+  font-weight: var(--fw-medium);
+  overflow-wrap: anywhere;
+}
+
+/* The full policy */
+.privacy__body section + section {
+  margin-top: var(--space-8);
+}
+
+.privacy__body h2 {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-title);
+  letter-spacing: -0.01em;
+}
+
+.privacy__body h3 {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-md);
+}
+
+.privacy__body h2 + h3 {
+  margin-top: 0;
+}
+
+.privacy__body p + p,
+.privacy__body p + ul,
+.privacy__body ul + p {
+  margin-top: var(--space-3);
+}
+
+.privacy__list {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--measure);
+  padding-left: 1.25em;
+}
+
+.privacy__list li::marker {
+  color: var(--color-cobalt);
+}
+
+/* Services: one card each, two per row from tablets up */
+.privacy__services {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+}
+
+.privacy__services li {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.privacy__services h3 {
+  margin: 0;
+  font-size: var(--fs-base);
+}
+
+.privacy__services p {
+  color: var(--color-text-muted);
+}
+
+.privacy__services a {
+  justify-self: start;
+  padding-block: 11px;
+  margin-block: -11px;
+  font-weight: var(--fw-medium);
+}
+
+@media (min-width: 48rem) {
+  .privacy__services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .privacy {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .privacy__summary {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+}

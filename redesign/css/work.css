@@ -1,0 +1,57 @@
+/* Work page. Uses tokens.css only; the project card itself (.project) is in sections.css. */
+
+/* All projects: one column on phones, two side by side from tablets */
+.work-grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 48rem) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  .work-grid {
+    gap: var(--space-9) var(--space-8);
+  }
+}
+
+/* Project names are h2 here (h3 on the home page), at the same card-title size */
+.project__body h2 {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+}
+
+/* Client, what we did, year: label on the left, value on the right */
+.project__facts {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-small);
+}
+
+.project__body > .project__facts {
+  margin-top: var(--space-4);
+}
+
+.project__facts div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.project__facts dt {
+  color: var(--color-text-muted);
+}
+
+.project__facts dd {
+  margin: 0;
+}

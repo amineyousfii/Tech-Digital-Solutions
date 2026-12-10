@@ -1,0 +1,94 @@
+/* Tech Digital Solutions design tokens. Roles and reasons: see ../DESIGN.md */
+:root {
+  /* Neutrals */
+  --color-ink: #13203b;
+  --color-text-muted: #55607a;
+  --color-paper: #ffffff;
+  --color-tile: #f2f5fc;
+  --color-line: #dce2ee;
+  --color-line-strong: #8792ab;
+
+  /* Brand */
+  --color-cobalt: #2952e3;
+  --color-cobalt-deep: #1d3bb0;
+  --color-cobalt-soft: #e4ebfd;
+  --color-tram: #ffc43d;
+
+  /* On ink (footer, call-to-action band) */
+  --color-on-ink: #ffffff;
+  --color-on-ink-muted: #aeb8cf;
+  --color-link-on-ink: #9db4ff;
+  --color-ink-raised: #1c2b4b;
+
+  /* Status */
+  --color-success: #0e7450;
+  --color-success-soft: #e3f4ec;
+  --color-warning: #9a6200;
+  --color-error: #c0322b;
+  --color-error-soft: #fbe9e8;
+
+  /* Typography */
+  --font-sans: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.25rem;
+  --fs-lg: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  --fs-xl: clamp(2rem, 1.45rem + 2.2vw, 2.875rem);
+  --fs-2xl: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);
+  --lh-display: 1.02;
+  --lh-heading: 1.1;
+  --lh-title: 1.25;
+  --lh-lead: 1.5;
+  --lh-body: 1.6;
+  --lh-small: 1.45;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --fw-heavy: 800;
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
+  --measure: 50ch; /* about 65–70 characters: ch is the width of a zero, which is wider than an average letter in this font */
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  /* Layout */
+  --container: 75rem;
+  --gutter: clamp(1.25rem, 4vw, 2rem);
+  --header-h: 4rem;
+
+  /* Shape and depth */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+  --shadow-lift: 0 12px 32px -16px rgb(19 32 59 / 0.35);
+  --shadow-shot: 0 30px 60px -30px rgb(19 32 59 / 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 600ms;
+
+  /* Layers */
+  --z-header: 50;
+  --z-menu: 60;
+  --z-chat: 70;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 4.5rem;
+  }
+}

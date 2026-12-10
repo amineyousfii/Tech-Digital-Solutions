@@ -1,0 +1,5 @@
+# Works from the site root: move it there with the redesign.
+User-agent: *
+Allow: /
+
+Sitemap: https://tech-digital-solution.netlify.app/sitemap.xml

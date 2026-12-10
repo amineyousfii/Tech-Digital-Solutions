@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The pages search engines should find. It works from the site root: move it there with the redesign. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tech-digital-solution.netlify.app/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://tech-digital-solution.netlify.app/pricing.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://tech-digital-solution.netlify.app/work.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://tech-digital-solution.netlify.app/faq.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://tech-digital-solution.netlify.app/privacy.html</loc><lastmod>2026-12-10</lastmod></url>
+</urlset>

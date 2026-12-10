@@ -1,0 +1,131 @@
+# Tech Digital Solutions: design system
+
+The rules every redesigned page follows. Values live in `css/tokens.css`; pages use the token names, never raw values. The visual version, built with the site's own stylesheets, is `style-guide.html`. Updated 10 December 2026.
+
+**Who it's for:** founders and owners of startups and small businesses, mostly in and around Lisbon, buying their first proper website, brand or marketing setup on a small budget.
+**Feeling:** clear, capable, approachable. A small studio you can talk to, not a faceless agency.
+**The one memorable thing:** a wall of square tiles in the hero, part azulejo pattern, part real project screenshots. Everything around it stays quiet.
+
+## Color
+
+Light theme only. Dark "ink" is used for the contact band and the footer that continues it, not as a site-wide dark mode.
+
+| Token | Value | Role |
+|---|---|---|
+| `--color-ink` | `#13203B` | Headings, body text, dark sections. Deep azulejo navy instead of black. |
+| `--color-text-muted` | `#55607A` | Secondary text, captions, hints. 6.3:1 on white, 5.8:1 on tile. |
+| `--color-paper` | `#FFFFFF` | Page background, cards on tile sections, the form card on ink. |
+| `--color-tile` | `#F2F5FC` | Alternate section background (glazed-tile white). |
+| `--color-line` | `#DCE2EE` | Dividers and card borders. |
+| `--color-line-strong` | `#8792AB` | Input and secondary-button borders. 3.1:1, meets the non-text contrast rule. |
+| `--color-cobalt` | `#2952E3` | **Primary.** Buttons, links, focus ring, current page in the menu, current FAQ topic. 6.2:1 on white. A deeper, accessible version of the old `#4070F4`. |
+| `--color-cobalt-deep` | `#1D3BB0` | Primary hover and pressed. |
+| `--color-cobalt-soft` | `#E4EBFD` | Tags, the recommended column in the comparison table. |
+| `--color-tram` | `#FFC43D` | **Accent**, Lisbon tram yellow. Fills only: the "Recommended" badge, the button on ink, the focus ring on ink, icons in the contact band. Never text on a light background. |
+| `--color-success` | `#0E7450` | The "Message sent" confirmation. 5.1:1 on its soft background. |
+| `--color-error` | `#C0322B` | Form errors and a message that didn't send. 4.8:1 on its soft background. |
+| `--color-warning` | `#9A6200` | Placeholder text (see Content). 5.1:1 on white, 4.7:1 on tile. |
+
+On ink: text `#FFFFFF`, muted `#AEB8CF` (8.1:1), links `#9DB4FF` (8:1), dividers `#1C2B4B`. Placeholders on ink are tram yellow.
+
+Retired: `#5350C4` (second blue), the many one-off greys, gradients.
+
+## Typography
+
+One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rather than Google Fonts, under the SIL Open Font License in `fonts/OFL.txt`), with `Segoe UI, system-ui, sans-serif` as fallback. Sturdy news-grotesk shapes: friendly at body size, firm and confident when heavy at display size. Replaces Montserrat.
+
+| Token | Size | Line height | Weight | Use |
+|---|---|---|---|---|
+| `--fs-2xl` | 40 → 64px (fluid) | 1.02 | 800, tracking -0.035em | Page headline (h1), one per page |
+| `--fs-xl` | 32 → 46px | 1.1 | 800, tracking -0.02em | Section headings (h2), plan prices |
+| `--fs-lg` | 22 → 26px | 1.25 | 700 | Card and block titles: plan names, project names, FAQ topic headings |
+| `--fs-md` | 20px | 1.5 | 400 / 700 | Lead paragraphs (400), questions in the FAQ lists (700) |
+| `--fs-base` | 17px | 1.6 | 400 | Body text, buttons (500), inputs |
+| `--fs-sm` | 14px | 1.45 | 400/500 | Captions, hints, labels, tags, table plan labels, placeholders |
+
+- Sentence case everywhere: headings, buttons, nav, labels. No all-caps labels, no `text-transform`.
+- Body lines max about 65–70 characters (`--measure`, 50ch). `ch` is the width of a zero, which is wider than this font's average letter, so 65ch would allow about 87 characters.
+- Prices and counts use `font-variant-numeric: tabular-nums`.
+- Headings are left aligned. Center only short, single-purpose blocks.
+- Heading levels never skip. When a card sits right under the page's h1 (plan cards on the pricing page, projects on the Work page) its title is an h2 at card-title size; under a section h2 it is an h3.
+
+## Spacing and layout
+
+- 4px base scale: `--space-1` 4 · `-2` 8 · `-3` 12 · `-4` 16 · `-5` 24 · `-6` 32 · `-7` 48 · `-8` 64 · `-9` 96 · `-10` 128.
+- Section padding `--section-y`: 64px on phones up to 128px on wide screens. The first section of an inner page (`.page-intro`) has less space on top.
+- Content width `--container` 1200px, side gutter `--gutter` 20–32px.
+- Breakpoints, mobile first: **600px** (37.5rem, plan cards lay out side by side inside), **768px** (48rem, two-column grids, the comparison table becomes a table), **1024px** (64rem, inline navigation, asymmetric splits, sticky side columns).
+- Desktop splits: 7/5 for section heads and the featured project, 5/7 for the contact band, 4/8 for the home FAQ, 3/9 for the FAQ page. One column under 768px.
+- Header height 64px, 72px from 1024px. Anchors and sticky elements sit below it (`--header-h`).
+- Sections alternate white and tile white; the contact band and footer are ink and always come last.
+
+## Shape and depth
+
+- Radius by hierarchy: `--radius-sm` 8px (buttons, inputs, tags, tiles), `--radius-md` 14px (cards, screenshots, the comparison table), `--radius-lg` 24px (the form card, the chat panel), `--radius-full` (badges, the chat button).
+- Two shadows only: `--shadow-lift` for the scrolled header and the chat button; `--shadow-shot` under project screenshots and the open chat panel. Cards use a 1px `--color-line` border, not a shadow.
+- No glassmorphism, no gradient washes.
+
+## Components
+
+- **Buttons**: 48px tall (40px small), radius sm, weight 500, sentence case, label says what happens ("Get a quote", "Choose Advanced", "Ask about support").
+  - Primary: cobalt fill, white text; hover cobalt-deep. One per view.
+  - Secondary: white fill, ink text, line-strong border; hover tile fill.
+  - Quiet: cobalt text, no box, underline on hover. Used for "See all…" links and "On this page" links (with a down arrow).
+  - On ink: tram fill, ink text.
+  - Disabled: line fill, muted text, no pointer.
+  - Focus (all): 3px cobalt outline, 3px offset; on ink the outline is tram.
+- **Links** in text: cobalt, underlined (1px, offset 0.2em); hover 2px underline. Links to other sites open in a new tab, show the external-link icon and say "(opens in a new tab)" to screen readers.
+- **Inputs**: visible label above (14px, 500), 48px field, line-strong border, radius sm, hint below in muted, the same chevron on every browser for selects. Error: 2px error border and a message under the field saying how to fix it. A field never stretches because its neighbour shows an error.
+- **Contact band**: last section of every page. Ink, intro and contact details on the left, the form on a white card (`.on-paper`) on the right. A message that didn't send shows an error notice with the email address; a sent form is replaced by "Message sent". Links with `data-plan` / `data-need`, or `?plan=` / `?need=` in the address, fill in the plan and need menus.
+- **Cards**: paper on tile (or tile on paper), 1px line border, radius md, 32px padding. Cards in a row may differ in size and content.
+- **Plan cards**: name, one-line description, price, usual time, what's included, one button. The recommended plan has a 2px cobalt border, the badge and the only primary button. Desktop: three side by side with every part lined up across cards (subgrid). 600–1023px: price on the left, list on the right.
+- **Comparison table** (pricing): from 768px a real table with the plan names sticky under the header and the recommended column tinted cobalt-soft; under 768px each row becomes a short list with the plan name beside each value. ARIA table roles keep it a table for screen readers in both layouts.
+- **Project cards**: screenshot in a browser frame, type tag, name, one sentence, then Client / What we did / Year, and a live link only when the site is online. Two per row from 768px on the Work page.
+- **Questions**: native `details` / `summary` with a plus that turns into a minus, so they work with the keyboard and without JavaScript. On the FAQ page, topic links with question counts: a 2×2 grid on phones, one row on tablets, a sticky list beside the questions on desktop that marks the topic you're reading. A link like `faq.html#hosting` opens that question.
+- **Section head**: heading on the left, a short intro and at most one link on the right; stacked on phones.
+- **Navigation**: sticky white header, logo left, links right, one primary "Get a quote" button. The current page is cobalt (`aria-current="page"`). Below 1024px a 44×44 menu button opens a full-height panel with large links, the quote button, email and phone; the rest of the page is inert while it's open.
+- **Footer**: ink, continuing the contact band. Pages, contact details, social profiles that exist, copyright year.
+- **Chat**: a labelled cobalt button bottom right (icon only on phones) opens a panel above it, full screen on phones. The note under the title says an AI answers and can make mistakes and points to the form for exact quotes.
+- **Badge**: tram fill, ink text, radius full, 14px. "Recommended" only.
+- **Tag**: cobalt-soft fill, cobalt-deep text, radius sm, 14px. What kind of thing this is.
+
+## Imagery and icons
+
+- **Icons:** Lucide only (inline SVG, 1.75 stroke, 20–24px, `currentColor`). Replaces Font Awesome, Material Symbols and Ionicons.
+- **Screenshots:** real project screenshots in a simple browser frame, cropped to 16:9 from the top. No stock photos of desks, handshakes or teams. Export as WebP, 1600px wide max, under 200 KB, with `width`, `height` and alt text that says what's on screen; lazy-load below the fold. A screenshot must not show another company's brand as if it were the client.
+- **Tile motif:** square SVG patterns in cobalt on tile white, built from the logo's 45° bars and classic azulejo corner circles. Used in the hero tile wall, the support icons and the About photo frame. Never as a full-page wallpaper.
+- **Logo:** the three-bar mark plus live text "Tech Digital Solutions". The mark in the redesign is a redraw of `images/alogo.png`; replace it with the original vector when available.
+- **Social preview:** `assets/og-image.jpg`, 1200×630, under 300 KB, shared by every page. It repeats the hero: logo, headline, "Plans from 299€" on white, the tile wall cropped by the right edge. Its source is `assets/og-image.html`; edit that and render it again rather than editing the JPEG. Keep text inside the left 640px and 60px from the top and bottom, because some networks crop the edges.
+
+## Motion
+
+- One orchestrated moment: the hero tiles turn over in sequence on load (GSAP, `js/hero.js`; GSAP itself is served from `js/vendor/gsap.min.js`, not a CDN, so no outside company sees visits). Everything else appears without entrance animation.
+- Motion that answers an action is welcome: the menu opening, a question opening, the chat panel appearing, the form confirming. 150–250ms, `--ease-out`.
+- `prefers-reduced-motion: reduce` turns all of it off. Add `?motion` to a page URL to force it on for testing.
+- No smooth-scroll library; native scrolling.
+
+## Content
+
+- Never invent testimonials, client logos, numbers, results or prices. Anything the owner still has to supply is written as `[placeholder: what's needed]` with the `.placeholder` class, so it is easy to find and visibly unfinished.
+- Write from the visitor's side, in plain words. Each page ends with the same form; its heading changes to fit the page ("Want a website like these?", "Still have a question?").
+
+## Pages and files
+
+| Page | Sections between the header and the contact band | Page CSS |
+|---|---|---|
+| `index.html` | Hero with the tile wall, services, our work, how we work and timelines, plans, about, questions | `home.css` |
+| `pricing.html` | Plans and prices, comparison table, support after launch, payment questions | `pricing.css` |
+| `work.html` | Our work: six project cards | `work.css` |
+| `faq.html` | Questions and answers, with topics beside them | `faq.css` |
+| `privacy.html` | Privacy policy: the short version in a tinted box (beside the full text on desktop), then the full policy. Linked from every footer, under the contact form and in the chat panel. Update it whenever a service is added, such as analytics, a map or a video | `privacy.css` |
+| `404.html` | Page not found: two buttons, page links, the tile wall with one tile missing. Every link starts with `/redesign/`, because Netlify shows it at the wrong address; change that to `/` at launch | `not-found.css` |
+
+Stylesheets load in this order: `tokens.css` → `base.css` (reset, type, buttons, fields, cards, plan cards, tiles, browser frame) → `site.css` (header, menu, footer, chat) → `sections.css` (anything used on more than one page) → the page file. A rule moves to `sections.css` as soon as a second page needs it.
+
+For search engines: each page has a canonical link to its launched address, the home page has the business details (`application/ld+json`), and `sitemap.xml` and `robots.txt` list the pages. Like `404.html`, these three only work from the site root.
+
+Scripts: `site.js` (header, menu, footer year), `contact.js` (form checks, sending, pre-select), `chat.js` (chat through the Cloudflare worker), `hero.js` (home only), `faq.js` (FAQ only).
+
+## Don't
+
+Purple-to-blue gradients, glass cards, text on busy photos, carousels for key messages, all-caps eyebrows above every heading, `01 / 02 / 03` numbering unless the content is a real sequence (the process steps are), `→` appended to button text, invented testimonials, client logos, numbers or results.
