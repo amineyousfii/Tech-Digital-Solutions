@@ -334,14 +334,17 @@
   column-gap: var(--space-4);
 }
 
+/* Lucide icon centred on a cobalt tile: screen and phone, palette, rising line */
 .service__tile {
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
-  background: var(--color-paper);
 }
 
-.service__tile.tile--cobalt {
-  background: var(--color-cobalt);
+.service__tile .icon {
+  width: 24px;
+  height: 24px;
 }
 
 .service__text {
@@ -430,6 +433,11 @@
   .service__tile {
     width: 56px;
     height: 56px;
+  }
+
+  .service__tile .icon {
+    width: 28px;
+    height: 28px;
   }
 
   .service__title {
