@@ -21,11 +21,11 @@
   const view = show.querySelector(".hero-show__slides");
   const layer = show.querySelector(".hero-show__flip");
   const controls = show.querySelector(".hero-show__controls");
-  const toggle = show.querySelector(".hero-show__toggle");
+  const toggle = show.querySelector(".show-toggle");
   const slides = [...show.querySelectorAll(".hero-show__slide")];
   const imgs = slides.map((slide) => slide.querySelector("img"));
   const picks = [...show.querySelectorAll(".hero-show__pick")];
-  const fills = picks.map((pick) => pick.querySelector(".hero-show__fill"));
+  const fills = picks.map((pick) => pick.querySelector(".show-bar__fill"));
 
   const HOLD = 6; // seconds each photo stays
   const ZOOM = 1.08; // a new photo starts this much closer, then drifts back while it stays

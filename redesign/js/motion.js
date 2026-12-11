@@ -1,5 +1,6 @@
 // Site motion, on every page: smooth scrolling (Lenis) and the entrances that play once as each
-// part of the page comes into view (GSAP with ScrollTrigger and SplitText). The hero slideshow is in hero.js.
+// part of the page comes into view (GSAP with ScrollTrigger and SplitText). The hero slideshow is in hero.js,
+// the change from one client quote to the next in quotes.js.
 //
 // Everything here is extra. With reduced motion (the system setting, unless ?motion), or if a library
 // doesn't load, this script stops at the top and the pages show complete and still.
@@ -183,6 +184,26 @@
     enter(el, from(tl), "top 78%");
   }
 
+  // Client quotes: the three tiles turn over into place, then their names and the pause button appear
+  function tileRow(controls) {
+    const tl = gsap.timeline({ paused: true });
+    tl.from(controls.querySelectorAll(".quotes__tile"), {
+      rotateY: -180,
+      scale: 0.7,
+      opacity: 0,
+      transformPerspective: 700,
+      duration: 1,
+      ease: "power2.inOut",
+      stagger: 0.12,
+      clearProps: "transform,opacity",
+    }).from(
+      controls.querySelectorAll(".quotes__label, .show-bar, .show-toggle"),
+      { opacity: 0, duration: 0.5, ease: "power2.out", clearProps: "opacity" },
+      0.7
+    );
+    enter(controls, from(tl), "top 92%");
+  }
+
   // How we work: each number turns into place, then the dashed line runs on to the next one
   function step(el, i) {
     const inRow = wide.matches ? i : tablet.matches ? i % 2 : 0;
@@ -331,18 +352,20 @@
     rise(".hero__intro, .hero__actions, .hero__facts li", 24);
 
     all(
-      ".page-intro h1, .section-head h2, .about__copy h2, .faq__head h2, .faq-group > h2, .contact__intro h2"
+      ".page-intro h1, .section-head h2, .about__copy h2, .quotes h2, .faq__head h2, .faq-group > h2, .contact__intro h2"
     ).forEach(heading);
     rise(".section-head__intro, .about__copy > :not(h2), .faq__head > :not(h2), .contact__intro > :not(h2)", 24);
 
     all(".about__frame").forEach(photo);
     all(".service").forEach(service);
     all(".project").forEach(project);
+    all(".quotes__controls").forEach(tileRow);
     all(".step").forEach(step);
     all(".timeline").forEach(chart);
     all(".not-found__tiles").forEach(tiles);
 
     rise(".plan, .contact__card", 56, 1);
+    rise(".quotes__slides", 40, 1);
     rise(".support, .plans__notes, .faq-topics, .privacy__summary");
     rise(".not-found__text > :not(h1)", 24);
     rise(".faq__item", 20, 0.7);

@@ -1,6 +1,6 @@
 # Tech Digital Solutions: design system
 
-The rules every redesigned page follows. Values live in `css/tokens.css`; pages use the token names, never raw values. The visual version, built with the site's own stylesheets, is `style-guide.html`. Updated 10 December 2026.
+The rules every redesigned page follows. Values live in `css/tokens.css`; pages use the token names, never raw values. The visual version, built with the site's own stylesheets, is `style-guide.html`. Updated 11 December 2026.
 
 **Who it's for:** founders and owners of startups and small businesses, mostly in and around Lisbon, buying their first proper website, brand or marketing setup on a small budget.
 **Feeling:** clear, capable, approachable. A small studio you can talk to, not a faceless agency.
@@ -8,7 +8,7 @@ The rules every redesigned page follows. Values live in `css/tokens.css`; pages 
 
 ## Color
 
-Light theme only. Dark "ink" is used for the home hero (over its photos), the contact band and the footer that continues it, not as a site-wide dark mode.
+Light theme only. Dark "ink" is used for the home hero (over its photos), the client quotes on the home page, the contact band and the footer that continues it, not as a site-wide dark mode.
 
 | Token | Value | Role |
 |---|---|---|
@@ -21,7 +21,7 @@ Light theme only. Dark "ink" is used for the home hero (over its photos), the co
 | `--color-cobalt` | `#2952E3` | **Primary.** Buttons, links, focus ring, current page in the menu, current FAQ topic. 6.2:1 on white. A deeper, accessible version of the old `#4070F4`. |
 | `--color-cobalt-deep` | `#1D3BB0` | Primary hover and pressed. |
 | `--color-cobalt-soft` | `#E4EBFD` | Tags, the recommended column in the comparison table. |
-| `--color-tram` | `#FFC43D` | **Accent**, Lisbon tram yellow. Fills only: the "Recommended" badge, the button on ink, the focus ring on ink, the ticks and progress line in the hero, icons in the contact band. Never text on a light background. |
+| `--color-tram` | `#FFC43D` | **Accent**, Lisbon tram yellow. Fills only: the "Recommended" badge, the button on ink, the focus ring on ink, the ticks and progress line in the hero, the progress line under the client quotes, icons in the contact band. Never text on a light background. |
 | `--color-success` | `#0E7450` | The "Message sent" confirmation. 5.1:1 on its soft background. |
 | `--color-error` | `#C0322B` | Form errors and a message that didn't send. 4.8:1 on its soft background. |
 | `--color-warning` | `#9A6200` | Placeholder text (see Content). 5.1:1 on white, 4.7:1 on tile. |
@@ -38,6 +38,7 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 |---|---|---|---|---|
 | `--fs-2xl` | 40 → 64px (fluid) | 1.02 | 800, tracking -0.035em | Page headline (h1), one per page |
 | `--fs-xl` | 32 → 46px | 1.1 | 800, tracking -0.02em | Section headings (h2), plan prices |
+| `--fs-quote` | 24 → 34px | 1.25 | 500, tracking -0.015em | Client quotes only |
 | `--fs-lg` | 22 → 26px | 1.25 | 700 | Card and block titles: plan names, project names, FAQ topic headings |
 | `--fs-md` | 20px | 1.5 | 400 / 700 | Lead paragraphs (400), questions in the FAQ lists (700) |
 | `--fs-base` | 17px | 1.6 | 400 | Body text, buttons (500), inputs |
@@ -55,9 +56,9 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 - Section padding `--section-y`: 64px on phones up to 128px on wide screens. The first section of an inner page (`.page-intro`) has less space on top.
 - Content width `--container` 1200px, side gutter `--gutter` 20–32px.
 - Breakpoints, mobile first: **600px** (37.5rem, plan cards lay out side by side inside), **768px** (48rem, two-column grids, the comparison table becomes a table), **1024px** (64rem, inline navigation, asymmetric splits, sticky side columns).
-- Desktop splits: 7/5 for section heads and the featured project, 5/7 for the contact band, 4/8 for the home FAQ, 3/9 for the FAQ page. One column under 768px.
+- Desktop splits: 7/5 for section heads, 5/7 for the client quotes and the contact band, 4/8 for the home FAQ, 3/9 for the FAQ page. One column under 768px.
 - Header height 64px, 72px from 1024px. Anchors and sticky elements sit below it (`--header-h`).
-- Sections alternate white and tile white; the contact band and footer are ink and always come last.
+- Sections alternate white and tile white; the contact band and footer are ink and always come last. The client quotes are the one ink band in the middle of the home page.
 
 ## Shape and depth
 
@@ -80,7 +81,8 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 - **Cards**: paper on tile (or tile on paper), 1px line border, radius md, 32px padding. Cards in a row may differ in size and content.
 - **Plan cards**: name, one-line description, price, usual time, what's included, one button. The recommended plan has a 2px cobalt border, the badge and the only primary button. Desktop: three side by side with every part lined up across cards (subgrid). 600–1023px: price on the left, list on the right.
 - **Comparison table** (pricing): from 768px a real table with the plan names sticky under the header and the recommended column tinted cobalt-soft; under 768px each row becomes a short list with the plan name beside each value. ARIA table roles keep it a table for screen readers in both layouts.
-- **Project cards**: screenshot in a browser frame, type tag, name, one sentence, and a live link only when the site is online. Two per row from 768px on the Work page.
+- **Project cards**: screenshot in a browser frame, type tag, name, one sentence, and a live link only when the site is online. Two per row from 768px. The home page shows two (Roby and TravelX), the Work page all six.
+- **Client quotes** (home, between the work and the process): an ink band with one large quote at a time, then the client's name and business. Three tiles choose the quote: cobalt with a Lucide icon while waiting, turned over to a square crop of the client's project while their quote is on show, with a tram progress line. The pause button sits beside them. All quotes share one space as tall as the longest, so the page never jumps; keep each under about 250 characters. Only real quotes, with the client's permission for the name. No star ratings unless they come from a real source. With the client's permission a photo of them can replace the project crop.
 - **Questions**: native `details` / `summary` with a plus that turns into a minus, so they work with the keyboard and without JavaScript. On the FAQ page, topic links with question counts: a 2×2 grid on phones, one row on tablets, a sticky list beside the questions on desktop that marks the topic you're reading. A link like `faq.html#hosting` opens that question.
 - **Section head**: heading on the left, a short intro and at most one link on the right; stacked on phones.
 - **Navigation**: sticky white header, logo left, links right (About, Services, Work, Pricing, FAQ; the logo goes home), one primary "Get a quote" button. The current page is cobalt (`aria-current="page"`). Below 1024px a 44×44 menu button opens a full-height panel with large links, the quote button, email and phone; the rest of the page is inert while it's open.
@@ -94,13 +96,14 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 - **Icons:** Lucide only (inline SVG, 1.75 stroke, 20–24px, `currentColor`). Replaces Font Awesome, Material Symbols and Ionicons.
 - **Screenshots:** real project screenshots in a simple browser frame, cropped to 16:9 from the top. Export as WebP, 1600px wide max, under 200 KB, with `width`, `height` and alt text that says what's on screen; lazy-load below the fold. A screenshot must not show another company's brand as if it were the client.
 - **Hero photos:** the home hero shows four team photos full width, behind the text: planning at a whiteboard (`images/hero-planning.webp`), two colleagues at a laptop (`hero-laptop.webp`), a team around a screen (`hero-screen.webp`) and a team celebrating (`hero-celebrate.webp`). One series by Vitaly Gariev on Unsplash (free Unsplash License, no credit required), so the office and people match from photo to photo. Exported as 1920 × 1080 WebP, about 70 KB each. A navy layer (ink at 82%, at least 84% under the text column on wide screens, lighter on the right) keeps every line of text at 4.5:1 or more on any part of any photo. The About section shows one more stock photo, at the owner's request: two men and a woman around a laptop (`images/about-team.webp`, Redmind Studio on Unsplash, 1000 × 1500 WebP, 69 KB). Everywhere else, show real project screenshots rather than stock photos. Alt text says what the photo shows and never suggests the people are our team.
+- **Client tiles:** `images/client-restaurant.webp`, `client-shoes.webp` and `client-travel.webp`, 320 × 320 WebP, cut from the Chez Ali, Roby and TravelX screenshots where there is no text. Never a stock portrait beside a client's name: it would present a stranger as the client.
 - **Tile motif:** square SVG patterns in cobalt on tile white, built from the logo's 45° bars and classic azulejo corner circles. Used on the 404 page and in the support icons (the three services use plain Lucide icons on cobalt tiles: monitor-smartphone, palette, trending-up); in the hero they live on as the tiles the photos turn over in. Never as a full-page wallpaper.
 - **Logo:** the three-bar mark plus live text "Tech Digital Solutions". The mark in the redesign is a redraw of `images/alogo.png`; replace it with the original vector when available.
 - **Social preview:** `assets/og-image.jpg`, 1200×630, under 300 KB, shared by every page. It shows the logo, the hero headline and "Plans from 299€" on white, with a wall of tiles and screenshots cropped by the right edge. Its source is `assets/og-image.html`; edit that and render it again rather than editing the JPEG. Keep text inside the left 640px and 60px from the top and bottom, because some networks crop the edges.
 
 ## Motion
 
-- Two scripts: `js/hero.js` (the home slideshow) and `js/motion.js` (every page: smooth scrolling and entrances). The libraries are GSAP 3.15.1 with ScrollTrigger and SplitText, and Lenis 1.3.27, all served from `js/vendor/`, not a CDN, so no outside company sees visits.
+- Three scripts: `js/hero.js` (the home slideshow), `js/quotes.js` (the client quotes) and `js/motion.js` (every page: smooth scrolling and entrances). The libraries are GSAP 3.15.1 with ScrollTrigger and SplitText, and Lenis 1.3.27, all served from `js/vendor/`, not a CDN, so no outside company sees visits.
 - The biggest moment is the hero photo slideshow. On load the first photo turns over out of the navy background, tile by tile. Then a new photo turns over every 6 seconds as a wave of square tiles across the whole hero (about 180px each, 3 to 8 across), and the photo on show drifts slowly back from a slight zoom.
 - **Smooth scrolling (Lenis):** the mouse wheel, and links to a part of the same page (1.3s). Touch screens keep their own scrolling. It steps aside while the phone menu or the full-screen chat is open, and inside the chat.
 - **Entrances** play once, when a part comes into view, and each one fits what it shows:
@@ -108,13 +111,15 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
   - Services: the icon tile turns over like the hero tiles, then the icon draws itself.
   - Projects: the browser window unrolls from its top bar.
   - Process: each number turns into place and the dashed line runs on to the next; the timeline bars grow from day 0.
+  - Client quotes: the three tiles turn over into place, one after the other.
   - About: the photo opens from the bottom up. 404: the tiles turn over around the missing one.
   - Other text, cards and table rows: a short rise or fade.
 - **On desktop** the hero photo and the team photo move a little slower than the page. **Questions** open and close smoothly.
-- **Keep still:** the header, the footer, the text of the Privacy page, and anything that would loop. Nothing is pinned and scrolling is never blocked.
+- **Keep still:** the header, the footer, the text of the Privacy page, and anything else that would loop. Nothing is pinned and scrolling is never blocked.
 - **Nothing may stay hidden.** Waiting parts are only transparent, so screen readers, the Tab key and find-on-page still reach them; keyboard focus, the end of the page and printing show them at once. If a library doesn't load, the page is complete and still. First-screen text waits for the scripts at most 1.2s.
 - The slideshow shows pictures, never the message: the headline, text and buttons on top rise in once on load, then stay still. It has a pause button (which also stops the zoom), names at the foot of the hero with a progress line (Plan, Design, Build, Launch, following the process steps; the current one in bold with a tram yellow line) and swipe anywhere on the hero on touch screens. It stops while the pointer is on the names, while keyboard focus is on them, when the hero is off screen and when the tab is hidden. Screen readers hear the new photo only when someone changes it. Without JavaScript it shows the first photo; without GSAP the names still switch photos, with no autoplay. On phones the names leave room on the right for the round chat button.
-- `prefers-reduced-motion: reduce` (also what Windows reports when "Animation effects" is off) keeps the autoplay, at the owner's request, but swaps the tile turn for a 0.8s fade and drops the zoom; the pause button still stops it. Smooth scrolling and every entrance are off. Add `?motion` to a page URL to see everything on such a machine; the links carry it to the other pages, so nothing is stored in the browser.
+- **Client quotes** change on their own every 8 seconds: the old quote fades, the new one rises line by line, and the tiles turn over. They wait while the mouse moves over the quote or the tiles, while keyboard focus is on the tiles, when the section is off screen and when the tab is hidden. Pause button, tiles and swipe as in the hero; screen readers hear a new quote only when someone changes it. Without JavaScript all quotes show, one under the other.
+- `prefers-reduced-motion: reduce` (also what Windows reports when "Animation effects" is off) keeps the autoplay of the hero and the client quotes, at the owner's request, but swaps the tile turns for a fade and drops the zoom; the pause buttons still stop them. Smooth scrolling and every entrance are off. Add `?motion` to a page URL to see everything on such a machine; the links carry it to the other pages, so nothing is stored in the browser.
 
 ## Content
 
@@ -125,7 +130,7 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 
 | Page | Sections between the header and the contact band | Page CSS |
 |---|---|---|
-| `index.html` | Hero over full-width team photos, about, services with support after launch, our work, how we work and timelines, plans, questions | `home.css` |
+| `index.html` | Hero over full-width team photos, about, services with support after launch, our work (two projects), client quotes, how we work and timelines, plans, questions | `home.css` |
 | `pricing.html` | Plans and prices, comparison table, support after launch, payment questions | `pricing.css` |
 | `work.html` | Our work: six project cards | `work.css` |
 | `faq.html` | Questions and answers, with topics beside them | `faq.css` |
@@ -136,8 +141,8 @@ Stylesheets load in this order: `tokens.css` → `base.css` (reset, type, button
 
 For search engines: each page has a canonical link to its launched address, the home page has the business details (`application/ld+json`), and `sitemap.xml` and `robots.txt` list the pages. Like `404.html`, these three only work from the site root.
 
-Scripts: `site.js` (header, menu, footer year), `contact.js` (form checks, sending, pre-select), `chat.js` (chat through the Cloudflare worker), `hero.js` (home only), `faq.js` (FAQ only).
+Scripts: `site.js` (header, menu, footer year), `contact.js` (form checks, sending, pre-select), `chat.js` (chat through the Cloudflare worker), `hero.js` and `quotes.js` (home only), `faq.js` (FAQ only), `motion.js` (every page).
 
 ## Don't
 
-Purple-to-blue gradients, glass cards, text on photos without the navy layer, carousels for key messages (the hero slideshow carries photos only), all-caps eyebrows above every heading, `01 / 02 / 03` numbering unless the content is a real sequence (the process steps are), `→` appended to button text, invented testimonials, client logos, numbers or results.
+Purple-to-blue gradients, glass cards, text on photos without the navy layer, carousels for key messages (the hero slideshow carries photos only; the client quotes are the one exception, with a pause button), all-caps eyebrows above every heading, `01 / 02 / 03` numbering unless the content is a real sequence (the process steps are), `→` appended to button text, invented testimonials, client logos, numbers or results.

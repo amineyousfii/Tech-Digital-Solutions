@@ -101,6 +101,7 @@
   <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/site.js" defer></script>
   <script src="js/hero.js" defer></script>
+  <script src="js/quotes.js" defer></script>
   <script src="js/motion.js" defer></script>
   <script src="js/contact.js" defer></script>
   <script src="js/chat.js" defer></script>
@@ -183,15 +184,15 @@
 
         <div class="container">
           <div class="hero-show__controls" hidden>
-            <button class="hero-show__toggle" type="button" aria-label="Pause the slideshow">
-              <svg class="hero-show__icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg>
-              <svg class="hero-show__icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.6 8z"/></svg>
+            <button class="show-toggle" type="button" aria-label="Pause the slideshow">
+              <svg class="show-toggle__pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg>
+              <svg class="show-toggle__play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.6 8z"/></svg>
             </button>
             <div class="hero-show__picks" role="group" aria-label="Choose a photo">
-              <button class="hero-show__pick" type="button" aria-controls="hero-slides" aria-current="true">Plan<span class="hero-show__bar"><span class="hero-show__fill"></span></span></button>
-              <button class="hero-show__pick" type="button" aria-controls="hero-slides">Design<span class="hero-show__bar"><span class="hero-show__fill"></span></span></button>
-              <button class="hero-show__pick" type="button" aria-controls="hero-slides">Build<span class="hero-show__bar"><span class="hero-show__fill"></span></span></button>
-              <button class="hero-show__pick" type="button" aria-controls="hero-slides">Launch<span class="hero-show__bar"><span class="hero-show__fill"></span></span></button>
+              <button class="hero-show__pick" type="button" aria-controls="hero-slides" aria-current="true">Plan<span class="show-bar"><span class="show-bar__fill"></span></span></button>
+              <button class="hero-show__pick" type="button" aria-controls="hero-slides">Design<span class="show-bar"><span class="show-bar__fill"></span></span></button>
+              <button class="hero-show__pick" type="button" aria-controls="hero-slides">Build<span class="show-bar"><span class="show-bar__fill"></span></span></button>
+              <button class="hero-show__pick" type="button" aria-controls="hero-slides">Launch<span class="show-bar"><span class="show-bar__fill"></span></span></button>
             </div>
           </div>
         </div>
@@ -311,22 +312,10 @@
         <div class="section-head">
           <h2 id="work-title">Our work</h2>
           <div class="section-head__intro">
-            <p>A few of the websites we've designed and built.</p>
+            <p>Two of the websites we've designed and built.</p>
             <a class="btn btn--quiet" href="work.html">See all projects</a>
           </div>
         </div>
-
-        <article class="project project--featured" aria-labelledby="project-chez-ali">
-          <figure class="browser project__shot">
-            <div class="browser__bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <img src="../images/restaurant.webp" alt="Chez Ali home page: a burger on a dark wooden table under the heading Bienvenue Chez Ali, with a button to see the menu" width="1280" height="720" loading="lazy">
-          </figure>
-          <div class="project__body">
-            <span class="tag">Restaurant</span>
-            <h3 id="project-chez-ali">Chez Ali</h3>
-            <p>A French-language website for a restaurant, with full-screen food photography and the menu one tap from the home page.</p>
-          </div>
-        </article>
 
         <div class="project-pair">
           <article class="project" aria-labelledby="project-roby">
@@ -353,6 +342,81 @@
               <a class="btn btn--quiet" href="https://amineyousfii.github.io/Travel-Website/" target="_blank" rel="noopener">Visit the live site <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="visually-hidden">(opens in a new tab)</span></a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client quotes (js/quotes.js). Use only real quotes, with the client's permission to show the name.
+         Without JavaScript all of them show, one under the other. -->
+    <section class="section on-ink quotes" id="testimonials" aria-roledescription="carousel" aria-labelledby="testimonials-title">
+      <div class="container quotes__inner">
+        <h2 id="testimonials-title">What our clients say</h2>
+
+        <div class="quotes__slides" id="quotes-slides" aria-live="off">
+          <div class="quotes__slide is-current" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <figure>
+              <blockquote class="quotes__text"><p><span class="placeholder">[placeholder: the Chez Ali owner's own words: what they needed, what we did and what changed for the restaurant. Two or three sentences.]</span></p></blockquote>
+              <figcaption class="quotes__who">
+                <strong><span class="placeholder">[placeholder: client's name]</span></strong>
+                <span>Chez Ali, French restaurant</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="quotes__slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+            <figure>
+              <blockquote class="quotes__text"><p><span class="placeholder">[placeholder: the Roby owner's own words: what they needed, what we did and what changed for the shop. Two or three sentences.]</span></p></blockquote>
+              <figcaption class="quotes__who">
+                <strong><span class="placeholder">[placeholder: client's name]</span></strong>
+                <span>Roby, online shoe shop</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="quotes__slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+            <figure>
+              <blockquote class="quotes__text"><p><span class="placeholder">[placeholder: the TravelX owner's own words: what they needed, what we did and what changed for the blog. Two or three sentences.]</span></p></blockquote>
+              <figcaption class="quotes__who">
+                <strong><span class="placeholder">[placeholder: client's name]</span></strong>
+                <span>TravelX, travel blog</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="quotes__controls" role="group" aria-label="Choose a client" hidden>
+          <button class="quotes__pick" type="button" aria-controls="quotes-slides" aria-current="true">
+            <span class="quotes__tile" aria-hidden="true">
+              <span class="quotes__turn">
+                <span class="quotes__face"><svg class="icon" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+                <span class="quotes__face quotes__face--photo"><img src="../images/client-restaurant.webp" alt="" width="320" height="320" loading="lazy"></span>
+              </span>
+            </span>
+            <span class="quotes__label">Restaurant</span>
+            <span class="show-bar"><span class="show-bar__fill"></span></span>
+          </button>
+          <button class="quotes__pick" type="button" aria-controls="quotes-slides">
+            <span class="quotes__tile" aria-hidden="true">
+              <span class="quotes__turn">
+                <span class="quotes__face"><svg class="icon" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+                <span class="quotes__face quotes__face--photo"><img src="../images/client-shoes.webp" alt="" width="320" height="320" loading="lazy"></span>
+              </span>
+            </span>
+            <span class="quotes__label">Online shop</span>
+            <span class="show-bar"><span class="show-bar__fill"></span></span>
+          </button>
+          <button class="quotes__pick" type="button" aria-controls="quotes-slides">
+            <span class="quotes__tile" aria-hidden="true">
+              <span class="quotes__turn">
+                <span class="quotes__face"><svg class="icon" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>
+                <span class="quotes__face quotes__face--photo"><img src="../images/client-travel.webp" alt="" width="320" height="320" loading="lazy"></span>
+              </span>
+            </span>
+            <span class="quotes__label">Travel</span>
+            <span class="show-bar"><span class="show-bar__fill"></span></span>
+          </button>
+          <button class="show-toggle" type="button" aria-label="Pause the quotes">
+            <svg class="show-toggle__pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg>
+            <svg class="show-toggle__play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.6 8z"/></svg>
+          </button>
         </div>
       </div>
     </section>
