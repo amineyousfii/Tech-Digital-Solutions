@@ -3,10 +3,10 @@
 // the next photo turns over every few seconds like a wall of azulejo tiles, and the photo
 // on show drifts slowly back from a slight zoom.
 //
-// Reduced motion (unless ?motion): nothing moves on its own and photos change at once;
-// the names still switch photos, and the play button starts the slideshow on request.
-// Rotation stops while the pointer is on the controls, while keyboard focus is in them,
-// when the hero is off screen and when the tab is hidden.
+// The slideshow always starts on its own. With reduced motion (the system setting, unless ?motion)
+// photos change with a soft fade instead of the tile turn, and there is no zoom.
+// The pause button stops it all. Rotation also stops while the pointer is on the controls,
+// while keyboard focus is in them, when the hero is off screen and when the tab is hidden.
 (() => {
   const show = document.querySelector(".hero-show");
   if (!show) return;
@@ -36,7 +36,7 @@
   let queued = null; // a photo picked while they turn
   let timer = null; // the progress line under the current name; when it is full, the next photo comes
   let drift = null; // the slow zoom of the photo on show
-  let playing = animate;
+  let playing = Boolean(gsap); // without the animation library there is no timer, so no autoplay
   const held = { hover: false, focus: false, away: false, hidden: document.hidden };
 
   // The tiles that turn over, sized to the hero. Each has the old photo on the front and the new one on the back.
@@ -126,7 +126,7 @@
     stopTimer();
     if (gsap) gsap.set(fills, { scaleX: 0 });
 
-    if (!animate) {
+    if (!gsap) {
       setCurrent(to);
       startTimer();
       return;
@@ -135,6 +135,10 @@
     busy = true;
     const from = imgs[current];
     ready(imgs[to]).then(() => {
+      if (!animate) {
+        fade(to);
+        return;
+      }
       build();
       if (drift) drift.kill();
       paint("front", from);
@@ -154,6 +158,24 @@
       ease: "power2.inOut",
       stagger: { each: 0.05, grid: [rows, cols], from: dir < 0 ? "end" : "start" },
       onComplete: turned,
+    });
+  }
+
+  // Reduced motion: the new photo fades in over the old one, nothing moves
+  function fade(to) {
+    const prev = slides[current];
+    const next = slides[to];
+    gsap.set(prev, { visibility: "visible" }); // stays under the new one until it is in
+    gsap.set(next, { zIndex: 1, opacity: 0 });
+    setCurrent(to);
+    gsap.to(next, {
+      opacity: 1,
+      duration: 0.8,
+      ease: "power1.inOut",
+      onComplete: () => {
+        gsap.set([prev, next], { clearProps: "visibility,zIndex,opacity" });
+        turned();
+      },
     });
   }
 
