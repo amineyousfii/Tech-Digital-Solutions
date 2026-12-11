@@ -18,7 +18,7 @@
 }
 
 .hero__copy {
-  max-width: 41.5rem; /* the same line breaks in the headline as before */
+  max-width: 41.5rem; /* keeps the headline to three lines on desktop */
 }
 
 .hero__copy > * + * {
@@ -26,7 +26,7 @@
 }
 
 .hero__title {
-  max-width: 13em;
+  font-size: var(--fs-hero);
 }
 
 .hero__intro {
@@ -376,21 +376,6 @@
   transform: translateY(-2px) rotate(45deg);
 }
 
-.service__plans {
-  max-width: none;
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: 1px dashed var(--color-line-strong);
-  font-size: var(--fs-sm);
-  line-height: var(--lh-small);
-  color: var(--color-text-muted);
-}
-
-.service__plans .price {
-  font-weight: var(--fw-bold);
-  color: var(--color-ink);
-}
-
 .support {
   display: grid;
   gap: var(--space-5);
@@ -673,7 +658,7 @@
   }
 }
 
-/* How we work: four numbered steps (a real sequence), then the timeline chart */
+/* How we work: four numbered steps (a real sequence) */
 .steps {
   display: grid;
   gap: var(--space-6);
@@ -722,142 +707,6 @@
   color: var(--color-text-muted);
 }
 
-/* Timeline panel */
-.timeline {
-  display: grid;
-  gap: var(--space-5);
-  margin-top: var(--space-7);
-  padding: var(--space-5);
-  background: var(--color-paper);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-}
-
-.timeline__intro h3 {
-  font-size: var(--fs-md);
-  line-height: var(--lh-title);
-}
-
-.timeline__intro p {
-  margin-top: var(--space-2);
-}
-
-.timeline__rows {
-  display: grid;
-  gap: var(--space-4);
-}
-
-/* Phones: name and days on one line, bar below at full width */
-.timeline__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "plan days"
-    "track track";
-  align-items: center;
-  row-gap: var(--space-2);
-  column-gap: var(--space-4);
-}
-
-.timeline__plan {
-  grid-area: plan;
-  font-weight: var(--fw-bold);
-}
-
-.timeline__days {
-  grid-area: days;
-  font-size: var(--fs-sm);
-  line-height: var(--lh-small);
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.timeline__track {
-  grid-area: track;
-  position: relative;
-  height: 12px;
-  border-radius: var(--radius-full);
-  background: var(--color-tile);
-}
-
-/* Solid up to the shortest time, lighter up to the longest. The days label says the same in words. */
-.timeline__bar {
-  position: absolute;
-  inset-block: 0;
-  left: 0;
-  width: calc(var(--to) / 30 * 100%);
-  border-radius: inherit;
-  background: linear-gradient(
-    to right,
-    var(--color-cobalt) calc(var(--from) / var(--to) * 100%),
-    color-mix(in srgb, var(--color-cobalt) 35%, var(--color-paper)) 0
-  );
-}
-
-.timeline__axis {
-  margin-top: var(--space-3);
-}
-
-.timeline__ticks {
-  position: relative;
-  display: block;
-  height: 1.75rem;
-  border-top: 1px solid var(--color-line);
-  font-size: var(--fs-sm);
-  line-height: var(--lh-small);
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.timeline__ticks span {
-  position: absolute;
-  top: var(--space-2);
-  left: calc(var(--at) / 30 * 100%);
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-
-.timeline__ticks span::before {
-  content: "";
-  position: absolute;
-  top: calc(-1 * var(--space-2) - 1px);
-  left: 50%;
-  height: 6px;
-  border-left: 1px solid var(--color-line-strong);
-}
-
-.timeline__ticks span:first-child {
-  transform: none;
-}
-
-.timeline__ticks span:first-child::before {
-  left: 0;
-}
-
-.timeline__ticks span:last-child {
-  transform: translateX(-100%);
-}
-
-.timeline__ticks span:last-child::before {
-  left: auto;
-  right: 0;
-}
-
-/* Wider screens: name, bar and days on one row, the axis lined up under the bars */
-@media (min-width: 37.5rem) {
-  .timeline__row,
-  .timeline__axis {
-    display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr) 5.75rem;
-    grid-template-areas: "plan track days";
-    column-gap: var(--space-4);
-  }
-
-  .timeline__ticks {
-    grid-column: 2;
-  }
-}
-
 /* Tablets: two by two, no lines */
 @media (min-width: 48rem) {
   .steps {
@@ -895,14 +744,6 @@
     border-left: 0;
     border-top: 2px dashed var(--color-line-strong);
     clip-path: inset(0 var(--line, 0%) 0 0);
-  }
-
-  .timeline {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    align-items: center;
-    gap: var(--space-8);
-    margin-top: var(--space-8);
-    padding: var(--space-6) var(--space-7);
   }
 }
 

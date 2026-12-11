@@ -177,7 +177,7 @@
         0.2
       )
       .from(
-        el.querySelectorAll(".service__list li, .service__plans"),
+        el.querySelectorAll(".service__list li"),
         { opacity: 0, y: 20, duration: 0.7, ease: "power3.out", stagger: 0.07, clearProps: "opacity,transform" },
         0.4
       );
@@ -223,24 +223,6 @@
       )
       .fromTo(el, { "--line": "100%" }, { "--line": "0%", duration: 0.7, ease: "power2.inOut", clearProps: "--line" }, 0.4);
     enter(el, from(tl), "top 82%");
-  }
-
-  // How long it takes: the bars grow from day 0
-  function chart(el) {
-    const tl = gsap.timeline({ paused: true });
-    tl.from(el, { opacity: 0, y: 32, duration: 0.8, ease: "power3.out", clearProps: "opacity,transform" })
-      .fromTo(
-        el.querySelectorAll(".timeline__bar"),
-        { clipPath: "inset(0% 100% 0% 0% round 99px)" },
-        { clipPath: "inset(0% 0% 0% 0% round 99px)", duration: 1.3, ease: "power3.inOut", stagger: 0.16, clearProps: "clipPath" },
-        0.3
-      )
-      .from(
-        el.querySelectorAll(".timeline__days"),
-        { opacity: 0, x: -12, duration: 0.6, ease: "power2.out", stagger: 0.16, clearProps: "opacity,transform" },
-        1
-      );
-    enter(el, from(tl), "top 80%");
   }
 
   // About: the photo opens from the bottom up
@@ -361,7 +343,6 @@
     all(".project").forEach(project);
     all(".quotes__controls").forEach(tileRow);
     all(".step").forEach(step);
-    all(".timeline").forEach(chart);
     all(".not-found__tiles").forEach(tiles);
 
     rise(".plan, .contact__card", 56, 1);

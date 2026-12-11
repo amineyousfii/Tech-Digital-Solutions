@@ -37,6 +37,7 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 | Token | Size | Line height | Weight | Use |
 |---|---|---|---|---|
 | `--fs-2xl` | 40 → 64px (fluid) | 1.02 | 800, tracking -0.035em | Page headline (h1), one per page |
+| `--fs-hero` | 32 → 48px (fluid) | 1.02 | 800, tracking -0.035em | The home page headline, which is longer: three lines on desktop |
 | `--fs-xl` | 32 → 46px | 1.1 | 800, tracking -0.02em | Section headings (h2), plan prices |
 | `--fs-quote` | 24 → 34px | 1.25 | 500, tracking -0.015em | Client quotes only |
 | `--fs-lg` | 22 → 26px | 1.25 | 700 | Card and block titles: plan names, project names, FAQ topic headings |
@@ -110,7 +111,7 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
   - Headings: the lines rise out of a mask, one after the other.
   - Services: the icon tile turns over like the hero tiles, then the icon draws itself.
   - Projects: the browser window unrolls from its top bar.
-  - Process: each number turns into place and the dashed line runs on to the next; the timeline bars grow from day 0.
+  - Process: each number turns into place and the dashed line runs on to the next.
   - Client quotes: the three tiles turn over into place, one after the other.
   - About: the photo opens from the bottom up. 404: the tiles turn over around the missing one.
   - Other text, cards and table rows: a short rise or fade.
@@ -130,7 +131,7 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 
 | Page | Sections between the header and the contact band | Page CSS |
 |---|---|---|
-| `index.html` | Hero over full-width team photos, about, services with support after launch, our work (two projects), client quotes, how we work and timelines, plans, questions | `home.css` |
+| `index.html` | Hero over full-width team photos, about, services with support after launch, our work (two projects), client quotes, how we work, plans, questions | `home.css` |
 | `pricing.html` | Plans and prices, comparison table, support after launch, payment questions | `pricing.css` |
 | `work.html` | Our work: six project cards | `work.css` |
 | `faq.html` | Questions and answers, with topics beside them | `faq.css` |
