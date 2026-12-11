@@ -719,7 +719,7 @@
   }
 }
 
-/* About: photo beside the copy on desktop; the frame holds a tile pattern until a real photo is added */
+/* About: the team photo beside the copy on tablet and desktop */
 .about__inner {
   display: grid;
   gap: var(--space-7);
@@ -732,35 +732,16 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--color-cobalt-soft);
-  color: color-mix(in srgb, var(--color-cobalt) 14%, var(--color-cobalt-soft));
+  background: var(--color-cobalt-soft); /* shows while the photo loads */
 }
 
 .about__frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.about__pattern {
-  position: absolute;
+  position: absolute; /* fills the frame's shape instead of stretching it to the photo's */
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.about__photo-label {
-  position: relative;
-  max-width: 16rem;
-  margin: var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-paper);
-  border-radius: var(--radius-sm);
-  text-align: center;
-}
-
-.about__photo figcaption {
-  margin-top: var(--space-3);
+  object-fit: cover;
+  object-position: 50% 30%; /* keeps the faces in the wide crop on phones */
 }
 
 .about__copy > * + * {

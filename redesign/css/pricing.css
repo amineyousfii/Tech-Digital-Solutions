@@ -215,10 +215,6 @@
   color: var(--color-text-muted);
 }
 
-.aftercare__price {
-  padding-block: var(--space-3);
-}
-
 .aftercare__plan .btn {
   margin-top: var(--space-3);
 }
