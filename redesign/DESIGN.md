@@ -80,11 +80,11 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 - **Cards**: paper on tile (or tile on paper), 1px line border, radius md, 32px padding. Cards in a row may differ in size and content.
 - **Plan cards**: name, one-line description, price, usual time, what's included, one button. The recommended plan has a 2px cobalt border, the badge and the only primary button. Desktop: three side by side with every part lined up across cards (subgrid). 600–1023px: price on the left, list on the right.
 - **Comparison table** (pricing): from 768px a real table with the plan names sticky under the header and the recommended column tinted cobalt-soft; under 768px each row becomes a short list with the plan name beside each value. ARIA table roles keep it a table for screen readers in both layouts.
-- **Project cards**: screenshot in a browser frame, type tag, name, one sentence, then Client / What we did / Year, and a live link only when the site is online. Two per row from 768px on the Work page.
+- **Project cards**: screenshot in a browser frame, type tag, name, one sentence, and a live link only when the site is online. Two per row from 768px on the Work page.
 - **Questions**: native `details` / `summary` with a plus that turns into a minus, so they work with the keyboard and without JavaScript. On the FAQ page, topic links with question counts: a 2×2 grid on phones, one row on tablets, a sticky list beside the questions on desktop that marks the topic you're reading. A link like `faq.html#hosting` opens that question.
 - **Section head**: heading on the left, a short intro and at most one link on the right; stacked on phones.
 - **Navigation**: sticky white header, logo left, links right, one primary "Get a quote" button. The current page is cobalt (`aria-current="page"`). Below 1024px a 44×44 menu button opens a full-height panel with large links, the quote button, email and phone; the rest of the page is inert while it's open.
-- **Footer**: ink, continuing the contact band. Pages, contact details, social profiles that exist, copyright year.
+- **Footer**: ink, continuing the contact band. Pages, contact details, copyright year. Add a column of social links only once the profiles exist.
 - **Chat**: a labelled cobalt button bottom right (icon only on phones) opens a panel above it, full screen on phones. The note under the title says an AI answers and can make mistakes and points to the form for exact quotes.
 - **Badge**: tram fill, ink text, radius full, 14px. "Recommended" only.
 - **Tag**: cobalt-soft fill, cobalt-deep text, radius sm, 14px. What kind of thing this is.

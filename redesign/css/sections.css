@@ -283,12 +283,6 @@
   margin-top: var(--space-2);
 }
 
-.project__meta {
-  font-size: var(--fs-sm);
-  line-height: var(--lh-small);
-  color: var(--color-text-muted);
-}
-
 /* Under the send button: what happens to the details, with a link to the privacy page */
 .contact-form__note {
   margin-top: var(--space-4);

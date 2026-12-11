@@ -301,7 +301,7 @@ html.no-scroll {
 
 @media (min-width: 48rem) {
   .site-footer__inner {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 
   .site-footer__brand {
@@ -311,7 +311,7 @@ html.no-scroll {
 
 @media (min-width: 64rem) {
   .site-footer__inner {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 4fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 4fr);
     gap: var(--space-6);
   }
 
