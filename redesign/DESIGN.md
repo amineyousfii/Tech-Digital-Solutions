@@ -83,7 +83,7 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 - **Project cards**: screenshot in a browser frame, type tag, name, one sentence, and a live link only when the site is online. Two per row from 768px on the Work page.
 - **Questions**: native `details` / `summary` with a plus that turns into a minus, so they work with the keyboard and without JavaScript. On the FAQ page, topic links with question counts: a 2×2 grid on phones, one row on tablets, a sticky list beside the questions on desktop that marks the topic you're reading. A link like `faq.html#hosting` opens that question.
 - **Section head**: heading on the left, a short intro and at most one link on the right; stacked on phones.
-- **Navigation**: sticky white header, logo left, links right, one primary "Get a quote" button. The current page is cobalt (`aria-current="page"`). Below 1024px a 44×44 menu button opens a full-height panel with large links, the quote button, email and phone; the rest of the page is inert while it's open.
+- **Navigation**: sticky white header, logo left, links right (Home, About, Work, Pricing, FAQ), one primary "Get a quote" button. The current page is cobalt (`aria-current="page"`). Below 1024px a 44×44 menu button opens a full-height panel with large links, the quote button, email and phone; the rest of the page is inert while it's open.
 - **Footer**: ink, continuing the contact band. Pages, contact details, copyright year. Add a column of social links only once the profiles exist.
 - **Chat**: a labelled cobalt button bottom right (icon only on phones) opens a panel above it, full screen on phones. The note under the title says an AI answers and can make mistakes and points to the form for exact quotes.
 - **Badge**: tram fill, ink text, radius full, 14px. "Recommended" only.
@@ -114,7 +114,7 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 
 | Page | Sections between the header and the contact band | Page CSS |
 |---|---|---|
-| `index.html` | Hero over full-width team photos, services, our work, how we work and timelines, plans, about, questions | `home.css` |
+| `index.html` | Hero over full-width team photos, about, services with support after launch, our work, how we work and timelines, plans, questions | `home.css` |
 | `pricing.html` | Plans and prices, comparison table, support after launch, payment questions | `pricing.css` |
 | `work.html` | Our work: six project cards | `work.css` |
 | `faq.html` | Questions and answers, with topics beside them | `faq.css` |
