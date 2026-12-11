@@ -1,5 +1,5 @@
 // Home page, "What our clients say": one quote at a time, changing on its own every few seconds.
-// The three tiles choose a quote; the one on show turns over from its icon to the client's project
+// The three tiles choose a quote; the one on show turns over from its icon to the client's photo
 // (css/home.css does the turn). The lines of the new quote rise out of a mask, like the headings.
 //
 // With reduced motion (the system setting, unless ?motion) the quotes fade instead.

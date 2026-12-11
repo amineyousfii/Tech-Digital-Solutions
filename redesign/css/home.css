@@ -482,7 +482,7 @@
   }
 }
 
-/* Client quotes: one large quote at a time. Each client has a tile that turns over to their project
+/* Client quotes: one large quote at a time. Each client has a tile that turns over to their photo
    while their quote is on show (js/quotes.js) */
 .quotes__inner {
   display: grid;
