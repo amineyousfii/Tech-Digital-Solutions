@@ -18,7 +18,7 @@
 }
 
 .hero__copy {
-  max-width: 41.5rem; /* keeps the headline to three lines on desktop */
+  max-width: 41.5rem; /* the same line breaks in the headline as before */
 }
 
 .hero__copy > * + * {
@@ -26,7 +26,7 @@
 }
 
 .hero__title {
-  font-size: var(--fs-hero);
+  max-width: 13em;
 }
 
 .hero__intro {
@@ -41,27 +41,17 @@
   padding-top: var(--space-2);
 }
 
-/* On the dark photos the buttons follow the "on ink" rule: tram yellow first, white outline second */
-.hero .btn--primary {
+/* On the dark photos the buttons follow the "on ink" rule: tram yellow first, white outline second.
+   :where() keeps these as light as the normal button rules, so the darker blue hover in base.css still wins. */
+:where(.hero) .btn--primary {
   background: var(--color-tram);
   color: var(--color-ink);
 }
 
-.hero .btn--primary:hover,
-.hero .btn--primary.is-hover {
-  background: #ffd46e;
-}
-
-.hero .btn--secondary {
+:where(.hero) .btn--secondary {
   background: transparent;
   color: var(--color-on-ink);
   border-color: rgb(255 255 255 / 0.6);
-}
-
-.hero .btn--secondary:hover,
-.hero .btn--secondary.is-hover {
-  background: rgb(255 255 255 / 0.12);
-  border-color: var(--color-on-ink);
 }
 
 .hero__facts {
@@ -182,9 +172,14 @@
   display: none;
 }
 
-.show-toggle:hover {
-  border-color: var(--color-on-ink);
-  background: rgb(255 255 255 / 0.12);
+.show-toggle:active {
+  background: var(--color-cobalt-deep);
+}
+
+@media (hover: hover) {
+  .show-toggle:hover {
+    background: var(--color-cobalt-deep);
+  }
 }
 
 .show-toggle svg {
@@ -467,8 +462,7 @@
   }
 }
 
-/* Client quotes: one large quote at a time. Each client has a tile that turns over to their photo
-   while their quote is on show (js/quotes.js) */
+/* Client quotes: one large quote at a time, with a row of clients under it to choose from (js/quotes.js) */
 .quotes__inner {
   display: grid;
   gap: var(--space-6);
@@ -523,11 +517,12 @@
   font-size: inherit;
 }
 
-/* The three tiles choose a quote; the pause button sits beside them */
+/* The three clients: a line that fills while their quote is on show, their photo, then their name.
+   Choosing one shows their quote; the pause button sits at the end. */
 .quotes__controls {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 7.5rem)) 44px;
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 44px;
+  align-items: center;
   gap: var(--space-3);
 }
 
@@ -536,125 +531,143 @@
 }
 
 .quotes__pick {
+  position: relative;
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4) var(--space-3);
   padding: 0;
   border: 0;
   background: none;
   font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
   line-height: var(--lh-small);
   text-align: left;
   color: var(--color-on-ink-muted);
 }
 
-.quotes__pick:hover,
-.quotes__pick[aria-current="true"] {
-  color: var(--color-on-ink);
+.quotes__pick .show-bar {
+  grid-column: 1 / -1;
 }
 
-.quotes__pick[aria-current="true"] {
-  font-weight: var(--fw-bold);
-}
-
-.quotes__tile {
+/* All portraits share one blue-toned black and white, so their different backgrounds never clash */
+.quotes__photo {
   display: block;
-  aspect-ratio: 1;
-  margin-bottom: var(--space-1);
-  perspective: 700px;
-}
-
-.quotes__turn {
-  position: relative;
-  display: block;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.9s cubic-bezier(0.45, 0, 0.2, 1);
-}
-
-.quotes__pick[aria-current="true"] .quotes__turn {
-  transform: rotateY(180deg);
-}
-
-.quotes__face {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  width: 56px;
+  height: 56px;
   overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: var(--color-cobalt);
-  color: var(--color-on-ink);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transition: background-color var(--dur-fast) var(--ease-out);
+  isolation: isolate;
+  border-radius: var(--radius-full);
+  background: #737b8c;
+  opacity: 0.5;
+  transition: opacity 0.6s var(--ease-out);
 }
 
-.quotes__pick:hover .quotes__face {
-  background: var(--color-cobalt-deep);
-}
-
-.quotes__face .icon {
-  width: 32px;
-  height: 32px;
-}
-
-.quotes__face--photo {
-  transform: rotateY(180deg);
-}
-
-.quotes__face--photo img {
+/* --zoom and --face (in the HTML) bring every face to the same size */
+.quotes__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  mix-blend-mode: luminosity;
+  scale: var(--zoom, 1);
+  transform-origin: var(--face, 50% 50%);
+  transition: scale 0.9s var(--ease-out);
 }
 
+.quotes__pick:hover .quotes__photo {
+  opacity: 0.85;
+}
+
+.quotes__pick[aria-current="true"] .quotes__photo {
+  opacity: 1;
+}
+
+.quotes__pick[aria-current="true"] .quotes__photo img {
+  scale: calc(var(--zoom, 1) * 1.1);
+}
+
+.quotes__name {
+  display: grid;
+  gap: 2px;
+}
+
+.quotes__name strong {
+  font-weight: var(--fw-bold);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.quotes__pick:hover strong,
+.quotes__pick[aria-current="true"] strong {
+  color: var(--color-on-ink);
+}
+
+/* Level with the middle of the photos */
 .quotes .show-toggle {
-  margin-top: calc((min(7.5rem, (100vw - 2 * var(--gutter) - 44px - 3 * var(--space-3)) / 3) - 44px) / 2); /* level with the middle of the tiles */
+  align-self: end;
+  margin-bottom: 6px;
 }
 
-/* Reduced motion: the photo fades in over the icon, nothing turns */
-@media (prefers-reduced-motion: reduce) {
-  html:not(.force-motion) .quotes__pick .quotes__turn,
-  html:not(.force-motion) .quotes__face--photo {
-    transform: none;
-  }
-
-  html:not(.force-motion) .quotes__face--photo {
-    opacity: 0;
-    transition: opacity 0.6s ease-in-out !important; /* a fade is fine; the general rule in base.css would cut it */
-  }
-
-  html:not(.force-motion) .quotes__pick[aria-current="true"] .quotes__face--photo {
-    opacity: 1;
+/* Phones: only the photos. The name of the client on show is right above them, under the quote */
+@media (max-width: 37.49rem) {
+  .quotes__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
+/* Wider: the names are in the row, so the one under the quote is kept for screen readers only */
 @media (min-width: 37.5rem) {
-  .quotes__controls {
-    gap: var(--space-4);
+  .quotes__slides.is-live .quotes__who {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
-  .quotes .show-toggle {
-    margin-top: calc((7.5rem - 44px) / 2);
+  .quotes__controls {
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+  }
+}
+
+/* Reduced motion: the photos still fade, but don't move */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.force-motion) .quotes__photo {
+    transition: opacity 0.6s ease-in-out !important; /* a fade is fine; the general rule in base.css would cut it */
   }
 }
 
 @media (min-width: 64rem) {
   .quotes__inner {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr;
     gap: var(--space-8);
   }
 
   .quotes__slides {
-    grid-column: 2;
-    grid-row: 1 / span 2;
     padding-top: var(--space-1); /* the first line of the quote sits level with the heading */
   }
 
   .quotes__controls {
-    align-self: end;
+    grid-column: 1 / -1;
+    gap: var(--space-6);
+    margin-top: 0;
+  }
+
+  .quotes__pick {
+    gap: var(--space-5) var(--space-4);
+    font-size: var(--fs-base);
+  }
+
+  .quotes__photo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .quotes .show-toggle {
+    margin-bottom: 14px;
   }
 }
 

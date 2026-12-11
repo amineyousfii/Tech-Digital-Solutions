@@ -1,10 +1,10 @@
 // Home page, "What our clients say": one quote at a time, changing on its own every few seconds.
-// The three tiles choose a quote; the one on show turns over from its icon to the client's photo
-// (css/home.css does the turn). The lines of the new quote rise out of a mask, like the headings.
+// The row of clients chooses a quote: the one on show has a bright photo and a line that fills up
+// (css/home.css does the photo). The lines of the new quote rise out of a mask, like the headings.
 //
 // With reduced motion (the system setting, unless ?motion) the quotes fade instead.
-// The pause button stops it. It also waits while the visitor moves the mouse over a quote or the tiles,
-// while keyboard focus is on the tiles, when the section is off screen and when the tab is hidden.
+// The pause button stops it. It also waits while the visitor moves the mouse over a quote or the clients,
+// while keyboard focus is on the clients, when the section is off screen and when the tab is hidden.
 (() => {
   const view = document.querySelector(".quotes__slides");
   if (!view) return;
@@ -26,7 +26,7 @@
   let current = 0;
   let change = null; // the animation from one quote to the next
   let split = null; // the new quote, cut into lines while it rises
-  let timer = null; // the progress line under the current tile; when it is full, the next quote comes
+  let timer = null; // the progress line above the current client; when it is full, the next quote comes
   let playing = Boolean(gsap) && slides.length > 1; // without the animation library there is no timer
   const held = { hover: false, focus: false, away: true, hidden: document.hidden };
 
@@ -79,7 +79,7 @@
     if (timer) timer.kill();
     timer = null;
     if (!gsap) return;
-    // Paused: the current tile keeps a full line, so it still reads as selected
+    // Paused: the current client keeps a full line, so it still reads as selected
     fills.forEach((fill, n) => gsap.set(fill, { scaleX: n === current && !playing ? 1 : 0 }));
     if (playing) {
       timer = gsap.fromTo(
@@ -121,7 +121,7 @@
     });
   }
 
-  // Keyboard focus on the tiles (not on the play button itself, or play could never start)
+  // Keyboard focus on the clients (not on the play button itself, or play could never start)
   controls.addEventListener("focusin", (e) => {
     held.focus = e.target !== toggle && e.target.matches(":focus-visible");
     hold();

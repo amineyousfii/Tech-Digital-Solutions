@@ -65,10 +65,19 @@ html.no-scroll {
   border: 0;
   border-radius: var(--radius-sm);
   color: var(--color-ink);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
-.menu-toggle:hover {
-  background: var(--color-tile);
+.menu-toggle:active {
+  background: var(--color-cobalt-deep);
+  color: var(--color-paper);
+}
+
+@media (hover: hover) {
+  .menu-toggle:hover {
+    background: var(--color-cobalt-deep);
+    color: var(--color-paper);
+  }
 }
 
 .menu-toggle .icon {
@@ -190,14 +199,15 @@ html.no-scroll {
     letter-spacing: 0;
   }
 
-  .site-nav__link:hover {
-    background: var(--color-tile);
-    color: var(--color-ink);
+  .site-nav__link {
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
 
-  /* The current page stays cobalt on hover too */
-  .site-nav__link[aria-current="page"] {
-    color: var(--color-cobalt);
+  /* The same darker blue as the buttons, on the current page too */
+  .site-nav__link:hover,
+  .site-nav__link[aria-current="page"]:hover {
+    background: var(--color-cobalt-deep);
+    color: var(--color-paper);
   }
 
   .site-nav__cta {
@@ -427,11 +437,23 @@ html.no-scroll {
   border-radius: var(--radius-sm);
   background: none;
   color: var(--color-ink);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
-.chat__close:hover,
-.chat__icon-btn:hover {
-  background: var(--color-tile);
+.chat__close:active,
+.chat__icon-btn:active,
+.chat__chip:active {
+  background: var(--color-cobalt-deep);
+  color: var(--color-paper);
+}
+
+@media (hover: hover) {
+  .chat__close:hover,
+  .chat__icon-btn:hover,
+  .chat__chip:hover {
+    background: var(--color-cobalt-deep);
+    color: var(--color-paper);
+  }
 }
 
 .chat__body {
@@ -532,10 +554,7 @@ html.no-scroll {
   font-weight: var(--fw-medium);
   line-height: var(--lh-small);
   text-align: left;
-}
-
-.chat__chip:hover {
-  background: var(--color-cobalt-soft);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .chat__form {

@@ -309,21 +309,10 @@ a:not([class]):hover {
   color: var(--color-paper);
 }
 
-.btn--primary:hover,
-.btn--primary.is-hover {
-  background: var(--color-cobalt-deep);
-}
-
 .btn--secondary {
   background: var(--color-paper);
   color: var(--color-ink);
   border-color: var(--color-line-strong);
-}
-
-.btn--secondary:hover,
-.btn--secondary.is-hover {
-  background: var(--color-tile);
-  border-color: var(--color-ink);
 }
 
 .btn--quiet {
@@ -346,13 +335,25 @@ a:not([class]):hover {
   color: var(--color-ink);
 }
 
-.btn--on-ink:hover,
-.btn--on-ink.is-hover {
-  background: #ffd46e;
+/* Every button with a box turns the same darker blue: while pressed, and under a mouse (below).
+   Touch screens skip the hover part, because there it would stay on after a tap. */
+.btn:not(.btn--quiet):active,
+.btn:not(.btn--quiet).is-hover {
+  background: var(--color-cobalt-deep);
+  border-color: var(--color-cobalt-deep);
+  color: var(--color-paper);
 }
 
-.btn:disabled,
-.btn[aria-disabled="true"] {
+@media (hover: hover) {
+  .btn:not(.btn--quiet):hover {
+    background: var(--color-cobalt-deep);
+    border-color: var(--color-cobalt-deep);
+    color: var(--color-paper);
+  }
+}
+
+.btn:not(.btn--quiet):disabled,
+.btn:not(.btn--quiet)[aria-disabled="true"] {
   background: var(--color-line);
   border-color: var(--color-line);
   color: var(--color-text-muted);

@@ -184,23 +184,16 @@
     enter(el, from(tl), "top 78%");
   }
 
-  // Client quotes: the three tiles turn over into place, then their names and the pause button appear
-  function tileRow(controls) {
+  // Client quotes: for each client the line draws itself, the photo opens, then the name appears
+  function clientRow(controls) {
     const tl = gsap.timeline({ paused: true });
-    tl.from(controls.querySelectorAll(".quotes__tile"), {
-      rotateY: -180,
-      scale: 0.7,
-      opacity: 0,
-      transformPerspective: 700,
-      duration: 1,
-      ease: "power2.inOut",
-      stagger: 0.12,
-      clearProps: "transform,opacity",
-    }).from(
-      controls.querySelectorAll(".quotes__label, .show-bar, .show-toggle"),
-      { opacity: 0, duration: 0.5, ease: "power2.out", clearProps: "opacity" },
-      0.7
-    );
+    controls.querySelectorAll(".quotes__pick").forEach((pick, i) => {
+      const at = i * 0.15;
+      tl.from(pick.querySelector(".show-bar"), { scaleX: 0, transformOrigin: "left", duration: 0.9, ease: "power3.inOut", clearProps: "transform,transformOrigin" }, at)
+        .from(pick.querySelector(".quotes__photo"), { scale: 0, duration: 0.9, ease: "back.out(1.4)", clearProps: "transform" }, at + 0.25)
+        .from(pick.querySelector(".quotes__name"), { opacity: 0, x: -16, duration: 0.7, ease: "power3.out", clearProps: "opacity,transform" }, at + 0.45);
+    });
+    tl.from(controls.querySelector(".show-toggle"), { opacity: 0, duration: 0.5, clearProps: "opacity" }, 0.9);
     enter(controls, from(tl), "top 92%");
   }
 
@@ -341,7 +334,7 @@
     all(".about__frame").forEach(photo);
     all(".service").forEach(service);
     all(".project").forEach(project);
-    all(".quotes__controls").forEach(tileRow);
+    all(".quotes__controls").forEach(clientRow);
     all(".step").forEach(step);
     all(".not-found__tiles").forEach(tiles);
 

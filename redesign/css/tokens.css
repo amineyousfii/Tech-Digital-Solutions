@@ -10,7 +10,7 @@
 
   /* Brand */
   --color-cobalt: #2952e3;
-  --color-cobalt-deep: #1d3bb0;
+  --color-cobalt-deep: #18329c;
   --color-cobalt-soft: #e4ebfd;
   --color-tram: #ffc43d;
 
@@ -35,7 +35,6 @@
   --fs-lg: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
   --fs-quote: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
   --fs-xl: clamp(2rem, 1.45rem + 2.2vw, 2.875rem);
-  --fs-hero: clamp(2rem, 1.55rem + 2.25vw, 3rem); /* home page headline: longer than the others, so a step smaller */
   --fs-2xl: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);
   --lh-display: 1.02;
   --lh-heading: 1.1;

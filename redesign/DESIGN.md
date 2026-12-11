@@ -19,7 +19,7 @@ Light theme only. Dark "ink" is used for the home hero (over its photos), the cl
 | `--color-line` | `#DCE2EE` | Dividers and card borders. |
 | `--color-line-strong` | `#8792AB` | Input and secondary-button borders. 3.1:1, meets the non-text contrast rule. |
 | `--color-cobalt` | `#2952E3` | **Primary.** Buttons, links, focus ring, current page in the menu, current FAQ topic. 6.2:1 on white. A deeper, accessible version of the old `#4070F4`. |
-| `--color-cobalt-deep` | `#1D3BB0` | Primary hover and pressed. |
+| `--color-cobalt-deep` | `#18329C` | The background of every button on hover and while pressed, with white text. 10.6:1 on white. |
 | `--color-cobalt-soft` | `#E4EBFD` | Tags, the recommended column in the comparison table. |
 | `--color-tram` | `#FFC43D` | **Accent**, Lisbon tram yellow. Fills only: the "Recommended" badge, the button on ink, the focus ring on ink, the ticks and progress line in the hero, the progress line under the client quotes, icons in the contact band. Never text on a light background. |
 | `--color-success` | `#0E7450` | The "Message sent" confirmation. 5.1:1 on its soft background. |
@@ -37,7 +37,6 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 | Token | Size | Line height | Weight | Use |
 |---|---|---|---|---|
 | `--fs-2xl` | 40 → 64px (fluid) | 1.02 | 800, tracking -0.035em | Page headline (h1), one per page |
-| `--fs-hero` | 32 → 48px (fluid) | 1.02 | 800, tracking -0.035em | The home page headline, which is longer: three lines on desktop |
 | `--fs-xl` | 32 → 46px | 1.1 | 800, tracking -0.02em | Section headings (h2), plan prices |
 | `--fs-quote` | 24 → 34px | 1.25 | 500, tracking -0.015em | Client quotes only |
 | `--fs-lg` | 22 → 26px | 1.25 | 700 | Card and block titles: plan names, project names, FAQ topic headings |
@@ -70,10 +69,11 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 ## Components
 
 - **Buttons**: 48px tall (40px small), radius sm, weight 500, sentence case, label says what happens ("Get a quote", "Choose Advanced", "Ask about support").
-  - Primary: cobalt fill, white text; hover cobalt-deep. One per view.
-  - Secondary: white fill, ink text, line-strong border; hover tile fill.
+  - Primary: cobalt fill, white text. One per view.
+  - Secondary: white fill, ink text, line-strong border.
   - Quiet: cobalt text, no box, underline on hover. Used for "See all…" links and "On this page" links (with a down arrow).
-  - On ink: tram fill, ink text. A second button on ink (the hero) is a white outline: no fill, white text, 60% white border; hover a 12% white fill.
+  - On ink: tram fill, ink text. A second button on ink (the hero) is a white outline: no fill, white text, 60% white border.
+  - Hover and pressed: every button with a box turns cobalt-deep with white text, whatever its colour before. That includes the menu links in the header, the menu button, the pause buttons and the buttons in the chat. Never a lighter blue. Quiet buttons have no box, so only their text turns cobalt-deep.
   - Disabled: line fill, muted text, no pointer.
   - Focus (all): 3px cobalt outline, 3px offset; on ink the outline is tram.
 - **Links** in text: cobalt, underlined (1px, offset 0.2em); hover 2px underline. Links to other sites open in a new tab, show the external-link icon and say "(opens in a new tab)" to screen readers.
@@ -83,7 +83,7 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 - **Plan cards**: name, one-line description, price, usual time, what's included, one button. The recommended plan has a 2px cobalt border, the badge and the only primary button. Desktop: three side by side with every part lined up across cards (subgrid). 600–1023px: price on the left, list on the right.
 - **Comparison table** (pricing): from 768px a real table with the plan names sticky under the header and the recommended column tinted cobalt-soft; under 768px each row becomes a short list with the plan name beside each value. ARIA table roles keep it a table for screen readers in both layouts.
 - **Project cards**: screenshot in a browser frame, type tag, name, one sentence, and a live link only when the site is online. Two per row from 768px. The home page shows two (Roby and TravelX), the Work page all six.
-- **Client quotes** (home, between the work and the process): an ink band with one large quote at a time, then the client's name and what they do. Three tiles choose the quote: cobalt with a Lucide icon while waiting, turned over to the client's photo while their quote is on show, with a tram progress line. The pause button sits beside them. All quotes share one space as tall as the longest, so the page never jumps; keep each under about 250 characters. Only real quotes, with the client's permission for the name. No star ratings unless they come from a real source. The three on show (Sarah Martinez, Alex Carter, David Nguyen) are word for word from the previous site, at the owner's request; keep them apart from the projects in Our work, which they don't mention.
+- **Client quotes** (home, between the work and the process): an ink band with one large quote at a time, then the client's name and what they do. A row of the three clients under it chooses the quote: a line that fills with tram yellow while their quote is on show, a round portrait, their name and what they do. Portraits share one blue-toned black and white (a luminosity blend over grey-blue), so different backgrounds never clash; the one on show is bright, the others are dimmed. `--zoom` and `--face` on each image bring the faces to the same size. On phones the row shows only the photos, because the name is right above them. The pause button sits beside them. All quotes share one space as tall as the longest, so the page never jumps; keep each under about 250 characters. Only real quotes, with the client's permission for the name. No star ratings unless they come from a real source. The three on show (Sarah Martinez, Alex Carter, David Nguyen) are word for word from the previous site, at the owner's request; keep them apart from the projects in Our work, which they don't mention.
 - **Questions**: native `details` / `summary` with a plus that turns into a minus, so they work with the keyboard and without JavaScript. On the FAQ page, topic links with question counts: a 2×2 grid on phones, one row on tablets, a sticky list beside the questions on desktop that marks the topic you're reading. A link like `faq.html#hosting` opens that question.
 - **Section head**: heading on the left, a short intro and at most one link on the right; stacked on phones.
 - **Navigation**: sticky white header, logo left, links right (About, Services, Work, Pricing, FAQ; the logo goes home), one primary "Get a quote" button. The current page is cobalt (`aria-current="page"`). Below 1024px a 44×44 menu button opens a full-height panel with large links, the quote button, email and phone; the rest of the page is inert while it's open.
@@ -112,14 +112,14 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
   - Services: the icon tile turns over like the hero tiles, then the icon draws itself.
   - Projects: the browser window unrolls from its top bar.
   - Process: each number turns into place and the dashed line runs on to the next.
-  - Client quotes: the three tiles turn over into place, one after the other.
+  - Client quotes: for each client in turn the line draws itself, the portrait opens and the name slides in.
   - About: the photo opens from the bottom up. 404: the tiles turn over around the missing one.
   - Other text, cards and table rows: a short rise or fade.
 - **On desktop** the hero photo and the team photo move a little slower than the page. **Questions** open and close smoothly.
 - **Keep still:** the header, the footer, the text of the Privacy page, and anything else that would loop. Nothing is pinned and scrolling is never blocked.
 - **Nothing may stay hidden.** Waiting parts are only transparent, so screen readers, the Tab key and find-on-page still reach them; keyboard focus, the end of the page and printing show them at once. If a library doesn't load, the page is complete and still. First-screen text waits for the scripts at most 1.2s.
 - The slideshow shows pictures, never the message: the headline, text and buttons on top rise in once on load, then stay still. It has a pause button (which also stops the zoom), names at the foot of the hero with a progress line (Plan, Design, Build, Launch, following the process steps; the current one in bold with a tram yellow line) and swipe anywhere on the hero on touch screens. It stops while the pointer is on the names, while keyboard focus is on them, when the hero is off screen and when the tab is hidden. Screen readers hear the new photo only when someone changes it. Without JavaScript it shows the first photo; without GSAP the names still switch photos, with no autoplay. On phones the names leave room on the right for the round chat button.
-- **Client quotes** change on their own every 8 seconds: the old quote fades, the new one rises line by line, and the tiles turn over. They wait while the mouse moves over the quote or the tiles, while keyboard focus is on the tiles, when the section is off screen and when the tab is hidden. Pause button, tiles and swipe as in the hero; screen readers hear a new quote only when someone changes it. Without JavaScript all quotes show, one under the other.
+- **Client quotes** change on their own every 8 seconds: the old quote fades, the new one rises line by line, and the portrait of that client lights up. They wait while the mouse moves over the quote or the clients, while keyboard focus is on the clients, when the section is off screen and when the tab is hidden. Pause button, clients and swipe as in the hero; screen readers hear a new quote only when someone changes it. Without JavaScript all quotes show, one under the other.
 - `prefers-reduced-motion: reduce` (also what Windows reports when "Animation effects" is off) keeps the autoplay of the hero and the client quotes, at the owner's request, but swaps the tile turns for a fade and drops the zoom; the pause buttons still stop them. Smooth scrolling and every entrance are off. Add `?motion` to a page URL to see everything on such a machine; the links carry it to the other pages, so nothing is stored in the browser.
 
 ## Content

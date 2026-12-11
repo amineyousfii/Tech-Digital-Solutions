@@ -33,14 +33,18 @@
     color var(--dur-fast) var(--ease-out);
 }
 
-.faq-topics a:hover {
-  border-color: var(--color-ink);
-  background: var(--color-tile);
-}
-
 .faq-topics a[aria-current="true"] {
   border-color: var(--color-cobalt);
   color: var(--color-cobalt-deep);
+}
+
+@media (hover: hover) and (max-width: 63.99rem) {
+  .faq-topics a:hover,
+  .faq-topics a:hover .faq-topics__count {
+    border-color: var(--color-cobalt-deep);
+    background: var(--color-cobalt-deep);
+    color: var(--color-paper);
+  }
 }
 
 .faq-topics__count {
@@ -95,7 +99,6 @@
   }
 
   .faq-topics a:hover {
-    background: none;
     border-left-color: var(--color-line-strong);
     color: var(--color-cobalt);
   }
