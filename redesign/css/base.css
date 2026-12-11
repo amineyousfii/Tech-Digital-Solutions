@@ -185,8 +185,11 @@ a:not([class]):hover {
   margin-inline: auto;
 }
 
+/* Positioned and never see-through, because each section slides over the one before it (js/motion.js) */
 .section {
+  position: relative;
   padding-block: var(--section-y);
+  background: var(--color-paper);
 }
 
 .section--tile {
@@ -697,6 +700,34 @@ a:not([class]):hover {
 .motion-line-mask {
   padding-bottom: 0.18em;
   margin-bottom: -0.18em;
+}
+
+/* The rounded top edge of a section while it slides over the one before. It stands on top of the section
+   and is flat (scaleY 0) whenever nothing moves. */
+.section-edge {
+  --edge: clamp(24px, 3.5vw, 48px);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 1px);
+  left: 0;
+  height: var(--edge);
+  border-radius: var(--edge) var(--edge) 0 0;
+  background: inherit;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+/* On paper every section is whole, wherever the visitor had scrolled to */
+@media print {
+  .section-edge {
+    display: none;
+  }
+
+  main > * > .container {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Reduced motion: off unless forced with ?motion (adds .force-motion on <html>) */

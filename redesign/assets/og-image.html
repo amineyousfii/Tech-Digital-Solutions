@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Source of og-image.jpg, the 1200×630 picture shown when a page is shared.
+  <!-- Source of og-image.jpg, the 1200×630 picture shown when a page is shared, and of og-image-pt.jpg,
+       the Portuguese one: open og-image.html?pt for that.
        To change the picture, edit this file, open it through a local server and render it again
        at exactly 1200×630 (Chrome headless: window size 1200,630, then save as JPEG under 300 KB). -->
   <meta name="robots" content="noindex">
@@ -108,5 +109,13 @@
       <div class="tile t-h"><img src="../../images/travel.webp" alt="" width="1317" height="613"></div>
     </div>
   </div>
+
+  <script>
+    if (new URLSearchParams(location.search).has("pt")) {
+      document.documentElement.lang = "pt-PT";
+      document.querySelector("h1").textContent = "Sites e marcas para startups e pequenas empresas";
+      document.querySelector(".og__sub").innerHTML = "Um pequeno estúdio em Lisboa. <strong>Planos desde 299€.</strong>";
+    }
+  </script>
 </body>
 </html>

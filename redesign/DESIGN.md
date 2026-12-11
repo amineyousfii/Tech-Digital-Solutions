@@ -62,8 +62,8 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 
 ## Shape and depth
 
-- Radius by hierarchy: `--radius-sm` 8px (buttons, inputs, tags, tiles), `--radius-md` 14px (cards, screenshots, the comparison table), `--radius-lg` 24px (the form card, the chat panel), `--radius-full` (badges, the chat button).
-- Two shadows only: `--shadow-lift` for the scrolled header and the chat button; `--shadow-shot` under project screenshots and the open chat panel. Cards use a 1px `--color-line` border, not a shadow.
+- Radius by hierarchy: `--radius-sm` 8px (buttons, inputs, tags, tiles), `--radius-md` 14px (cards, screenshots, the comparison table), `--radius-lg` 24px (the form card, the chat panel), `--radius-full` (badges, the chat button, back to top).
+- Two shadows only: `--shadow-lift` for the scrolled header, the chat button and back to top; `--shadow-shot` under project screenshots and the open chat panel. Cards use a 1px `--color-line` border, not a shadow.
 - No glassmorphism, no gradient washes.
 
 ## Components
@@ -86,7 +86,9 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 - **Client quotes** (home, between the work and the process): an ink band with one large quote at a time, then the client's name and what they do. A row of the three clients under it chooses the quote: a line that fills with tram yellow while their quote is on show, a round portrait, their name and what they do. Portraits share one blue-toned black and white (a luminosity blend over grey-blue), so different backgrounds never clash; the one on show is bright, the others are dimmed. `--zoom` and `--face` on each image bring the faces to the same size. On phones the row shows only the photos, because the name is right above them. The pause button sits beside them. All quotes share one space as tall as the longest, so the page never jumps; keep each under about 250 characters. Only real quotes, with the client's permission for the name. No star ratings unless they come from a real source. The three on show (Sarah Martinez, Alex Carter, David Nguyen) are word for word from the previous site, at the owner's request; keep them apart from the projects in Our work, which they don't mention.
 - **Questions**: native `details` / `summary` with a plus that turns into a minus, so they work with the keyboard and without JavaScript. On the FAQ page, topic links with question counts: a 2×2 grid on phones, one row on tablets, a sticky list beside the questions on desktop that marks the topic you're reading. A link like `faq.html#hosting` opens that question.
 - **Section head**: heading on the left, a short intro and at most one link on the right; stacked on phones.
-- **Navigation**: sticky white header, logo left, links right (About, Services, Work, Pricing, FAQ; the logo goes home), one primary "Get a quote" button. The current page is cobalt (`aria-current="page"`). Below 1024px a 44×44 menu button opens a full-height panel with large links, the quote button, email and phone; the rest of the page is inert while it's open.
+- **Navigation**: sticky white header, logo left, links right (About, Services, Work, Pricing, FAQ; the logo goes home), one primary "Get a quote" button, then the language switch. The current page is cobalt (`aria-current="page"`). Below 1024px a 44×44 menu button opens a full-height panel with large links, the quote button, email and phone; the rest of the page is inert while it's open.
+- **Language switch** (header, every page): one link with two halves, EN and PT. The filled ink half is the language on screen; the other turns cobalt-deep on hover. The whole thing is one 80×44px target (80×40 beside the desktop buttons), so a tap anywhere changes the language. On phones and tablets it sits beside the menu button. It opens the same page in the other language at the section being read, and keeps a chosen plan (`?plan=`). Works without JavaScript, and remembers nothing in the browser.
+- **Back to top** (every page): a round white button, 48px, bottom left, level with the chat button. On desktop it appears after the first screen; on smaller screens, where it sits over the text, only while scrolling up or near the end of the page. It goes away while the phone menu or the full-screen chat is open.
 - **Footer**: ink, continuing the contact band. Pages, contact details, copyright year. Add a column of social links only once the profiles exist.
 - **Chat**: a labelled cobalt button bottom right (icon only on phones) opens a panel above it, full screen on phones. The note under the title says an AI answers and can make mistakes and points to the form for exact quotes.
 - **Badge**: tram fill, ink text, radius full, 14px. "Recommended" only.
@@ -100,13 +102,15 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 - **Client photos:** `images/client-sarah.webp`, `client-alex.webp` and `client-david.webp`, 320 × 320 WebP, cropped from the previous site's testimonial photos. For a new quote use a photo the client sent, or a crop of their project; never a stock portrait, which would present a stranger as the client.
 - **Tile motif:** square SVG patterns in cobalt on tile white, built from the logo's 45° bars and classic azulejo corner circles. Used on the 404 page and in the support icons (the three services use plain Lucide icons on cobalt tiles: monitor-smartphone, palette, trending-up); in the hero they live on as the tiles the photos turn over in. Never as a full-page wallpaper.
 - **Logo:** the three-bar mark plus live text "Tech Digital Solutions". The mark in the redesign is a redraw of `images/alogo.png`; replace it with the original vector when available.
-- **Social preview:** `assets/og-image.jpg`, 1200×630, under 300 KB, shared by every page. It shows the logo, the hero headline and "Plans from 299€" on white, with a wall of tiles and screenshots cropped by the right edge. Its source is `assets/og-image.html`; edit that and render it again rather than editing the JPEG. Keep text inside the left 640px and 60px from the top and bottom, because some networks crop the edges.
+- **Social preview:** `assets/og-image.jpg`, 1200×630, under 300 KB, shared by every page. It shows the logo, the hero headline and "Plans from 299€" on white, with a wall of tiles and screenshots cropped by the right edge. The Portuguese pages use `og-image-pt.jpg`. The source of both is `assets/og-image.html` (`?pt` for Portuguese); edit that and render it again rather than editing the JPEG. Keep text inside the left 640px and 60px from the top and bottom, because some networks crop the edges.
 
 ## Motion
 
 - Three scripts: `js/hero.js` (the home slideshow), `js/quotes.js` (the client quotes) and `js/motion.js` (every page: smooth scrolling and entrances). The libraries are GSAP 3.15.1 with ScrollTrigger and SplitText, and Lenis 1.3.27, all served from `js/vendor/`, not a CDN, so no outside company sees visits.
 - The biggest moment is the hero photo slideshow. On load the first photo turns over out of the navy background, tile by tile. Then a new photo turns over every 6 seconds as a wave of square tiles across the whole hero (about 180px each, 3 to 8 across), and the photo on show drifts slowly back from a slight zoom.
 - **Smooth scrolling (Lenis):** the mouse wheel, and links to a part of the same page (1.3s). Touch screens keep their own scrolling. It steps aside while the phone menu or the full-screen chat is open, and inside the chat.
+- **From one section to the next:** the new section slides over the last one like a sheet of paper. Its top edge rises into rounded corners (24–48px) and lies flat again once it lands, while the text it covers lags behind and fades. The text never lags further than the empty space under it, so the last line stays readable. Only the text moves, not the section, so links to a section still land in the right place. On the FAQ page the text stays put, because the topic links jump to places inside it.
+- **Back to top** glides for 1.2 to 2.2 seconds, longer on longer pages. With reduced motion it jumps.
 - **Entrances** play once, when a part comes into view, and each one fits what it shows:
   - Headings: the lines rise out of a mask, one after the other.
   - Services: the icon tile turns over like the hero tiles, then the icon draws itself.
@@ -120,11 +124,12 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 - **Nothing may stay hidden.** Waiting parts are only transparent, so screen readers, the Tab key and find-on-page still reach them; keyboard focus, the end of the page and printing show them at once. If a library doesn't load, the page is complete and still. First-screen text waits for the scripts at most 1.2s.
 - The slideshow shows pictures, never the message: the headline, text and buttons on top rise in once on load, then stay still. It has a pause button (which also stops the zoom), names at the foot of the hero with a progress line (Plan, Design, Build, Launch, following the process steps; the current one in bold with a tram yellow line) and swipe anywhere on the hero on touch screens. It stops while the pointer is on the names, while keyboard focus is on them, when the hero is off screen and when the tab is hidden. Screen readers hear the new photo only when someone changes it. Without JavaScript it shows the first photo; without GSAP the names still switch photos, with no autoplay. On phones the names leave room on the right for the round chat button.
 - **Client quotes** change on their own every 8 seconds: the old quote fades, the new one rises line by line, and the portrait of that client lights up. They wait while the mouse moves over the quote or the clients, while keyboard focus is on the clients, when the section is off screen and when the tab is hidden. Pause button, clients and swipe as in the hero; screen readers hear a new quote only when someone changes it. Without JavaScript all quotes show, one under the other.
-- `prefers-reduced-motion: reduce` (also what Windows reports when "Animation effects" is off) keeps the autoplay of the hero and the client quotes, at the owner's request, but swaps the tile turns for a fade and drops the zoom; the pause buttons still stop them. Smooth scrolling and every entrance are off. Add `?motion` to a page URL to see everything on such a machine; the links carry it to the other pages, so nothing is stored in the browser.
+- `prefers-reduced-motion: reduce` (also what Windows reports when "Animation effects" is off) keeps the autoplay of the hero and the client quotes, at the owner's request, but swaps the tile turns for a fade and drops the zoom; the pause buttons still stop them. Smooth scrolling, the sheets and every entrance are off. Add `?motion` to a page URL to see everything on such a machine; the links carry it to the other pages, so nothing is stored in the browser.
 
 ## Content
 
 - Never invent testimonials, client logos, numbers, results or prices. Anything the owner still has to supply is written as `[placeholder: what's needed]` with the `.placeholder` class, so it is easy to find and visibly unfinished.
+- Two languages: English, and European Portuguese (pt-PT, never Brazilian) with the formal "you" ("o seu site", third person, without writing "você"). Prefer wording that doesn't assume the reader is a man or a woman: "para que os clientes encontrem a sua empresa", not "para que o encontrem". The plans are Básico, Avançado and Premium. The client quotes are translations of the English ones.
 - Write from the visitor's side, in plain words. Each page ends with the same form; its heading changes to fit the page ("Want a website like these?", "Still have a question?").
 
 ## Pages and files
@@ -138,11 +143,21 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 | `privacy.html` | Privacy policy: the short version in a tinted box (beside the full text on desktop), then the full policy. Linked from every footer, under the contact form and in the chat panel. Update it whenever a service is added, such as analytics, a map or a video | `privacy.css` |
 | `404.html` | Page not found: two buttons, page links, the tile wall with one tile missing. Every link starts with `/redesign/`, because Netlify shows it at the wrong address; change that to `/` at launch | `not-found.css` |
 
+**Portuguese pages** live in `pt/`, one for each page above, and are built, never edited by hand: `translate/build.mjs` copies the English page and puts in the texts from `translate/pt.json` (English on the left, Portuguese on the right). After changing a text on an English page:
+
+1. Change its line in `translate/pt.json` (add, edit or remove it).
+2. Run `node redesign/translate/build.mjs` from the repository root. If a text has no translation it lists it and writes nothing, so the two languages can't drift apart.
+3. Commit the English page, `pt.json` and `pt/` together.
+
+The few texts the scripts write themselves have both languages side by side: `say("Close menu", "Fechar menu")`, defined in `site.js`.
+
+At launch: rebuild after changing `/redesign/` to `/` in `404.html`, and add a `_redirects` file with the line `/pt/*  /pt/404.html  404`, so a wrong address under `/pt/` gets the Portuguese page.
+
 Stylesheets load in this order: `tokens.css` → `base.css` (reset, type, buttons, fields, cards, plan cards, tiles, browser frame) → `site.css` (header, menu, footer, chat) → `sections.css` (anything used on more than one page) → the page file. A rule moves to `sections.css` as soon as a second page needs it.
 
-For search engines: each page has a canonical link to its launched address, the home page has the business details (`application/ld+json`), and `sitemap.xml` and `robots.txt` list the pages. Like `404.html`, these three only work from the site root.
+For search engines: each page has a canonical link to its launched address and `hreflang` links to both languages (English is the default), the home page has the business details (`application/ld+json`), and `sitemap.xml` and `robots.txt` list the pages. Like `404.html`, these three only work from the site root.
 
-Scripts: `site.js` (header, menu, footer year), `contact.js` (form checks, sending, pre-select), `chat.js` (chat through the Cloudflare worker), `hero.js` and `quotes.js` (home only), `faq.js` (FAQ only), `motion.js` (every page).
+Scripts: `site.js` (header, menu, language switch, back to top, footer year), `contact.js` (form checks, sending, pre-select), `chat.js` (chat through the Cloudflare worker), `hero.js` and `quotes.js` (home only), `faq.js` (FAQ only), `motion.js` (every page).
 
 ## Don't
 

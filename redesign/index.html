@@ -7,6 +7,9 @@
   <meta name="description" content="A small Lisbon studio that designs and builds websites, brands and marketing for startups and small businesses. Plans from 299€.">
   <!-- The address this page will have once the redesign replaces the live site. Change the domain if you move to your own. -->
   <link rel="canonical" href="https://tech-digital-solution.netlify.app/">
+  <link rel="alternate" hreflang="en" href="https://tech-digital-solution.netlify.app/">
+  <link rel="alternate" hreflang="pt-PT" href="https://tech-digital-solution.netlify.app/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://tech-digital-solution.netlify.app/">
   <!-- Business details for search engines, with the launched site's addresses. Keep them in step with the page. -->
   <script type="application/ld+json">
   {
@@ -61,6 +64,7 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Tech Digital Solutions: websites and brands for small businesses">
   <meta property="og:description" content="A small Lisbon studio for your website, brand and marketing. Plans from 299€.">
   <meta property="og:site_name" content="Tech Digital Solutions">
@@ -142,6 +146,14 @@
           </a>
         </div>
       </nav>
+
+      <!-- language -->
+      <a class="lang" href="pt/" lang="pt" hreflang="pt-PT" data-lang-link>
+        <span class="lang__code is-current" aria-hidden="true">EN</span>
+        <span class="lang__code">PT</span>
+        <span class="visually-hidden">: ver em português</span>
+      </a>
+      <!-- /language -->
     </div>
   </header>
 
@@ -651,6 +663,12 @@
       <p><a href="privacy.html">Privacy policy</a></p>
     </div>
   </footer>
+
+  <!-- Back to top. Hidden until js/site.js runs; it appears once the visitor is well down the page. -->
+  <button class="to-top" type="button" data-to-top hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    <span class="visually-hidden">Back to top</span>
+  </button>
 
   <!-- Chat assistant. Hidden until js/chat.js runs, so visitors without JavaScript never see a button that does nothing. -->
   <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle hidden>

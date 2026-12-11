@@ -100,7 +100,7 @@
 
   function setPlaying(on) {
     playing = on;
-    toggle.setAttribute("aria-label", on ? "Pause the quotes" : "Play the quotes");
+    toggle.setAttribute("aria-label", on ? say("Pause the quotes", "Pausar os testemunhos") : say("Play the quotes", "Retomar os testemunhos"));
     toggle.classList.toggle("is-paused", !on);
     startTimer();
   }

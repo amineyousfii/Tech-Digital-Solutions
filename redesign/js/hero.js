@@ -239,7 +239,7 @@
 
   function setPlaying(on) {
     playing = on;
-    toggle.setAttribute("aria-label", on ? "Pause the slideshow" : "Play the slideshow");
+    toggle.setAttribute("aria-label", on ? say("Pause the slideshow", "Pausar as fotografias") : say("Play the slideshow", "Retomar as fotografias"));
     toggle.classList.toggle("is-paused", !on);
     if (!busy) startTimer();
   }

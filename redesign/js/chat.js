@@ -10,8 +10,17 @@
   const MAX_FILE_BYTES = 4 * 1024 * 1024;
   // Same list as ALLOWED_IMAGE_TYPES in worker/chat-proxy.js
   const ALLOWED_IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
-  const CHAT_UNAVAILABLE =
-    "Sorry, the assistant is unavailable right now. Please use the contact form or email Techdigitalsolutions@gmail.com.";
+  const CHAT_UNAVAILABLE = say(
+    "Sorry, the assistant is unavailable right now. Please use the contact form or email Techdigitalsolutions@gmail.com.",
+    "O assistente não está disponível neste momento. Use o formulário de contacto ou escreva para Techdigitalsolutions@gmail.com."
+  );
+  // The worker writes its errors for visitors in English; these say the same in Portuguese
+  const ERRORS_IN_PORTUGUESE = {
+    400: "Não foi possível enviar essa mensagem. Tente com um texto mais curto ou com outra imagem.",
+    413: "Essa mensagem ou imagem é demasiado grande.",
+    429: "Há demasiadas mensagens neste momento. Aguarde um minuto e tente novamente.",
+    500: CHAT_UNAVAILABLE,
+  };
 
   const toggle = document.querySelector("[data-chat-toggle]");
   const panel = document.getElementById("chat-panel");
@@ -51,7 +60,7 @@
   const setOpen = (open) => {
     panel.hidden = !open;
     toggle.setAttribute("aria-expanded", String(open));
-    label.textContent = open ? "Close chat" : "Ask a question";
+    label.textContent = open ? say("Close chat", "Fechar chat") : say("Ask a question", "Fazer uma pergunta");
     applyFullScreen();
     if (open) {
       input.focus();
@@ -82,7 +91,7 @@
     if (file) {
       const img = document.createElement("img");
       img.src = `data:${file.mime_type};base64,${file.data}`;
-      img.alt = "Image you sent";
+      img.alt = say("Image you sent", "Imagem que enviou");
       msg.appendChild(img);
     }
     log.appendChild(msg);
@@ -95,7 +104,7 @@
     msg.className = "chat-msg chat-msg--bot";
     msg.innerHTML =
       '<span class="chat-msg__typing" aria-hidden="true"><span></span><span></span><span></span></span>' +
-      '<span class="visually-hidden">The assistant is typing</span>';
+      `<span class="visually-hidden">${say("The assistant is typing", "O assistente está a escrever")}</span>`;
     log.appendChild(msg);
     scrollToEnd();
     return msg;
@@ -133,7 +142,7 @@
       });
       const data = await response.json().catch(() => ({}));
       // The worker writes its 400, 413, 429 and 500 errors for visitors; 403 and 405 are only for us
-      const visitorError = [400, 413, 429, 500].includes(response.status) && data.error;
+      const visitorError = response.status in ERRORS_IN_PORTUGUESE && say(data.error, ERRORS_IN_PORTUGUESE[response.status]);
       if (!response.ok || typeof data.reply !== "string") throw new Error(visitorError || CHAT_UNAVAILABLE);
 
       const reply = toPlainText(data.reply);
@@ -213,7 +222,12 @@
     fileInput.value = "";
     if (!file) return;
     if (!ALLOWED_IMAGE_TYPES.includes(file.type) || file.size > MAX_FILE_BYTES) {
-      addMessage("bot", `Please choose a PNG, JPEG or WebP image smaller than ${MAX_FILE_BYTES / 1024 / 1024} MB.`).classList.add("chat-msg--error");
+      const limit = `${MAX_FILE_BYTES / 1024 / 1024} MB`;
+      const help = say(
+        `Please choose a PNG, JPEG or WebP image smaller than ${limit}.`,
+        `Escolha uma imagem PNG, JPEG ou WebP com menos de ${limit}.`
+      );
+      addMessage("bot", help).classList.add("chat-msg--error");
       return;
     }
 
@@ -223,7 +237,11 @@
     reader.onerror = () => {
       if (selectionId !== fileSelectionId) return;
       readingFile = false;
-      addMessage("bot", "That image couldn't be read. Please try another one.").classList.add("chat-msg--error");
+      const help = say(
+        "That image couldn't be read. Please try another one.",
+        "Não foi possível ler essa imagem. Tente com outra."
+      );
+      addMessage("bot", help).classList.add("chat-msg--error");
     };
     reader.onload = () => {
       if (selectionId !== fileSelectionId) return;

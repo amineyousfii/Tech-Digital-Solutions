@@ -97,13 +97,18 @@
   const setSending = (on) => {
     sending = on;
     submit.setAttribute("aria-disabled", String(on));
-    submit.textContent = on ? "Sending…" : "Send message";
+    submit.textContent = on ? say("Sending…", "A enviar…") : say("Send message", "Enviar mensagem");
   };
 
   const showError = () => {
+    const heading = say("Your message wasn't sent.", "A sua mensagem não foi enviada.");
+    const help = say(
+      "Check your connection and try again, or email us at",
+      "Verifique a sua ligação e tente novamente, ou escreva para"
+    );
     status.innerHTML =
-      `<div class="notice notice--error">${ERROR_ICON}<span><strong>Your message wasn't sent.</strong> ` +
-      `Check your connection and try again, or email us at <a href="mailto:${EMAIL}">${EMAIL}</a>.</span></div>`;
+      `<div class="notice notice--error">${ERROR_ICON}<span><strong>${heading}</strong> ` +
+      `${help} <a href="mailto:${EMAIL}">${EMAIL}</a>.</span></div>`;
   };
 
   const showSuccess = () => {

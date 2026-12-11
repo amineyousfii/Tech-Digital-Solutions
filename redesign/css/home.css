@@ -71,6 +71,11 @@
   color: var(--color-tram);
 }
 
+/* A lower edge than between other sections: the names of the photos are close to the foot of the hero */
+.hero + .section > .section-edge {
+  --edge: var(--space-5);
+}
+
 /* The photos fill the whole hero, behind the text */
 .hero-show__slides {
   position: absolute;
@@ -482,6 +487,7 @@
 .quotes__slides.is-live .quotes__slide {
   grid-area: 1 / 1;
   visibility: hidden;
+  transition-property: none; /* hidden at once, even when the page opens right here */
 }
 
 .quotes__slides.is-live .quotes__slide.is-current {

@@ -546,6 +546,9 @@
         <div class="sg-cols">
           <div class="stack">
             <p><strong>Header:</strong> the real one is at the top of this page. It sticks, gains a shadow once you scroll, and shows the current page in cobalt (<code>aria-current="page"</code>). Below 1024px a 44px menu button opens a full-height panel with large links, the quote button, the email and the phone number.</p>
+            <p><strong>Language switch:</strong> the filled half is the language on screen, and the whole thing is one link to the same page in the other language. On the pages it sits at the end of the header, beside the menu button on phones.</p>
+            <p><a class="lang" href="pt/" lang="pt" hreflang="pt-PT"><span class="lang__code is-current" aria-hidden="true">EN</span><span class="lang__code">PT</span><span class="visually-hidden">: ver em português</span></a></p>
+            <p><strong>Back to top:</strong> a round white button at the bottom left of every page, level with the chat button. It appears after the first screen on desktop; on phones only while scrolling up or near the end.</p>
             <p><strong>Footer:</strong> the real one is at the bottom. Ink, continuing the contact band: pages, contact details and the year.</p>
             <p><strong>Chat:</strong> a labelled button at the bottom right opens a panel above it; on phones the button shows only the icon and the panel fills the screen. The note under the title says an AI answers and can make mistakes. The working chat is the button at the bottom right of this page (it answers on the live site only).</p>
           </div>
@@ -678,7 +681,7 @@
           <div>
             <h3>Scripts</h3>
             <ul class="sg-list" role="list">
-              <li><code>site.js</code>: header shadow, phone menu, footer year</li>
+              <li><code>site.js</code>: header shadow, phone menu, language switch, back to top, footer year</li>
               <li><code>contact.js</code>: form checks, sending, plan and need pre-select</li>
               <li><code>chat.js</code>: the chat, through the Cloudflare worker</li>
               <li><code>hero.js</code>: the full-width hero photo slideshow, whose photos turn over tile by tile (home only, with GSAP from <code>js/vendor/</code>)</li>
@@ -728,6 +731,11 @@
       <p><a href="privacy.html">Privacy policy</a></p>
     </div>
   </footer>
+
+  <button class="to-top" type="button" data-to-top hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    <span class="visually-hidden">Back to top</span>
+  </button>
 
   <!-- Chat assistant. Hidden until js/chat.js runs, so visitors without JavaScript never see a button that does nothing. -->
   <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle hidden>

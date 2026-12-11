@@ -275,6 +275,44 @@
     });
   }
 
+  // From one section to the next: the new section slides over the last one like a sheet of paper. Its top edge rises
+  // into rounded corners and lies flat again once it lands, while the text it covers lags behind and fades.
+  // Only the text moves, never the section itself, so links to #about or #plans still land in the right place.
+  function sheets() {
+    all("main > section").forEach((section) => {
+      const next = section.nextElementSibling;
+      if (!next) return;
+
+      const edge = document.createElement("span");
+      edge.className = "section-edge";
+      next.prepend(edge);
+      gsap
+        .timeline({ scrollTrigger: { trigger: next, start: "clamp(top bottom)", end: "top 15%", scrub: true } })
+        .fromTo(edge, { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "sine.out" })
+        .to(edge, { scaleY: 0, duration: 0.6, ease: "sine.in" });
+
+      // The topic links on the FAQ page jump to places inside this text, so there it has to stay put
+      if (section.querySelector("[data-faq-topics]")) return;
+      const text = all(":scope > .container", section);
+      // No further than the empty space under the text, so the last line isn't covered before it has been read
+      const lag = () => parseFloat(getComputedStyle(section).paddingBottom);
+      gsap.fromTo(
+        text,
+        { y: 0 },
+        {
+          y: lag,
+          ease: "none",
+          scrollTrigger: { trigger: section, start: "clamp(bottom bottom)", end: "bottom top", scrub: true, invalidateOnRefresh: true },
+        }
+      );
+      gsap.fromTo(
+        text,
+        { opacity: 1 },
+        { opacity: 0.2, ease: "none", scrollTrigger: { trigger: section, start: "clamp(bottom 45%)", end: "bottom 5%", scrub: true } }
+      );
+    });
+  }
+
   // Questions open and close smoothly. <details> still does the work, so the keyboard and screen readers are unaffected.
   function accordion(item) {
     const summary = item.querySelector("summary");
@@ -346,6 +384,7 @@
     rise(".compare__table tbody tr", 0, 0.7, "top 98%"); // early, so the table never ends in an empty box
 
     parallax();
+    sheets();
     show();
 
     // Whatever is on the first screen starts now, even if only its top edge is in view

@@ -94,6 +94,62 @@ html.no-scroll {
   display: block;
 }
 
+/* EN / PT: one link to this page in the other language. The filled half is the language on screen. */
+.lang {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.lang__code {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 5px; /* the frame's 8px less its padding */
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.lang__code.is-current {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.lang:active .lang__code:not(.is-current) {
+  background: var(--color-cobalt-deep);
+  color: var(--color-paper);
+}
+
+@media (hover: hover) {
+  .lang:hover .lang__code:not(.is-current) {
+    background: var(--color-cobalt-deep);
+    color: var(--color-paper);
+  }
+}
+
+/* Phones and tablets: beside the menu button, which stays last */
+@media (max-width: 63.99rem) {
+  .site-header__inner {
+    gap: var(--space-3);
+  }
+
+  .lang {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .menu-toggle {
+    order: 2;
+  }
+}
+
 /* Navigation: full-height panel below 1024px */
 .site-nav {
   position: fixed;
@@ -216,6 +272,15 @@ html.no-scroll {
     font-size: var(--fs-sm);
   }
 
+  .site-nav {
+    margin-left: auto;
+  }
+
+  /* As tall as the button beside it */
+  .lang__code {
+    height: 32px;
+  }
+
   .site-nav__contact {
     display: none;
   }
@@ -327,6 +392,69 @@ html.no-scroll {
 
   .site-footer__brand {
     grid-column: auto;
+  }
+}
+
+/* Back to top: bottom left, level with the chat button */
+.to-top {
+  position: fixed;
+  bottom: calc(var(--space-4) + 4px);
+  left: var(--space-4);
+  z-index: var(--z-header);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-lift);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(var(--space-3));
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    visibility 0s linear var(--dur-base);
+}
+
+.to-top[hidden] {
+  display: none;
+}
+
+.to-top.is-shown {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.to-top:active {
+  background: var(--color-cobalt-deep);
+  border-color: var(--color-cobalt-deep);
+  color: var(--color-paper);
+}
+
+.to-top .icon {
+  width: 22px;
+  height: 22px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .to-top:hover {
+    background: var(--color-cobalt-deep);
+    border-color: var(--color-cobalt-deep);
+    color: var(--color-paper);
+  }
+
+  .to-top:hover .icon {
+    transform: translateY(-3px);
   }
 }
 
@@ -645,7 +773,8 @@ html.no-scroll {
   }
 }
 
-/* The phone menu covers the page; the chat button stays out of its way */
+/* The phone menu covers the page; the round buttons stay out of its way */
+.site-header.menu-open ~ .to-top,
 .site-header.menu-open ~ .chat-toggle {
   display: none;
 }
