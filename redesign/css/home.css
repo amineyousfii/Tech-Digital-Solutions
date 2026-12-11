@@ -1,13 +1,23 @@
 /* Home page sections. Uses tokens.css only. */
 
-/* Hero */
+/* Hero: the headline over full-width team photos that turn over like tiles (js/hero.js) */
 .hero {
-  padding-block: var(--space-7) var(--section-y);
+  position: relative;
+  isolation: isolate; /* the photos sit behind the text, but inside the hero */
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: min(calc(100svh - var(--header-h)), 56rem);
+  padding-block: var(--space-8) var(--space-5);
+  background: var(--color-ink); /* shows until the first photo arrives */
+  touch-action: pan-y; /* sideways swipes change the photo; up and down still scrolls */
 }
 
 .hero__inner {
-  display: grid;
-  gap: var(--space-7);
+  align-self: center;
+}
+
+.hero__copy {
+  max-width: 41.5rem; /* the same line breaks in the headline as before */
 }
 
 .hero__copy > * + * {
@@ -20,7 +30,7 @@
 
 .hero__intro {
   max-width: 36rem;
-  color: var(--color-text-muted);
+  color: var(--color-on-ink-muted);
 }
 
 .hero__actions {
@@ -28,6 +38,29 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   padding-top: var(--space-2);
+}
+
+/* On the dark photos the buttons follow the "on ink" rule: tram yellow first, white outline second */
+.hero .btn--primary {
+  background: var(--color-tram);
+  color: var(--color-ink);
+}
+
+.hero .btn--primary:hover,
+.hero .btn--primary.is-hover {
+  background: #ffd46e;
+}
+
+.hero .btn--secondary {
+  background: transparent;
+  color: var(--color-on-ink);
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.hero .btn--secondary:hover,
+.hero .btn--secondary.is-hover {
+  background: rgb(255 255 255 / 0.12);
+  border-color: var(--color-on-ink);
 }
 
 .hero__facts {
@@ -44,45 +77,29 @@
 
 .hero__facts .icon {
   margin-top: 0.2em;
-  color: var(--color-cobalt);
+  color: var(--color-tram);
 }
 
-/* Photo slideshow: a photo frame on a few azulejo tiles, names with a progress line below.
-   Sizes use cqw (1% of the slideshow's width), so the whole thing scales as one piece. */
-.hero-show {
-  container-type: inline-size;
-  display: grid;
-  gap: var(--space-4);
-  max-width: 40rem;
-}
-
-.hero-show__stage {
-  position: relative;
-  padding: 9cqw 7cqw;
-}
-
-.hero-show__tile {
-  position: absolute;
-}
-
-.hero-show__tile--a { top: 0; left: 0; width: 25cqw; }
-.hero-show__tile--b { top: 2cqw; right: 0; width: 18cqw; }
-.hero-show__tile--c { bottom: 1cqw; left: 15cqw; width: 15cqw; }
-.hero-show__tile--d { right: 0; bottom: 0; width: 19cqw; }
-
-.hero-show__frame {
-  position: relative; /* above the tiles */
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-shot);
-}
-
+/* The photos fill the whole hero, behind the text */
 .hero-show__slides {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   overflow: hidden;
-  aspect-ratio: 3 / 2; /* the shape of the photos */
-  background: var(--color-ink); /* the grout between the tiles while they turn */
-  touch-action: pan-y; /* sideways swipes change the project, up and down still scrolls */
+  background: var(--color-ink);
+}
+
+/* Navy over the photos, so the text keeps at least 4.5:1 contrast on any part of any photo.
+   Phones: even all over. Wide screens: darkest under the text, lighter on the right. 19 32 59 is --color-ink. */
+.hero-show__slides::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(0deg, rgb(19 32 59 / 0.7), rgb(19 32 59 / 0) 30%),
+    rgb(19 32 59 / 0.82);
+  pointer-events: none;
 }
 
 .hero-show__slide {
@@ -101,12 +118,13 @@
   object-fit: cover;
 }
 
-/* The tiles that turn over between projects; hero.js builds them */
+/* The tiles that turn over between photos; hero.js builds them */
 .hero-show__flip {
   position: absolute;
   inset: 0;
+  z-index: 1;
   visibility: hidden;
-  perspective: 1000px;
+  perspective: 1800px;
   pointer-events: none;
 }
 
@@ -116,8 +134,6 @@
 
 .hero-show__cell {
   position: absolute;
-  width: calc(20% + 1px); /* 1px of overlap, so no seams show before they turn */
-  height: calc(100% / 3 + 1px);
   transform-style: preserve-3d;
 }
 
@@ -133,11 +149,13 @@
   transform: rotateY(180deg);
 }
 
+/* Pause button and photo names, at the foot of the hero */
 .hero-show__controls {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  padding-inline: 7cqw; /* lines up with the frame */
+  max-width: 32rem;
+  padding-top: var(--space-7);
 }
 
 .hero-show__controls[hidden] {
@@ -151,10 +169,10 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid rgb(255 255 255 / 0.6);
   border-radius: var(--radius-full);
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: transparent;
+  color: var(--color-on-ink);
   cursor: pointer;
   transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
 }
@@ -164,8 +182,8 @@
 }
 
 .hero-show__toggle:hover {
-  border-color: var(--color-ink);
-  background: var(--color-tile);
+  border-color: var(--color-on-ink);
+  background: rgb(255 255 255 / 0.12);
 }
 
 .hero-show__toggle svg {
@@ -204,13 +222,13 @@
   font-weight: var(--fw-medium);
   line-height: var(--lh-small);
   text-align: left;
-  color: var(--color-text-muted);
+  color: var(--color-on-ink-muted);
   cursor: pointer;
 }
 
 .hero-show__pick:hover,
 .hero-show__pick[aria-current="true"] {
-  color: var(--color-ink);
+  color: var(--color-on-ink);
 }
 
 .hero-show__pick[aria-current="true"] {
@@ -222,13 +240,13 @@
   height: 3px;
   overflow: hidden;
   border-radius: var(--radius-full);
-  background: var(--color-line);
+  background: rgb(255 255 255 / 0.28);
 }
 
 .hero-show__fill {
   display: block;
   height: 100%;
-  background: var(--color-cobalt);
+  background: var(--color-tram);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -238,9 +256,7 @@
 }
 
 /* Hidden until the opening animation (only when motion is allowed and the script runs) */
-.tiles-pending .hero-show__tile,
-.tiles-pending .hero-show__frame,
-.tiles-pending .hero-show__controls {
+.tiles-pending .hero-show__slide {
   opacity: 0;
 }
 
@@ -251,34 +267,53 @@
 }
 
 @media (max-width: 37.49rem) {
+  .hero {
+    min-height: 0;
+    padding-top: var(--space-6);
+  }
+
   .hero__actions .btn {
     flex: 1 1 100%;
   }
 
-  /* Phones: the names need the full width */
   .hero-show__controls {
     gap: var(--space-3);
-    padding-inline: 0;
+    padding-top: var(--space-6);
   }
 
   .hero-show__picks {
     gap: var(--space-2);
   }
+
+  .hero-show__pick {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Keeps the last name clear of the round chat button (56px, 16px from the edge), where the names still fit beside it */
+@media (min-width: 22.5rem) and (max-width: 37.49rem) {
+  .hero-show__controls {
+    padding-right: 3.75rem;
+  }
 }
 
 @media (min-width: 64rem) {
   .hero {
-    padding-top: var(--space-8);
+    padding-top: var(--space-9);
   }
 
-  .hero__inner {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: center;
-    gap: var(--space-8);
-  }
-
-  .hero-show {
-    max-width: none;
+  /* Dark up to the end of the text column (wherever the container puts it), then the photo shows */
+  .hero-show__slides::after {
+    --text-end: calc(max(var(--gutter), (100% - var(--container)) / 2) + 41.5rem);
+    background:
+      linear-gradient(0deg, rgb(19 32 59 / 0.7), rgb(19 32 59 / 0) 30%),
+      linear-gradient(
+        90deg,
+        rgb(19 32 59 / 0.88) 0,
+        rgb(19 32 59 / 0.84) var(--text-end),
+        rgb(19 32 59 / 0.35) calc(var(--text-end) + 22rem),
+        rgb(19 32 59 / 0.2) 100%
+      );
   }
 }
 
