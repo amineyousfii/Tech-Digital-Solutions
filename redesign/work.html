@@ -31,10 +31,24 @@
   <link rel="stylesheet" href="css/work.css">
 
   <script>
-    // ?motion forces motion on for testing when the system asks for reduced motion
-    if (/[?&]motion(=|&|$)/.test(location.search)) document.documentElement.classList.add("force-motion");
+    // Motion is on unless the visitor asks for reduced motion; ?motion forces it on for testing.
+    (function () {
+      var root = document.documentElement;
+      var forced = /[?&]motion(=|&|$)/.test(location.search);
+      if (forced) root.classList.add("force-motion");
+      if (forced || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        root.classList.add("motion-pending");
+        // If the animation scripts are slow or never run, show everything anyway
+        setTimeout(function () { root.classList.remove("motion-pending"); }, 1200);
+      }
+    })();
   </script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/contact.js" defer></script>
   <script src="js/chat.js" defer></script>
 </head>

@@ -669,6 +669,8 @@ a:not([class]):hover {
 }
 
 .browser__bar {
+  position: relative;
+  z-index: 1; /* stays above the screenshot while that one settles */
   display: flex;
   gap: 6px;
   padding: 10px 14px;
@@ -682,6 +684,18 @@ a:not([class]):hover {
   border-radius: var(--radius-full);
   background: var(--color-line-strong);
   opacity: 0.6;
+}
+
+/* Entrances (js/motion.js). The content waits, transparent, until the script has set its starting state;
+   the inline script in <head> adds the class only when motion is allowed and drops it after 1.2s at the latest. */
+.motion-pending main > * > .container {
+  opacity: 0;
+}
+
+/* Headings are split into lines that rise out of a mask: room in the mask for letters like g and y */
+.motion-line-mask {
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
 }
 
 /* Reduced motion: off unless forced with ?motion (adds .force-motion on <html>) */

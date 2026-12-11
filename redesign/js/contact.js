@@ -48,7 +48,8 @@
         query.set("need", need);
       }
       history.replaceState(null, "", `?${query}#contact`);
-      section.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth" });
+      // With Lenis running (motion.js), its own link handling scrolls to #contact
+      if (!window.lenis) section.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth" });
       title.focus({ preventScroll: true });
     });
   });

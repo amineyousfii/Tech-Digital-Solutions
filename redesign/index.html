@@ -87,16 +87,21 @@
       var forced = /[?&]motion(=|&|$)/.test(location.search);
       if (forced) root.classList.add("force-motion");
       if (forced || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        root.classList.add("tiles-pending");
-        // If the animation script never runs, show the tiles anyway
+        root.classList.add("tiles-pending", "motion-pending");
+        // If the animation scripts are slow or never run: show the text after 1.2s, the first photo after 2.5s
+        setTimeout(function () { root.classList.remove("motion-pending"); }, 1200);
         setTimeout(function () { root.classList.remove("tiles-pending"); }, 2500);
       }
     })();
   </script>
   <!-- GSAP 3.15.1, served from the site so no other company sees the visit (GSAP standard license, see the file header) -->
   <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/site.js" defer></script>
   <script src="js/hero.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/contact.js" defer></script>
   <script src="js/chat.js" defer></script>
 </head>

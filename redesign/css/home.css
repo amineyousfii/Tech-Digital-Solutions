@@ -9,6 +9,7 @@
   min-height: min(calc(100svh - var(--header-h)), 56rem);
   padding-block: var(--space-8) var(--space-5);
   background: var(--color-ink); /* shows until the first photo arrives */
+  overflow: clip; /* the photos move a little slower than the page (js/motion.js) */
   touch-action: pan-y; /* sideways swipes change the photo; up and down still scrolls */
 }
 
@@ -531,6 +532,7 @@
   top: calc(44px + var(--space-2));
   bottom: calc(-1 * var(--space-6) + var(--space-2));
   border-left: 2px dashed var(--color-line-strong);
+  clip-path: inset(0 0 var(--line, 0%) 0); /* js/motion.js draws the line by bringing --line from 100% to 0% */
 }
 
 .step__body h3 {
@@ -716,6 +718,7 @@
     bottom: auto;
     border-left: 0;
     border-top: 2px dashed var(--color-line-strong);
+    clip-path: inset(0 var(--line, 0%) 0 0);
   }
 
   .timeline {

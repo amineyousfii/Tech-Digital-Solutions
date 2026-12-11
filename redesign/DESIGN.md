@@ -100,10 +100,21 @@ One family: **Schibsted Grotesk** (variable 400–900, served from `fonts/` rath
 
 ## Motion
 
-- One orchestrated moment: the hero photo slideshow (GSAP, `js/hero.js`; GSAP itself is served from `js/vendor/gsap.min.js`, not a CDN, so no outside company sees visits). On load the first photo turns over out of the navy background, tile by tile. Then a new photo turns over every 6 seconds as a wave of square tiles across the whole hero (about 180px each, 3 to 8 across), and the photo on show drifts slowly back from a slight zoom. Everything else appears without entrance animation.
-- The slideshow shows pictures, never the message: the headline, text and buttons on top stay still. It has a pause button (which also stops the zoom), names at the foot of the hero with a progress line (Plan, Design, Build, Launch, following the process steps; the current one in bold with a tram yellow line) and swipe anywhere on the hero on touch screens. It stops while the pointer is on the names, while keyboard focus is on them, when the hero is off screen and when the tab is hidden. Screen readers hear the new photo only when someone changes it. Without JavaScript it shows the first photo; without GSAP the names still switch photos, with no autoplay. On phones the names leave room on the right for the round chat button.
-- `prefers-reduced-motion: reduce` (also what Windows reports when "Animation effects" is off) keeps the autoplay, at the owner's request, but swaps the tile turn for a 0.8s fade and drops the zoom; the pause button still stops it. Add `?motion` to a page URL to see the tile version on such a machine.
-- No smooth-scroll library; native scrolling.
+- Two scripts: `js/hero.js` (the home slideshow) and `js/motion.js` (every page: smooth scrolling and entrances). The libraries are GSAP 3.15.1 with ScrollTrigger and SplitText, and Lenis 1.3.27, all served from `js/vendor/`, not a CDN, so no outside company sees visits.
+- The biggest moment is the hero photo slideshow. On load the first photo turns over out of the navy background, tile by tile. Then a new photo turns over every 6 seconds as a wave of square tiles across the whole hero (about 180px each, 3 to 8 across), and the photo on show drifts slowly back from a slight zoom.
+- **Smooth scrolling (Lenis):** the mouse wheel, and links to a part of the same page (1.3s). Touch screens keep their own scrolling. It steps aside while the phone menu or the full-screen chat is open, and inside the chat.
+- **Entrances** play once, when a part comes into view, and each one fits what it shows:
+  - Headings: the lines rise out of a mask, one after the other.
+  - Services: the icon tile turns over like the hero tiles, then the icon draws itself.
+  - Projects: the browser window unrolls from its top bar.
+  - Process: each number turns into place and the dashed line runs on to the next; the timeline bars grow from day 0.
+  - About: the photo opens from the bottom up. 404: the tiles turn over around the missing one.
+  - Other text, cards and table rows: a short rise or fade.
+- **On desktop** the hero photo and the team photo move a little slower than the page. **Questions** open and close smoothly.
+- **Keep still:** the header, the footer, the text of the Privacy page, and anything that would loop. Nothing is pinned and scrolling is never blocked.
+- **Nothing may stay hidden.** Waiting parts are only transparent, so screen readers, the Tab key and find-on-page still reach them; keyboard focus, the end of the page and printing show them at once. If a library doesn't load, the page is complete and still. First-screen text waits for the scripts at most 1.2s.
+- The slideshow shows pictures, never the message: the headline, text and buttons on top rise in once on load, then stay still. It has a pause button (which also stops the zoom), names at the foot of the hero with a progress line (Plan, Design, Build, Launch, following the process steps; the current one in bold with a tram yellow line) and swipe anywhere on the hero on touch screens. It stops while the pointer is on the names, while keyboard focus is on them, when the hero is off screen and when the tab is hidden. Screen readers hear the new photo only when someone changes it. Without JavaScript it shows the first photo; without GSAP the names still switch photos, with no autoplay. On phones the names leave room on the right for the round chat button.
+- `prefers-reduced-motion: reduce` (also what Windows reports when "Animation effects" is off) keeps the autoplay, at the owner's request, but swaps the tile turn for a 0.8s fade and drops the zoom; the pause button still stops it. Smooth scrolling and every entrance are off. Add `?motion` to a page URL to see everything on such a machine; the links carry it to the other pages, so nothing is stored in the browser.
 
 ## Content
 

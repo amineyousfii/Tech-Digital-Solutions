@@ -1,4 +1,4 @@
-// Home hero: full-width team photos behind the headline, the page's one orchestrated moment.
+// Home hero: full-width team photos behind the headline, the page's biggest moment (the rest is in motion.js).
 // On load the first photo builds itself tile by tile out of the navy background. After that
 // the next photo turns over every few seconds like a wall of azulejo tiles, and the photo
 // on show drifts slowly back from a slight zoom.
