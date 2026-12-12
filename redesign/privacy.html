@@ -35,16 +35,13 @@
   <link rel="stylesheet" href="css/privacy.css">
 
   <script>
-    // Motion is on unless the visitor asks for reduced motion; ?motion forces it on for testing.
+    // Animations play for every visitor, also when the system asks for reduced motion (the owner's choice).
+    // force-motion tells the styles and scripts to animate anyway. The slideshow and the quotes keep their pause buttons.
     (function () {
       var root = document.documentElement;
-      var forced = /[?&]motion(=|&|$)/.test(location.search);
-      if (forced) root.classList.add("force-motion");
-      if (forced || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        root.classList.add("motion-pending");
-        // If the animation scripts are slow or never run, show everything anyway
-        setTimeout(function () { root.classList.remove("motion-pending"); }, 1200);
-      }
+      root.classList.add("force-motion", "motion-pending");
+      // If the animation scripts are slow or never run, show everything anyway
+      setTimeout(function () { root.classList.remove("motion-pending"); }, 1200);
     })();
   </script>
   <script src="js/vendor/gsap.min.js" defer></script>

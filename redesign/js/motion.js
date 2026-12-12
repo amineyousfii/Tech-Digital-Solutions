@@ -2,8 +2,8 @@
 // part of the page comes into view (GSAP with ScrollTrigger and SplitText). The hero slideshow is in hero.js,
 // the change from one client quote to the next in quotes.js.
 //
-// Everything here is extra. With reduced motion (the system setting, unless ?motion), or if a library
-// doesn't load, this script stops at the top and the pages show complete and still.
+// Everything here is extra. Every page sets force-motion in its <head>, so it plays even when the system asks
+// for reduced motion; without that class, with reduced motion, or if a library doesn't load, this script stops at the top and the pages show complete and still.
 // Waiting parts are only made transparent, never removed, so screen readers, the Tab key and
 // the browser's "find on page" reach them at any time.
 (() => {
@@ -34,7 +34,7 @@
       lerp: 0.11,
       anchors: { duration: 1.3, easing: (t) => 1 - Math.pow(1 - t, 4) },
       stopInertiaOnNavigate: true,
-      respectReducedMotion: !forced, // Lenis checks the system setting too; ?motion overrules it
+      respectReducedMotion: !forced, // Lenis checks the system setting too; force-motion overrules it
       // The open phone menu and the full-screen chat lock the page (html.no-scroll); leave scrolling to the browser then
       virtualScroll: () => !root.classList.contains("no-scroll"),
       // These scroll by themselves
@@ -427,17 +427,4 @@
     clearTimeout(measure);
     measure = setTimeout(() => ScrollTrigger.refresh(true), 200);
   }).observe(document.body);
-
-  // ?motion is for testing with the system setting off. Carry it to the other pages through the links,
-  // so nothing is stored in the browser.
-  if (forced) {
-    const home = new URL(document.querySelector(".logo")?.href || location.href).pathname;
-    all("a[href]").forEach((link) => {
-      const url = new URL(link.href);
-      const here = /^[#?]/.test(link.getAttribute("href"));
-      if (here || url.origin !== location.origin || !url.pathname.startsWith(home)) return;
-      url.search += `${url.search ? "&" : "?"}motion`;
-      link.href = url.href;
-    });
-  }
 })();

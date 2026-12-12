@@ -73,8 +73,8 @@
     .shot-demo { max-width: 44rem; }
   </style>
   <script>
-    // ?motion forces motion on for testing when the system asks for reduced motion
-    if (/[?&]motion(=|&|$)/.test(location.search)) document.documentElement.classList.add("force-motion");
+    // Animations play for every visitor, as on the other pages
+    document.documentElement.classList.add("force-motion");
   </script>
   <script src="js/site.js" defer></script>
   <script src="js/chat.js" defer></script>
@@ -546,9 +546,9 @@
         <div class="sg-cols">
           <div class="stack">
             <p><strong>Header:</strong> the real one is at the top of this page. It sticks, gains a shadow once you scroll, and shows the current page in cobalt (<code>aria-current="page"</code>). Below 1024px a 44px menu button opens a full-height panel with large links, the quote button, the email and the phone number.</p>
-            <p><strong>Language switch:</strong> the filled half is the language on screen, and the whole thing is one link to the same page in the other language. On the pages it sits at the end of the header, beside the menu button on phones.</p>
+            <p><strong>Language switch:</strong> blue like the buttons; the filled half is the language on screen, and the whole thing is one link to the same page in the other language. On the pages it sits at the end of the header, beside the menu button on phones.</p>
             <p><a class="lang" href="pt/" lang="pt" hreflang="pt-PT"><span class="lang__code is-current" aria-hidden="true">EN</span><span class="lang__code">PT</span><span class="visually-hidden">: ver em português</span></a></p>
-            <p><strong>Back to top:</strong> a round white button at the bottom left of every page, level with the chat button. It appears after the first screen on desktop; on phones only while scrolling up or near the end.</p>
+            <p><strong>Back to top:</strong> a round blue button at the bottom left of every page, level with the chat button and matching it. It appears after the first screen on desktop; on phones only while scrolling up or near the end.</p>
             <p><strong>Footer:</strong> the real one is at the bottom. Ink, continuing the contact band: pages, contact details and the year.</p>
             <p><strong>Chat:</strong> a labelled button at the bottom right opens a panel above it; on phones the button shows only the icon and the panel fills the screen. The note under the title says an AI answers and can make mistakes. The working chat is the button at the bottom right of this page (it answers on the live site only).</p>
           </div>

@@ -2,7 +2,7 @@
 // The row of clients chooses a quote: the one on show has a bright photo and a line that fills up
 // (css/home.css does the photo). The lines of the new quote rise out of a mask, like the headings.
 //
-// With reduced motion (the system setting, unless ?motion) the quotes fade instead.
+// With reduced motion (the system setting, unless force-motion is set, as it is on every page) the quotes fade instead.
 // The pause button stops it. It also waits while the visitor moves the mouse over a quote or the clients,
 // while keyboard focus is on the clients, when the section is off screen and when the tab is hidden.
 (() => {

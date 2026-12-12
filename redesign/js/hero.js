@@ -3,7 +3,7 @@
 // the next photo turns over every few seconds like a wall of azulejo tiles, and the photo
 // on show drifts slowly back from a slight zoom.
 //
-// The slideshow always starts on its own. With reduced motion (the system setting, unless ?motion)
+// The slideshow always starts on its own. With reduced motion (the system setting, unless force-motion is set, as it is on every page)
 // photos change with a soft fade instead of the tile turn, and there is no zoom.
 // The pause button stops it all. Rotation also stops while the pointer is on the controls,
 // while keyboard focus is in them, when the hero is off screen and when the tab is hidden.

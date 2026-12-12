@@ -94,14 +94,14 @@ html.no-scroll {
   display: block;
 }
 
-/* EN / PT: one link to this page in the other language. The filled half is the language on screen. */
+/* EN / PT: one link to this page in the other language. The filled blue half is the language on screen. */
 .lang {
   display: inline-flex;
   flex: none;
   padding: 3px;
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-cobalt);
   border-radius: var(--radius-sm);
-  color: var(--color-ink);
+  color: var(--color-cobalt);
   font-size: var(--fs-sm);
   font-weight: var(--fw-bold);
   line-height: 1;
@@ -118,7 +118,7 @@ html.no-scroll {
 }
 
 .lang__code.is-current {
-  background: var(--color-ink);
+  background: var(--color-cobalt);
   color: var(--color-paper);
 }
 
@@ -395,7 +395,7 @@ html.no-scroll {
   }
 }
 
-/* Back to top: bottom left, level with the chat button */
+/* Back to top: bottom left, level with the chat button and blue like it */
 .to-top {
   position: fixed;
   bottom: calc(var(--space-4) + 4px);
@@ -406,18 +406,16 @@ html.no-scroll {
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1px solid var(--color-line-strong);
+  border: 0;
   border-radius: var(--radius-full);
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-cobalt);
+  color: var(--color-paper);
   box-shadow: var(--shadow-lift);
   visibility: hidden;
   opacity: 0;
   transform: translateY(var(--space-3));
   transition:
     background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
     opacity var(--dur-base) var(--ease-out),
     transform var(--dur-base) var(--ease-out),
     visibility 0s linear var(--dur-base);
@@ -436,8 +434,6 @@ html.no-scroll {
 
 .to-top:active {
   background: var(--color-cobalt-deep);
-  border-color: var(--color-cobalt-deep);
-  color: var(--color-paper);
 }
 
 .to-top .icon {
@@ -449,8 +445,6 @@ html.no-scroll {
 @media (hover: hover) {
   .to-top:hover {
     background: var(--color-cobalt-deep);
-    border-color: var(--color-cobalt-deep);
-    color: var(--color-paper);
   }
 
   .to-top:hover .icon {
