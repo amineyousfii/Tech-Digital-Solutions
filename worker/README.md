@@ -25,7 +25,7 @@ npx wrangler deploy
 
 ## 3. Point the site at it
 
-In `app.js`, set `CHAT_API_URL` to that URL, then publish the site. Until you do, the chat button stays hidden, so the site never sends messages to an address you don't control.
+In `js/chat.js`, set `CHAT_API_URL` to that URL, then publish the site. Until you do, the chat button stays hidden, so the site never sends messages to an address you don't control.
 
 ## Configuration
 

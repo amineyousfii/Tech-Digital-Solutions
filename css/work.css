@@ -1,0 +1,25 @@
+/* All projects */
+.work-grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 48rem) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  .work-grid {
+    gap: var(--space-9) var(--space-8);
+  }
+}
+
+.project__body h2 {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-title);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+}
