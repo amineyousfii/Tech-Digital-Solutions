@@ -1,6 +1,6 @@
 # Tech Digital Solutions
 
-![Tech Digital Solutions: websites and brands for startups and small businesses](assets/og-image.jpg)
+![The Tech Digital Solutions home page on a desktop screen: the headline "Websites and brands for startups and small businesses" over a photo of two people planning at a whiteboard](.github/screenshot.jpg)
 
 The website of Tech Digital Solutions, a small web, branding and marketing studio in Lisbon for startups and small businesses. It's in English and European Portuguese.
 
